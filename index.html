@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title>FarmCare | Smart Garden (Direct BLE)</title>
+  <style>
+    :root{
+      --bg:#0b1712;--panel:#13251c;--panel2:#192e23;--line:#294333;
+      --text:#eef7ef;--muted:#9db3a3;--green:#79d99a;--green2:#35b86c;
+      --yellow:#f3c969;--red:#f17c76;--blue:#7fc7e8;--radius:20px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3a29 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+    button{font:inherit;cursor:pointer}
+    .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+    aside{padding:26px 18px;border-right:1px solid var(--line);background:#0e1d16;display:flex;flex-direction:column;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a5efb5,#37a96a);display:grid;place-items:center;color:#0c2416;font-size:23px}
+    .brand strong{display:block;font-size:18px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.5px}
+    nav{display:grid;gap:8px}
+    .nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 14px;border-radius:12px;display:flex;gap:12px;align-items:center}
+    .nav-btn.active,.nav-btn:hover{background:#1b3527;color:var(--green)}
+    .nav-icon{width:22px;text-align:center;font-size:17px}
+    .side-note{margin-top:auto;border:1px solid var(--line);background:#14271d;border-radius:16px;padding:15px;color:var(--muted);font-size:12px;line-height:1.6}
+    .side-note b{color:var(--green);display:block;margin-bottom:5px}
+    main{padding:30px clamp(18px,3vw,44px);max-width:1600px;width:100%;margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(25px,3vw,34px);margin:7px 0 5px;letter-spacing:-.8px}
+    .sub{color:var(--muted);margin:0;font-size:14px}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .status{border:1px solid #695632;background:#302918;color:#f4d58a;padding:9px 13px;border-radius:99px;font-size:12px;white-space:nowrap}
+    .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px}
+    .btn{border:1px solid var(--line);background:#1b3326;color:var(--text);padding:10px 12px;border-radius:12px;font-weight:650;font-size:12px;transition:.15s}
+    .btn:hover{filter:brightness(1.15)}
+    .btn.primary{background:var(--green2);border-color:var(--green2);color:#082013}
+    .btn.warn-btn{background:#3a321e;border-color:#695632;color:var(--yellow)}
+    .btn.ghost{background:transparent}
+    .grid{display:grid;gap:16px}
+    .metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
+    .card{background:linear-gradient(145deg,#172b20,#122219);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}
+    .metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .metric-icon{width:34px;height:34px;border-radius:11px;background:#244532;display:grid;place-items:center;font-size:17px}
+    .metric-value{font-size:29px;font-weight:750;letter-spacing:-1px;margin:12px 0 4px}
+    .metric-foot{font-size:11px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}
+    h2{font-size:18px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .plant-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .plant-card{overflow:hidden;position:relative}
+    .plant-top{display:flex;justify-content:space-between;align-items:start}
+    .plant-ident{display:flex;gap:12px;align-items:center}
+    .plant-emoji{width:48px;height:48px;border-radius:15px;background:#234332;display:grid;place-items:center;font-size:27px}
+    .plant-ident h3{font-size:15px;margin:0 0 4px}.plant-ident p{font-size:11px;color:var(--muted);margin:0}
+    .pill{font-size:10px;border-radius:99px;padding:6px 9px;background:#203c2b;color:var(--green);white-space:nowrap}
+    .pill.warn{background:#3a321e;color:var(--yellow)}
+    .moisture{display:flex;align-items:end;justify-content:space-between;margin:20px 0 9px}
+    .moisture span{font-size:12px;color:var(--muted)}.moisture strong{font-size:25px}
+    .bar{height:8px;background:#263a2d;border-radius:20px;overflow:hidden}
+    .bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#45b875,#a1e5a8);transition:width .3s}
+    .plant-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0 15px;color:var(--muted);font-size:11px;background:#101f17;padding:8px 10px;border-radius:10px}
+    .plant-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .lower-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);margin-top:18px}
+    .panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+    .panel-title small{color:var(--muted);font-size:11px}
+    .chart-wrap{height:190px;display:flex;align-items:end;gap:12px;padding:10px 5px 0;border-bottom:1px solid var(--line);position:relative}
+    .chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:8px}
+    .chart-bar{width:min(34px,70%);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#9be6a8,#319b61);min-height:10px;transition:height .3s}
+    .chart-col small{color:var(--muted);font-size:10px}
+    .legend{display:flex;gap:15px;margin-top:13px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+    .device-box{display:flex;align-items:center;gap:12px;padding:13px;border-radius:14px;background:#1b3326;margin-bottom:14px}
+    .device-icon{width:42px;height:42px;border-radius:13px;background:#294c36;display:grid;place-items:center;font-size:20px}
+    .device-box b{font-size:13px;display:block}.device-box small{font-size:11px;color:var(--muted)}
+    .device-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.device-row span{color:var(--muted)}
+    .device-row strong{font-weight:600}
+    .activity{display:grid;gap:13px;max-height:220px;overflow-y:auto}.activity-item{display:flex;gap:11px;align-items:start;font-size:12px}.activity-mark{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex:none}.activity-item p{margin:0;line-height:1.5}.activity-item small{display:block;color:var(--muted);margin-top:3px}
+    .footer{text-align:center;color:#718b79;font-size:10px;margin:24px 0 5px}
+    .toast{position:fixed;right:22px;bottom:22px;background:#e2f8e8;color:#123321;padding:12px 16px;border-radius:12px;box-shadow:0 12px 35px #0006;font-size:13px;font-weight:650;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:99}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .crop-select,input[type=file]{display:block;margin-top:7px;max-width:100%;background:#1b3326;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px;font:inherit;font-size:12px}
+    label{display:block;color:var(--muted);font-size:12px}
+    @media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}.plant-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{grid-template-columns:1fr}aside{padding:12px 15px;border-right:0;border-bottom:1px solid var(--line);gap:10px}.brand{padding:2px 4px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap;padding:9px 11px}.side-note{display:none}main{padding:22px 15px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.lower-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.metrics{gap:10px}.card{padding:14px}.metric-value{font-size:24px}.plant-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="logo">🌱</div><div><strong>FarmCare</strong><small>DIRECT WEB BLUETOOTH</small></div></div>
+    <nav aria-label="Điều hướng">
+      <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">▦</span>Tổng quan</button>
+      <button class="nav-btn" data-page="plants"><span class="nav-icon">♧</span>Vườn cây</button>
+      <button class="nav-btn" data-page="camera"><span class="nav-icon">◎</span>Camera & AI</button>
+      <button class="nav-btn" data-page="history"><span class="nav-icon">◷</span>Lịch sử</button>
+      <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Thiết bị</button>
+    </nav>
+    <div class="side-note"><b>✦ Web Bluetooth HTTPS</b>Kết nối trực tiếp từ Chrome/Edge trên Máy tính & Điện thoại Android tới ESP32 qua HTTPS mà không cần cài thêm phần mềm.</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Bảng điều khiển khu vườn</div>
+        <h1>Chào mừng đến FarmCare</h1>
+        <p class="sub">Kết nối trực tiếp ESP32 qua Bluetooth Low Energy (BLE).</p>
+      </div>
+      <div class="top-actions">
+        <div class="status" id="connectionStatus">Chưa kết nối ESP32</div>
+        <button class="btn primary" id="connectBtn">＋ Kết nối Bluetooth</button>
+      </div>
+    </header>
+
+    <section class="grid metrics">
+      <article class="card"><div class="metric-head">Nhiệt độ (DHT22) <span class="metric-icon">🌡️</span></div><div class="metric-value" id="val-temp">--<span style="font-size:15px"> °C</span></div><div class="metric-foot" id="foot-temp">Chân GPIO4</div></article>
+      <article class="card"><div class="metric-head">Độ ẩm KK (DHT22) <span class="metric-icon">💧</span></div><div class="metric-value" id="val-hum">--<span style="font-size:15px"> %</span></div><div class="metric-foot" id="foot-hum">Chân GPIO4</div></article>
+      <article class="card"><div class="metric-head">Ánh sáng (BH1750) <span class="metric-icon">☀️</span></div><div class="metric-value" id="val-lux">--<span style="font-size:15px"> lux</span></div><div class="metric-foot" id="foot-lux">SDA 21 · SCL 22</div></article>
+      <article class="card"><div class="metric-head">Số khu vực <span class="metric-icon">🪴</span></div><div class="metric-value">03</div><div class="metric-foot">P1 · P2 · P3 (Phần cứng)</div></article>
+    </section>
+
+    <div class="section-head" id="plants">
+      <div><h2>Vườn cây & Khu vực điều khiển</h2><p>Điều khiển Bơm & Đèn độc lập từng khu vực theo sơ đồ chân ESP32.</p></div>
+      <button class="btn ghost" id="disconnectBtn" style="display:none">✕ Ngắt kết nối</button>
+    </div>
+
+    <section class="grid plant-grid">
+      <!-- CHẬU P1 -->
+      <article class="card plant-card" data-plant="P1">
+        <div class="plant-top"><div class="plant-ident"><div class="plant-emoji">🌿</div><div><h3>Plant 01 (P1)</h3><p>Đất: GPIO34 · Bơm: 25 · Đèn: 13</p><select class="crop-select" id="crop-P1"><option value="pothos">Trầu bà</option><option value="snake_plant">Lưỡi hổ</option><option value="tomato">Cà chua</option><option value="chili">Ớt</option></select></div></div><span class="pill" id="state-P1">Chờ dữ liệu</span></div>
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P1">--</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P1" style="width:0%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P1">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P1">Tắt</b></span>
+          <span>⚙️ <b id="mode-P1">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P1">Chế độ Tự động</button>
+          <button class="btn" data-action="manual" data-id="P1">Chế độ Thủ công</button>
+          <button class="btn primary" id="btn-pump-P1" data-action="pump" data-id="P1">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P1" data-action="light" data-id="P1">💡 Bật đèn</button>
+        </div>
+      </article>
+
+      <!-- CHẬU P2 -->
+      <article class="card plant-card" data-plant="P2">
+        <div class="plant-top"><div class="plant-ident"><div class="plant-emoji">🪴</div><div><h3>Plant 02 (P2)</h3><p>Đất: GPIO35 · Bơm: 26 · Đèn: 14</p><select class="crop-select" id="crop-P2"><option value="snake_plant">Lưỡi hổ</option><option value="pothos">Trầu bà</option><option value="tomato">Cà chua</option><option value="chili">Ớt</option></select></div></div><span class="pill" id="state-P2">Chờ dữ liệu</span></div>
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P2">--</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P2" style="width:0%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P2">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P2">Tắt</b></span>
+          <span>⚙️ <b id="mode-P2">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P2">Chế độ Tự động</button>
+          <button class="btn" data-action="manual" data-id="P2">Chế độ Thủ công</button>
+          <button class="btn primary" id="btn-pump-P2" data-action="pump" data-id="P2">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P2" data-action="light" data-id="P2">💡 Bật đèn</button>
+        </div>
+      </article>
+
+      <!-- CHẬU P3 -->
+      <article class="card plant-card" data-plant="P3">
+        <div class="plant-top"><div class="plant-ident"><div class="plant-emoji">🌳</div><div><h3>Khu vực 03 (P3)</h3><p>Đất: GPIO32 · Bơm: 27 · Đèn: 18</p><select class="crop-select" id="crop-P3"><option value="basil">Húng quế</option><option value="tomato">Cà chua</option><option value="pothos">Trầu bà</option></select></div></div><span class="pill" id="state-P3">Chờ dữ liệu</span></div>
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P3">--</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P3" style="width:0%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P3">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P3">Tắt</b></span>
+          <span>⚙️ <b id="mode-P3">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P3">Chế độ Tự động</button>
+          <button class="btn" data-action="manual" data-id="P3">Chế độ Thủ công</button>
+          <button class="btn primary" id="btn-pump-P3" data-action="pump" data-id="P3">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P3" data-action="light" data-id="P3">💡 Bật đèn</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid lower-grid">
+      <article class="card">
+        <div class="panel-title"><div><h2>Biểu đồ độ ẩm thời gian thực</h2><small>Cập nhật tự động mỗi khi nhận gói tin BLE</small></div><span class="pill">Live</span></div>
+        <div class="chart-wrap" id="liveChart">
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+          <div class="chart-col"><div class="chart-bar" style="height:10%"></div><small>--:--</small></div>
+        </div>
+        <div class="legend"><span><i class="dot"></i>Độ ẩm đất trung bình 3 chậu</span><span>Đơn vị: %</span></div>
+      </article>
+
+      <article class="card">
+        <div class="panel-title"><h2>Thiết bị ESP32</h2><span class="pill warn" id="devicePill">Ngoại tuyến</span></div>
+        <div class="device-box"><div class="device-icon">▣</div><div><b>ESP32 DevKit V1</b><small>Giao tiếp BLE trực tiếp (GATT)</small></div></div>
+        <div class="device-row"><span>Tên thiết bị</span><strong>FarmCare_ESP32</strong></div>
+        <div class="device-row"><span>Trạng thái</span><strong id="deviceConnection">Chưa kết nối</strong></div>
+        <div class="device-row"><span>Chân cảm biến</span><strong>34, 35, 32, 4, 21, 22</strong></div>
+        <div class="device-row"><span>Chân điều khiển</span><strong>25, 26, 27, 13, 14, 18</strong></div>
+      </article>
+    </section>
+
+    <section class="card" id="camera" style="margin-top:18px">
+      <div class="panel-title"><div><h2>Camera & Kiểm tra cây trồng</h2><small>Chụp ảnh cây trực tiếp trên điện thoại hoặc máy tính</small></div><span class="pill">Xem trước cục bộ</span></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:end">
+        <label>Chọn khu vực <select id="cameraPlant" class="crop-select"><option value="P1">Plant 01 (P1)</option><option value="P2">Plant 02 (P2)</option><option value="P3">Khu vực 03 (P3)</option></select></label>
+        <label>Chụp hoặc chọn ảnh <input id="plantCamera" type="file" accept="image/*" capture="environment"></label>
+        <button class="btn primary" id="previewImageBtn">Hiển thị ảnh đã chụp</button>
+      </div>
+      <img id="previewImg" alt="Ảnh cây" style="display:none;max-width:260px;border-radius:12px;margin-top:14px;border:1px solid var(--line)">
+    </section>
+
+    <section class="card" id="activity" style="margin-top:18px">
+      <div class="panel-title"><h2>Nhật ký hệ thống</h2><small>Ghi nhận kết nối và thao tác điều khiển</small></div>
+      <div class="activity" id="activityList">
+        <div class="activity-item"><i class="activity-mark"></i><p>Sẵn sàng kết nối Web Bluetooth. Hãy bấm "Kết nối Bluetooth" ở góc trên.<small>Vừa xong</small></p></div>
+      </div>
+    </section>
+    <div class="footer">FARMCARE WEB · DIRECT WEB BLUETOOTH (HTTPS / LOCALHOST)</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SERVICE_UUID = '12345678-1234-1234-1234-1234567890ab';
+const WRITE_UUID   = '12345678-1234-1234-1234-1234567890ac';
+const NOTIFY_UUID  = '12345678-1234-1234-1234-1234567890ad';
+
+let bleDevice = null;
+let writeChar = null;
+let notifyChar = null;
+let toastTimer;
+
+const state = {
+  P1: { moist: 0, pump: false, light: false, auto: true },
+  P2: { moist: 0, pump: false, light: false, auto: true },
+  P3: { moist: 0, pump: false, light: false, auto: true }
+};
+
+function notify(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function addActivity(msg) {
+  const item = document.createElement('div');
+  item.className = 'activity-item';
+  item.innerHTML = `<i class="activity-mark"></i><p>${msg}<small>${new Date().toLocaleTimeString('vi-VN')}</small></p>`;
+  document.getElementById('activityList').prepend(item);
+}
+
+function setConnectionUI(connected) {
+  const s = document.getElementById('connectionStatus');
+  const devConn = document.getElementById('deviceConnection');
+  const devPill = document.getElementById('devicePill');
+  const btnConn = document.getElementById('connectBtn');
+  const btnDisc = document.getElementById('disconnectBtn');
+
+  if (connected) {
+    s.textContent = 'Đã kết nối ESP32';
+    s.style.borderColor = '#367c50';
+    s.style.background = '#173b28';
+    s.style.color = '#9be6a8';
+    devConn.textContent = 'Đã kết nối BLE';
+    devPill.textContent = 'Trực tuyến';
+    devPill.className = 'pill';
+    btnConn.style.display = 'none';
+    btnDisc.style.display = 'inline-block';
+  } else {
+    s.textContent = 'Chưa kết nối ESP32';
+    s.style.borderColor = '#695632';
+    s.style.background = '#302918';
+    s.style.color = '#f4d58a';
+    devConn.textContent = 'Chưa kết nối';
+    devPill.textContent = 'Ngoại tuyến';
+    devPill.className = 'pill warn';
+    btnConn.style.display = 'inline-block';
+    btnDisc.style.display = 'none';
+  }
+}
+
+// Kết nối Web Bluetooth trực tiếp
+async function connectBLE() {
+  if (!navigator.bluetooth) {
+    alert('Trình duyệt của bạn không hỗ trợ Web Bluetooth hoặc trang web chưa chạy qua HTTPS / Localhost!\nHãy dùng Chrome/Edge trên Máy tính hoặc Android.');
+    return;
+  }
+
+  try {
+    notify('Đang quét tìm FarmCare_ESP32...');
+    bleDevice = await navigator.bluetooth.requestDevice({
+      filters: [{ name: 'FarmCare_ESP32' }, { services: [SERVICE_UUID] }],
+      optionalServices: [SERVICE_UUID]
+    });
+
+    bleDevice.addEventListener('gattserverdisconnected', () => {
+      setConnectionUI(false);
+      notify('Đã mất kết nối Bluetooth với ESP32');
+      addActivity('Mất kết nối Bluetooth với ESP32.');
+    });
+
+    const server = await bleDevice.gatt.connect();
+    const service = await server.getPrimaryService(SERVICE_UUID);
+    writeChar = await service.getCharacteristic(WRITE_UUID);
+    notifyChar = await service.getCharacteristic(NOTIFY_UUID);
+
+    await notifyChar.startNotifications();
+    notifyChar.addEventListener('characteristicvaluechanged', handleNotification);
+
+    setConnectionUI(true);
+    notify('Kết nối thành công tới FarmCare_ESP32!');
+    addActivity('Đã kết nối trực tiếp tới ESP32 qua Web Bluetooth.');
+  } catch (err) {
+    console.error(err);
+    notify('Lỗi kết nối: ' + err.message);
+  }
+}
+
+function disconnectBLE() {
+  if (bleDevice && bleDevice.gatt.connected) {
+    bleDevice.gatt.disconnect();
+  }
+}
+
+// Gửi lệnh xuống ESP32
+async function sendCommand(cmd) {
+  if (!writeChar || !bleDevice?.gatt?.connected) {
+    notify('Bạn chưa kết nối Bluetooth với ESP32!');
+    return false;
+  }
+  try {
+    const encoder = new TextEncoder();
+    await writeChar.writeValue(encoder.encode(cmd));
+    return true;
+  } catch (err) {
+    notify('Lỗi gửi lệnh: ' + err.message);
+    return false;
+  }
+}
+
+// Nhận dữ liệu JSON từ ESP32 gửi lên
+function handleNotification(event) {
+  const decoder = new TextDecoder('utf-8');
+  const raw = decoder.decode(event.target.value);
+  try {
+    const data = JSON.parse(raw);
+    
+    // Cập nhật thông số môi trường
+    if (data.t !== undefined) {
+      document.getElementById('val-temp').innerHTML = `${data.t}<span style="font-size:15px"> °C</span>`;
+      document.getElementById('foot-temp').textContent = 'Trực tiếp từ ESP32';
+    }
+    if (data.h !== undefined) {
+      document.getElementById('val-hum').innerHTML = `${data.h}<span style="font-size:15px"> %</span>`;
+      document.getElementById('foot-hum').textContent = 'Trực tiếp từ ESP32';
+    }
+    if (data.l !== undefined) {
+      document.getElementById('val-lux').innerHTML = `${data.l}<span style="font-size:15px"> lux</span>`;
+      document.getElementById('foot-lux').textContent = 'Trực tiếp từ ESP32';
+    }
+
+    // Cập nhật từng chậu: [moist, pump, light, auto]
+    let sumMoist = 0;
+    ['P1', 'P2', 'P3'].forEach(id => {
+      const arr = data[id.toLowerCase()];
+      if (Array.isArray(arr) && arr.length === 4) {
+        const [moist, pump, light, auto] = arr;
+        state[id] = { moist, pump: !!pump, light: !!light, auto: !!auto };
+        sumMoist += moist;
+
+        document.getElementById('moist-' + id).textContent = moist;
+        document.getElementById('bar-' + id).style.width = moist + '%';
+        document.getElementById('pump-' + id).textContent = pump ? 'Đang BẬT' : 'Tắt';
+        document.getElementById('light-' + id).textContent = light ? 'Đang BẬT' : 'Tắt';
+        document.getElementById('mode-' + id).textContent = auto ? 'Tự động' : 'Thủ công';
+
+        const pill = document.getElementById('state-' + id);
+        if (moist < 35) {
+          pill.textContent = 'Đất khô';
+          pill.className = 'pill warn';
+        } else {
+          pill.textContent = 'Ổn định';
+          pill.className = 'pill';
+        }
+
+        document.getElementById('btn-pump-' + id).textContent = pump ? '💧 Tắt bơm' : '💧 Bật bơm';
+        document.getElementById('btn-light-' + id).textContent = light ? '💡 Tắt đèn' : '💡 Bật đèn';
+      }
+    });
+
+    // Cập nhật cột biểu đồ mới nhất
+    updateChart(Math.round(sumMoist / 3));
+  } catch (e) {
+    console.warn('Gói tin chưa hoàn chỉnh:', raw);
+  }
+}
+
+function updateChart(avgMoist) {
+  const chart = document.getElementById('liveChart');
+  const cols = chart.querySelectorAll('.chart-col');
+  if (cols.length >= 7) {
+    cols[0].remove();
+    const now = new Date();
+    const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    const col = document.createElement('div');
+    col.className = 'chart-col';
+    col.innerHTML = `<div class="chart-bar" style="height:${Math.max(8, avgMoist)}%"></div><small>${timeStr}</small>`;
+    chart.appendChild(col);
+  }
+}
+
+// Sự kiện nút bấm
+document.getElementById('connectBtn').addEventListener('click', connectBLE);
+document.getElementById('disconnectBtn').addEventListener('click', disconnectBLE);
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+
+    if (action === 'auto') {
+      if (await sendCommand(`MODE:${id}:AUTO`)) {
+        notify(`${id}: Chuyển sang chế độ TỰ ĐỘNG`);
+        addActivity(`Chuyển ${id} sang chế độ Tự động.`);
+      }
+    } else if (action === 'manual') {
+      if (await sendCommand(`MODE:${id}:MANUAL`)) {
+        notify(`${id}: Chuyển sang chế độ THỦ CÔNG`);
+        addActivity(`Chuyển ${id} sang chế độ Thủ công.`);
+      }
+    } else if (action === 'pump') {
+      const nextState = !state[id].pump;
+      if (await sendCommand(`PUMP:${id}:${nextState ? 'ON' : 'OFF'}`)) {
+        notify(`${id}: Đã gửi lệnh ${nextState ? 'BẬT' : 'TẮT'} bơm`);
+        addActivity(`Điều khiển Bơm ${id}: ${nextState ? 'BẬT' : 'TẮT'}.`);
+      }
+    } else if (action === 'light') {
+      const nextState = !state[id].light;
+      if (await sendCommand(`LIGHT:${id}:${nextState ? 'ON' : 'OFF'}`)) {
+        notify(`${id}: Đã gửi lệnh ${nextState ? 'BẬT' : 'TẮT'} đèn`);
+        addActivity(`Điều khiển Đèn ${id}: ${nextState ? 'BẬT' : 'TẮT'}.`);
+      }
+    }
+  });
+});
+
+// Xem trước ảnh chụp trên thiết bị
+document.getElementById('previewImageBtn').addEventListener('click', () => {
+  const file = document.getElementById('plantCamera').files[0];
+  if (!file) { notify('Hãy chọn hoặc chụp ảnh trước.'); return; }
+  const img = document.getElementById('previewImg');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  addActivity('Đã chụp ảnh kiểm tra ' + document.getElementById('cameraPlant').value);
+});
+
+// Điều hướng menu mượt
+document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const map = {
+    dashboard: '.metrics',
+    plants: '#plants',
+    camera: '#camera',
+    history: '#activity',
+    settings: '.device-box'
+  };
+  document.querySelector(map[btn.dataset.page])?.scrollIntoView({ behavior: 'smooth' });
+}));
+</script>
+</body>
+</html>
