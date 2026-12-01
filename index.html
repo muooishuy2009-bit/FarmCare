@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title>FarmCare | Smart Garden & AI Ninh Thuận</title>
+  <style>
+    :root{
+      --bg:#0b1712;--panel:#13251c;--panel2:#192e23;--line:#294333;
+      --text:#eef7ef;--muted:#9db3a3;--green:#79d99a;--green2:#35b86c;
+      --yellow:#f3c969;--red:#f17c76;--blue:#7fc7e8;--radius:20px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3a29 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
+    aside{padding:24px 18px;border-right:1px solid var(--line);background:#0e1d16;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow-y:auto}
+    .brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+    .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a5efb5,#37a96a);display:grid;place-items:center;color:#0c2416;font-size:23px;box-shadow:0 6px 18px #35b86c33}
+    .brand strong{display:block;font-size:18px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.2px}
+    nav{display:grid;gap:6px}
+    .nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;padding:11px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:13px;transition:all .28s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+    .nav-btn.active,.nav-btn:hover{background:#1b3527;color:var(--green);transform:translateX(4px)}
+    .nav-btn.active::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3.5px;border-radius:4px;background:var(--green)}
+    .nav-icon{width:22px;text-align:center;font-size:16px}
+    .side-note{margin-top:auto;border:1px solid var(--line);background:#14271d;border-radius:16px;padding:14px;color:var(--muted);font-size:12px;line-height:1.6}
+    .side-note b{color:var(--green);display:block;margin-bottom:4px}
+    main{padding:28px clamp(16px,3vw,40px);max-width:1600px;width:100%;margin:auto}
+
+    /* Animation chuyển tiếp mượt khi qua các mục */
+    @keyframes sectionSlideUp {
+      0% { opacity: 0; transform: translateY(18px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sectionPulseFocus {
+      0% { box-shadow: 0 0 0 0 rgba(121, 217, 154, 0.45); border-color: var(--green); }
+      70% { box-shadow: 0 0 0 12px rgba(121, 217, 154, 0); border-color: var(--green); }
+      100% { box-shadow: 0 0 0 0 rgba(121, 217, 154, 0); }
+    }
+    .anim-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+    }
+    .anim-section.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-highlight {
+      animation: sectionPulseFocus 1.15s ease-out;
+    }
+
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(24px,3vw,32px);margin:6px 0 4px;letter-spacing:-.8px}
+    .sub{color:var(--muted);margin:0;font-size:13px}
+    .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .status{border:1px solid #695632;background:#302918;color:#f4d58a;padding:9px 13px;border-radius:99px;font-size:12px;white-space:nowrap}
+    .status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px}
+    .btn{border:1px solid var(--line);background:#1b3326;color:var(--text);padding:10px 13px;border-radius:12px;font-weight:650;font-size:12px;transition:all .2s ease}
+    .btn:hover{filter:brightness(1.14);transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{background:var(--green2);border-color:var(--green2);color:#082013}
+    .btn.warn-btn{background:#3a321e;border-color:#695632;color:var(--yellow)}
+    .btn.blue-btn{background:#193545;border-color:#2d637d;color:var(--blue)}
+    .btn.ghost{background:transparent}
+    .grid{display:grid;gap:16px}
+    .metrics{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:22px}
+    .card{background:linear-gradient(145deg,#172b20,#122219);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;margin-top:16px}
+    .metrics .card{margin-top:0}
+    .metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;gap:6px}
+    .metric-icon{width:32px;height:32px;border-radius:10px;background:#244532;display:grid;place-items:center;font-size:16px;flex:none}
+    .metric-value{font-size:25px;font-weight:750;letter-spacing:-.8px;margin:10px 0 4px}
+    .metric-foot{font-size:11px;color:var(--muted)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px;flex-wrap:wrap}
+    h2{font-size:18px;margin:0}
+    .section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+
+    /* Mục Giới Thiệu Dự Án / Tác Giả */
+    .intro-grid{grid-template-columns:1.35fr 1fr;align-items:stretch}
+    .intro-editor{
+      width:100%;min-height:130px;resize:vertical;background:#0f1f17;color:var(--text);
+      border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.65;margin-top:8px
+    }
+    .intro-editor:focus{outline:none;border-color:var(--green)}
+    .intro-preview{
+      background:#102018;border:1px solid var(--line);border-radius:14px;padding:15px;
+      font-size:13.5px;line-height:1.68;color:#dcece0;white-space:pre-line;min-height:130px;margin-top:8px
+    }
+
+    /* Vườn cây: Ảnh lớn như khung Camera ở trên, thông số & điều khiển ở dưới */
+    .plant-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .plant-card{display:flex;flex-direction:column;padding:16px}
+    .plant-camera-frame{
+      position:relative;width:100%;height:235px;border-radius:16px;overflow:hidden;
+      background:radial-gradient(circle at 50% 35%,#244835,#0c1913);
+      border:1px solid #325440;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      margin-bottom:14px;box-shadow:inset 0 0 28px #0008
+    }
+    .plant-camera-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .plant-card:hover .plant-camera-frame img{transform:scale(1.03)}
+    .plant-camera-placeholder{text-align:center;padding:14px;color:var(--muted)}
+    .plant-camera-placeholder .big-emoji{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px #0006)}
+    .plant-camera-placeholder span{font-size:12px}
+    .cam-badge-top{
+      position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;pointer-events:none
+    }
+    .cam-tag{
+      background:#0b1712cc;backdrop-filter:blur(6px);border:1px solid #385c47;color:#eef7ef;
+      font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;display:inline-flex;align-items:center;gap:6px
+    }
+    .cam-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+    .cam-upload-overlay{
+      position:absolute;bottom:10px;right:10px;background:#0e2017dd;backdrop-filter:blur(6px);
+      border:1px solid var(--green2);color:var(--green);padding:6px 11px;border-radius:10px;
+      font-size:11.5px;font-weight:650;cursor:pointer;transition:.2s
+    }
+    .cam-upload-overlay:hover{background:var(--green2);color:#082013}
+    .plant-header-below{display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px}
+    .plant-header-below h3{font-size:16px;margin:0 0 3px}
+    .plant-header-below p{font-size:11px;color:var(--muted);margin:0}
+
+    .pill{font-size:10px;border-radius:99px;padding:6px 9px;background:#203c2b;color:var(--green);white-space:nowrap}
+    .pill.warn{background:#3a321e;color:var(--yellow)}
+    .pill.info{background:#183342;color:var(--blue)}
+    .moisture{display:flex;align-items:end;justify-content:space-between;margin:14px 0 8px}
+    .moisture span{font-size:12px;color:var(--muted)}.moisture strong{font-size:24px}
+    .bar{height:8px;background:#263a2d;border-radius:20px;overflow:hidden}
+    .bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#45b875,#a1e5a8);transition:width .3s}
+    .plant-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0;color:var(--muted);font-size:11px;background:#101f17;padding:8px 10px;border-radius:10px}
+    .plant-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+    .field,.crop-input,select,input[type=file],input[type=number],input[type=text],input[type=password],textarea{
+      width:100%;background:#1b3326;color:var(--text);border:1px solid var(--line);
+      border-radius:10px;padding:8px 10px;font-size:12px;margin-top:6px
+    }
+    label{display:block;color:var(--muted);font-size:12px}
+    .two-col{grid-template-columns:1.25fr 1fr}
+    .lcd-preview{
+      background:#09140e;border:2px solid #2f573f;border-radius:14px;padding:14px;
+      font-family:"Courier New",monospace;color:#9ef2b4;margin-bottom:14px;box-shadow:inset 0 0 24px #0009
+    }
+    .lcd-line{font-size:15px;letter-spacing:1px;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* Khí hậu & Hình ảnh Ninh Thuận */
+    .climate-grid{grid-template-columns:1.1fr 1fr;align-items:stretch}
+    .nt-photo-card{
+      position:relative;border-radius:16px;overflow:hidden;border:1px solid #355843;
+      min-height:240px;display:flex;flex-direction:column;justify-content:flex-end;
+      text-decoration:none;color:var(--text);background:#102219;transition:transform .28s ease, box-shadow .28s ease
+    }
+    .nt-photo-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0007;border-color:var(--green)}
+    .nt-photo-card svg.nt-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .nt-photo-overlay{
+      position:relative;z-index:2;padding:16px;
+      background:linear-gradient(180deg,transparent 0%,rgba(9,20,14,.86) 45%,rgba(9,20,14,.97) 100%)
+    }
+    .nt-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .nt-link-btn{
+      display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:11px;
+      font-size:12px;font-weight:650;text-decoration:none;border:1px solid var(--line);
+      background:#1b3326;color:var(--green);transition:.2s
+    }
+    .nt-link-btn:hover{background:var(--green2);color:#082013;border-color:var(--green2)}
+    .nt-link-btn.weather{background:#183342;border-color:#2d637d;color:var(--blue)}
+    .nt-link-btn.weather:hover{background:#2d637d;color:#fff}
+    .climate-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+    .c-stat{background:#102018;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+    .c-stat small{display:block;color:var(--muted);font-size:11px}
+    .c-stat strong{display:block;font-size:15px;color:var(--text);margin-top:3px}
+
+    /* Chatbox & Camera */
+    .chat-box{
+      background:#0e1c15;border:1px solid var(--line);border-radius:16px;padding:14px;
+      max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0
+    }
+    .msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.55;white-space:pre-line}
+    .msg.ai{background:#182e22;border:1px solid #2b4938;align-self:flex-start}
+    .msg.user{background:#245238;color:#f3fff7;align-self:flex-end}
+    .chat-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .chat-bar input[type=text]{flex:1;min-width:200px;margin-top:0}
+
+    /* Tài chính & Ghi chú cá nhân */
+    .note-item{border:1px solid var(--line);background:#102018;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:10px;position:relative}
+    .note-item b{color:var(--green)}
+    .summary-box{background:#102018;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:6px;font-size:13px}
+    .summary-box strong.profit{color:var(--green);font-size:16px}
+    .personal-note-grid{grid-template-columns:1fr 1.15fr}
+    .pnote-card{
+      background:#102018;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+      margin-top:10px;display:flex;justify-content:space-between;align-items:start;gap:10px;
+      transition:transform .2s ease
+    }
+    .pnote-card:hover{transform:translateX(3px);border-color:#3b634b}
+    .pnote-tag{display:inline-block;font-size:10px;padding:3px 8px;border-radius:99px;background:#203c2b;color:var(--green);margin-bottom:5px}
+
+    .toast{position:fixed;right:20px;bottom:20px;background:#e2f8e8;color:#123321;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:650;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:99}
+    .toast.show{opacity:1;transform:translateY(0)}
+    /* Mục Theo dõi tuần */
+    .weekly-grid{grid-template-columns:1.05fr 1.25fr}
+    .week-days-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+    .day-chip{
+      background:#102018;border:1px solid var(--line);border-radius:12px;padding:10px 8px;
+      text-align:center;font-size:11.5px;transition:all .2s ease
+    }
+    .day-chip strong{display:block;font-size:12.5px;color:var(--text);margin-bottom:4px}
+    .day-chip span{display:block;font-size:10.5px;color:var(--muted)}
+    .day-chip.done{border-color:#3a8256;background:#163324;color:var(--green)}
+    .day-chip.done span{color:#a4eab9}
+    .week-task-item{
+      background:#102018;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+      margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+      transition:transform .2s ease, border-color .2s ease
+    }
+    .week-task-item:hover{transform:translateX(3px);border-color:#3b634b}
+    .week-task-item.completed{opacity:.78;border-color:#2d5c40}
+    .week-task-title{font-size:13px;font-weight:650}
+    .week-task-item.completed .week-task-title{text-decoration:line-through;color:var(--muted)}
+    @media(max-width:980px){.weekly-grid{grid-template-columns:1fr}}
+    @media(max-width:640px){.week-days-row{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    /* Mục Ghi nhận môi trường theo sơ đồ tư duy cột: Thang -> Cây trồng -> Lượng nước sử dụng */
+    .mindmap-grid{grid-template-columns:1fr 1.55fr}
+    .mm-col-board{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;
+      position:relative
+    }
+    .mm-col{
+      background:linear-gradient(160deg,#12241a,#0d1a13);
+      border:1px solid var(--line);border-radius:16px;padding:12px;
+      display:flex;flex-direction:column;gap:10px;min-width:0
+    }
+    .mm-col-header{
+      display:flex;justify-content:space-between;align-items:center;gap:6px;
+      padding-bottom:8px;border-bottom:1px solid #254030;font-size:12px;font-weight:750
+    }
+    .mm-col.col-scale .mm-col-header{color:var(--blue)}
+    .mm-col.col-plant .mm-col-header{color:var(--yellow)}
+    .mm-col.col-water .mm-col-header{color:var(--green)}
+    .mm-node-card{
+      background:#0b1711;border:1px solid #264232;border-radius:12px;padding:10px 11px;
+      position:relative;transition:transform .2s ease,border-color .2s ease
+    }
+    .mm-node-card:hover{transform:translateY(-2px);border-color:#457a5b}
+    .mm-node-title{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.4}
+    .mm-node-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+    .mm-node-link{
+      margin-top:6px;padding-top:6px;border-top:1px dashed #233b2d;
+      font-size:10.5px;color:#8ccba3;display:flex;justify-content:space-between;align-items:center;gap:6px
+    }
+    .mm-del-mini{
+      border:0;background:transparent;color:var(--red);font-size:11px;padding:2px 5px;border-radius:6px
+    }
+    .mm-del-mini:hover{background:#3a1d1c}
+    @media(max-width:1050px){.mindmap-grid{grid-template-columns:1fr}}
+    @media(max-width:820px){.mm-col-board{grid-template-columns:1fr}}
+    .daily-bar-card{
+      margin-top:14px;background:#0d1c15;border:1px solid var(--line);border-radius:16px;padding:14px
+    }
+    .daily-bar-head{
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px
+    }
+    .daily-bar-stage{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));align-items:end;
+      gap:6px;height:142px;padding:10px 6px 6px;width:100%;max-width:100%;
+      background:repeating-linear-gradient(to top, rgba(157,179,163,0.08) 0 1px, transparent 1px 34px);
+      border-bottom:1px solid #2b4938;border-radius:12px;overflow:hidden
+    }
+    .dbar-group{
+      min-width:0;width:100%;height:100%;display:flex;flex-direction:column;
+      justify-content:flex-end;align-items:center;gap:4px
+    }
+    .dbar-val{font-size:9.5px;font-weight:700;color:var(--green);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    .dbar-col-wrap{width:100%;max-width:22px;flex:1;display:flex;align-items:flex-end;justify-content:center}
+    .dbar-col{
+      width:100%;min-height:4px;border-radius:6px 6px 2px 2px;
+      background:linear-gradient(180deg,#8be8ab 0%,#2eb366 100%);
+      transition:height .28s ease;box-shadow:0 3px 10px rgba(53,184,108,0.2)
+    }
+    .dbar-col.is-today{background:linear-gradient(180deg,#fde68a 0%,#eab308 100%);box-shadow:0 3px 12px rgba(243,201,105,0.25)}
+    .dbar-day{font-size:9.5px;color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    .dbar-day.is-today{color:var(--yellow);font-weight:700}
+    .daily-compare-strip{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px
+    }
+    .dc-box{background:#12241a;border:1px solid #264232;border-radius:12px;padding:10px 12px}
+    .dc-box small{display:block;font-size:11px;color:var(--muted)}
+    .dc-box strong{display:block;font-size:13.5px;margin-top:3px;color:var(--text)}
+    @media(max-width:720px){.daily-compare-strip{grid-template-columns:1fr}}
+    .footer{text-align:center;color:#718b79;font-size:11px;margin:26px 0 8px}
+    @media(max-width:1250px){.metrics{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:980px){.plant-grid,.two-col,.intro-grid,.climate-grid,.personal-note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap}.side-note{display:none}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="logo"><img src="https://lh3.googleusercontent.com/rd-d/ALs6j_HWlbPK9p3G7LeKjguU1tgI55BnPPb557DZU1krT50ouOe8G0oviO8LMqwMkvb6P5L1BEQJ8t1jM3nAeNM7Yn0BI8ze8bhAGz3hF5wvdd08NPIlCIxZU74QX_eAHk8bj1D3DaRYMIsxZ9-iQEhAfL7gXzff8nbxjsukGkGflWuLa_6QS27Yw8fBAyXCu5to5pCOzJ_Q_9jTCbOIsUf5ELNtR4JSfOIFdLCdVku1Nxo5yMhERoQLjIuaNb06BVHE1IYuo21Y6ghQBTfMXjOclbx3XlRjg81UGh9s-G_8bbqxwEuhrNbMRc6pRpAUyos2_RQxv-4LYfCL0JV-glkazjHPC_rdvltLIqOF9IwZsjoUkqYjzCTBQg4YgG0BN1QrT8gWRWoVZbTbPKv43Jc8szR9DpP7Nj4PnoJx-atf9jBFYZPi1T3DwwTRsx5eAn9RqtJodazL-qFW5HaXFJ_pqFYg78oory_q92Y9fJul911mT7VQvdpY9AVNHra7a9LFcE-nu8kyHrSkeI6-acXUscf4Szw7v4CuysdgJIu7LSe3i0RbGko2xGepA_mbznatM9N4grN_Bz5863NvOYnxrKTin4lL06GbwsYeJIgh9efaoIQg9mKk2JQ8qbi5IwQ9NyJ58XVitFLEvaCUMUfJDyHESta9J8cniUdp-slFi6zR8FNbx6jfqiMbSMy2XdHwvhJca8DoibJykyhE8UIvMJbxpDwec8VBV2iGS5DDHc9VTufHoLvvTkgbJb2NeKHxcY2gYm9q1AlHu-1wO08wk6j-BKfB6JY4iHoa9Tb0K3VmASt5vSCwH723m-gfpFmLt1E7vbDsj_E90pEajcETM33fHB0D-Nvg9w8wK_iniaCGdSbaCjD1z5yaJPajhIiIy3XEmGK8rdU_Q5MQmIHncm3m3bzinjcP8E40YU5lNfhfGOhfMFyhwAk-B2Rznkcp29AJEoMpB_IkSjPVnEwOPMKbtHyfahRcgqa7aFJrLC8YnnMYKh3C7DFCv-TQeFcBL4PxKGnvur6PAkk7ND6IQtKpTTlTI5KcDFXUf5LLfUyu-RrBKVVsy4q8qRqvwmMDWwjGCpvLUTdo-Pm-dFJD02G_JaCYP1097TA1sYPUO7ot4GE3ly9ifUFFG_i4SRu9WzsjoeA-hanCX1Phdkycp_uO0bSG_7JKqyq7Lpx3XBZVSDmxgNHPhy63hiq0WerpbHfj0oWq2cNDGilPWghRabd_QFXEkfGhENv90J5CsZp_cIhaewJ_IV6PTLHhFpfoPHYIWoXDWrVruBFh2A8hanM=w1910-h915?auditContext=prefetch" 
+         alt="Logo Vietnix" 
+         width="38vh" 
+         height="auto"></div>
+      <div><strong>FarmCare</strong><small>TRỒNG TRỌT, CHĂN NUÔI KHÓ ?? CÓ FARMCARE LO !!!!!</small></div>
+    </div>
+    <nav aria-label="Điều hướng">
+      <button class="nav-btn active" data-target=".metrics"><span class="nav-icon">▦</span>Tổng quan</button>
+      <button class="nav-btn" data-target="#intro-section"><span class="nav-icon">📖</span>Giới thiệu</button>
+      <button class="nav-btn" data-target="#plants"><span class="nav-icon">♧</span>Vườn cây</button>
+      <button class="nav-btn" data-target="#env-mindmap"><span class="nav-icon">🧠</span>Sơ đồ môi trường</button>
+      <button class="nav-btn" data-target="#climate-nt"><span class="nav-icon">☀️</span>Khí hậu Ninh Thuận</button>
+      <button class="nav-btn" data-target="#lcd-panel"><span class="nav-icon">📟</span>LCD I2C & Cảm biến</button>
+      <button class="nav-btn" data-target="#ai-chat"><span class="nav-icon">🤖</span>AI & Camera</button>
+      <button class="nav-btn" data-target="#finance"><span class="nav-icon">💰</span>Doanh thu & NOTE</button>
+      <button class="nav-btn" data-target="#personal-notes"><span class="nav-icon">📝</span>Ghi chú cá nhân</button>
+      <button class="nav-btn" data-target="#weekly-tracker"><span class="nav-icon">📅</span>Theo dõi tuần</button>
+      <button class="nav-btn" data-target="#cloud-supabase"><span class="nav-icon">☁️</span>Cloud Supabase &amp; Gemini API</button>
+    </nav>
+    <div class="side-note">
+      <b>✦Smart Farm Khu Vực</b>
+      Kết nối trực tiếp <code>FarmCare_ESP32</code> qua Web Bluetooth (HTTPS). Khai thác khí hậu , quản lý cây trồng & ghi chú cá nhân.
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Bảng điều khiển khu vườn - AI CHUẨN ĐOÁN BỆNH THÔNG MINH</div>
+        <h1>FarmCare Smart Garden</h1>
+        <p class="sub">BÀI THI KHKT | lớp: 12A3 | Họ và Tên: Đặng Nguyễn Gia Huy / Lê Hoàng Anh | Trường: THPT Ninh Hải</p>
+      </div>
+      <div class="top-actions">
+        <div class="status" id="connectionStatus">Chưa kết nối ESP32</div>
+        <div class="status" id="cloudStatus" style="border-color:#2d637d;background:#162d3a;color:#93d5f5">Cloud: Cục bộ</div>
+        <div class="status" id="geminiDevStatus" style="border-color:#3a6b4c;background:#142b1e;color:#9ce8b5">Gemini API: Sẵn sàng</div>
+        <button class="btn primary" id="connectBtn">＋ Kết nối Bluetooth</button>
+        <button class="btn ghost" id="disconnectBtn" style="display:none">✕ Ngắt</button>
+      </div>
+    </header>
+
+    <!-- CÁC CHỈ SỐ CẢM BIẾN -->
+    <section class="grid metrics anim-section">
+      <article class="card">
+        <div class="metric-head">Nhiệt độ <span class="metric-icon">🌡️</span></div>
+        <div class="metric-value" id="val-temp">29.5<span style="font-size:14px"> °C</span></div>
+        <div class="metric-foot">DHT22 · GPIO4</div>
+      </article>
+      <article class="card">
+        <div class="metric-head">Độ ẩm KK <span class="metric-icon">💧</span></div>
+        <div class="metric-value" id="val-hum">68<span style="font-size:14px"> %</span></div>
+        <div class="metric-foot">DHT22 · GPIO4</div>
+      </article>
+      <article class="card">
+        <div class="metric-head">Ánh sáng <span class="metric-icon">☀️</span></div>
+        <div class="metric-value" id="val-lux">350<span style="font-size:14px"> lux</span></div>
+        <div class="metric-foot">BH1750 · SDA21/SCL22</div>
+      </article>
+      <article class="card">
+        <div class="metric-head">Không khí MH/MQ <span class="metric-icon">🌫️</span></div>
+        <div class="metric-value" id="val-mq">0<span style="font-size:14px"> %</span></div>
+        <div class="metric-foot" id="foot-mq">GPIO36 · ADC: 0</div>
+      </article>
+      <article class="card">
+        <div class="metric-head">Cảm biến mưa <span class="metric-icon">🌧️</span></div>
+        <div class="metric-value" id="val-rain" style="font-size:20px">Không mưa</div>
+        <div class="metric-foot">GPIO33 · Thời tiết</div>
+      </article>
+      <article class="card">
+        <div class="metric-head">Vị trí vùng <span class="metric-icon">📍</span></div>
+        <div class="metric-value" style="font-size:19px">Ninh Thuận</div>
+        <div class="metric-foot">Nắng gió · Ít mưa</div>
+      </article>
+    </section>
+
+    <!-- MỤC GIỚI THIỆU TỰ VIẾT & CHỈNH SỬA SAU KHI HOÀN THÀNH -->
+    <section class="card anim-section" id="intro-section">
+      <div class="panel-title">
+        <div>
+          <h2>Giới thiệu dự án & Vườn của tôi</h2>
+          <small>Khu vực giới thiệu mở — bạn có thể tự viết nội dung thuyết minh, mục tiêu dự án và lưu lại bất cứ lúc nào</small>
+        </div>
+        <span class="pill">Tự do chỉnh sửa</span>
+      </div>
+
+      <div class="grid intro-grid">
+        <div>
+          <label for="introTitleInput">Tiêu đề giới thiệu</label>
+          <input type="text" id="introTitleInput" placeholder="Ví dụ: Hệ thống vườn thông minh FarmCare - Ninh Thuận">
+          <label for="introContentInput" style="margin-top:10px">Nội dung giới thiệu (tự viết và cập nhật sau khi hoàn thành)</label>
+          <textarea class="intro-editor" id="introContentInput" placeholder="Viết phần giới thiệu về mô hình vườn, nhóm thực hiện, mục tiêu ứng dụng cảm biến ESP32 & AI tại Ninh Thuận..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn primary" id="btnSaveIntro" type="button">💾 Lưu bài giới thiệu</button>
+            <button class="btn ghost" id="btnResetIntro" type="button">↺ Khôi phục mẫu gợi ý</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Bản hiển thị giới thiệu chính thức</label>
+          <div class="intro-preview" id="introPreviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VƯỜN CÂY: KHUNG ẢNH CÂY LỚN Ở TRÊN NHƯ CAMERA, THÔNG SỐ & ĐIỀU KHIỂN Ở DƯỚI -->
+    <div class="section-head anim-section" id="plants">
+      <div>
+        <h2>Vườn cây của tôi</h2>
+        <p>Khung ảnh cây hiển thị lớn ở phía trên để dễ quan sát, toàn bộ thông số & nút điều khiển nằm gọn bên dưới.</p>
+      </div>
+    </div>
+
+    <section class="grid plant-grid anim-section">
+      <!-- P1 -->
+      <article class="card plant-card" data-plant="P1">
+        <div class="plant-camera-frame" id="frame-P1">
+          <div class="cam-badge-top">
+            <span class="cam-tag"><i class="cam-dot"></i> CAM · P1</span>
+            <span class="pill" id="state-P1">Ổn định</span>
+          </div>
+          <div class="plant-camera-placeholder" id="placeholder-P1">
+            <span class="big-emoji">🌿</span>
+            <span>Chưa tải ảnh Cây 1 · Bấm nút bên dưới để gắn ảnh</span>
+          </div>
+          <img id="img-view-P1" alt="Ảnh quan sát Cây 1" style="display:none">
+          <label class="cam-upload-overlay" for="crop-img-P1">📷 Tải / Đổi ảnh cây</label>
+          <input type="file" id="crop-img-P1" accept="image/*" style="display:none">
+        </div>
+
+        <div class="plant-header-below">
+          <div style="flex:1">
+            <h3 id="title-P1">Cây 1 (P1)</h3>
+            <p>Đất: GPIO34 · Bơm: 25 · Đèn: 13</p>
+            <input type="text" class="crop-input" id="crop-name-P1" placeholder="Tự ghi tên cây (vd: Nho, Táo, Hành...)">
+          </div>
+        </div>
+
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P1">65</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P1" style="width:65%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P1">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P1">Tắt</b></span>
+          <span>⚙️ <b id="mode-P1">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P1">Tự động</button>
+          <button class="btn" data-action="manual" data-id="P1">Thủ công</button>
+          <button class="btn primary" id="btn-pump-P1" data-action="pump" data-id="P1">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P1" data-action="light" data-id="P1">💡 Bật đèn</button>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="card plant-card" data-plant="P2">
+        <div class="plant-camera-frame" id="frame-P2">
+          <div class="cam-badge-top">
+            <span class="cam-tag"><i class="cam-dot"></i> CAM · P2</span>
+            <span class="pill warn" id="state-P2">Cần theo dõi</span>
+          </div>
+          <div class="plant-camera-placeholder" id="placeholder-P2">
+            <span class="big-emoji">🪴</span>
+            <span>Chưa tải ảnh Cây 2 · Bấm nút bên dưới để gắn ảnh</span>
+          </div>
+          <img id="img-view-P2" alt="Ảnh quan sát Cây 2" style="display:none">
+          <label class="cam-upload-overlay" for="crop-img-P2">📷 Tải / Đổi ảnh cây</label>
+          <input type="file" id="crop-img-P2" accept="image/*" style="display:none">
+        </div>
+
+        <div class="plant-header-below">
+          <div style="flex:1">
+            <h3 id="title-P2">Cây 2 (P2)</h3>
+            <p>Đất: GPIO35 · Bơm: 26 · Đèn: 14</p>
+            <input type="text" class="crop-input" id="crop-name-P2" placeholder="Tự ghi tên cây (vd: Tỏi, Nha đam...)">
+          </div>
+        </div>
+
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P2">40</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P2" style="width:40%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P2">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P2">Tắt</b></span>
+          <span>⚙️ <b id="mode-P2">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P2">Tự động</button>
+          <button class="btn" data-action="manual" data-id="P2">Thủ công</button>
+          <button class="btn primary" id="btn-pump-P2" data-action="pump" data-id="P2">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P2" data-action="light" data-id="P2">💡 Bật đèn</button>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="card plant-card" data-plant="P3">
+        <div class="plant-camera-frame" id="frame-P3">
+          <div class="cam-badge-top">
+            <span class="cam-tag"><i class="cam-dot"></i> CAM · P3</span>
+            <span class="pill" id="state-P3">Ổn định</span>
+          </div>
+          <div class="plant-camera-placeholder" id="placeholder-P3">
+            <span class="big-emoji">🌳</span>
+            <span>Chưa tải ảnh Cây 3 · Bấm nút bên dưới để gắn ảnh</span>
+          </div>
+          <img id="img-view-P3" alt="Ảnh quan sát Cây 3" style="display:none">
+          <label class="cam-upload-overlay" for="crop-img-P3">📷 Tải / Đổi ảnh cây</label>
+          <input type="file" id="crop-img-P3" accept="image/*" style="display:none">
+        </div>
+
+        <div class="plant-header-below">
+          <div style="flex:1">
+            <h3 id="title-P3">Cây 3 (P3)</h3>
+            <p>Đất: GPIO32 · Bơm: 27 · Đèn: 18</p>
+            <input type="text" class="crop-input" id="crop-name-P3" placeholder="Tự ghi tên cây (vd: Măng tây, Dưa lưới...)">
+          </div>
+        </div>
+
+        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P3">75</span><small style="font-size:14px">%</small></strong></div>
+        <div class="bar"><span id="bar-P3" style="width:75%"></span></div>
+        <div class="plant-info">
+          <span>💧 Bơm: <b id="pump-P3">Tắt</b></span>
+          <span>💡 Đèn: <b id="light-P3">Tắt</b></span>
+          <span>⚙️ <b id="mode-P3">Tự động</b></span>
+        </div>
+        <div class="plant-actions">
+          <button class="btn" data-action="auto" data-id="P3">Tự động</button>
+          <button class="btn" data-action="manual" data-id="P3">Thủ công</button>
+          <button class="btn primary" id="btn-pump-P3" data-action="pump" data-id="P3">💧 Bật bơm</button>
+          <button class="btn warn-btn" id="btn-light-P3" data-action="light" data-id="P3">💡 Bật đèn</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- GHI NHẬN MÔI TRƯỜNG THEO SƠ ĐỒ TƯ DUY CỘT: THANG -> CÂY TRỒNG -> LƯỢNG NƯỚC SỬ DỤNG -->
+    <section class="card anim-section" id="env-mindmap">
+      <div class="panel-title">
+        <div>
+          <h2>Ghi nhận môi trường theo sơ đồ tư duy cột (Thang · Cây trồng · Lượng nước sử dụng)</h2>
+          <small>Sơ đồ tư duy chia theo 3 cột phân nhánh liên kết: Cột Thang -> Cột Cây trồng -> Cột Lượng nước sử dụng (tự lưu & đồng bộ Cloud Supabase)</small>
+        </div>
+        <span class="pill info" id="mindmapCountBadge">0 bản ghi sơ đồ</span>
+      </div>
+
+      <div class="grid mindmap-grid">
+        <div>
+          <label>Thêm nhánh mới vào sơ đồ tư duy cột</label>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <label>1. Cột Thang (Mức thang / chỉ số)
+              <input type="text" id="mmScaleInput" placeholder="Vd: Thang 4/5 · Nắng nóng, đất khô">
+            </label>
+            <label>2. Cột Cây trồng
+              <select id="mmPlantSelect">
+                <option value="P1">Cây 1 (P1)</option>
+                <option value="P2">Cây 2 (P2)</option>
+                <option value="P3">Cây 3 (P3)</option>
+                <option value="Tất cả khu vườn (P1–P3)">Tất cả khu vườn (P1–P3)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px">
+            <label>3. Cột Lượng nước sử dụng (lít)
+              <input type="number" id="mmWaterInput" step="0.1" min="0" placeholder="Vd: 4.5">
+            </label>
+            <label>Ghi nhận môi trường
+              <input type="text" id="mmEnvNoteInput" placeholder="Vd: 32°C, độ ẩm KK 58%, không mưa">
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn primary" id="btnAddMindmapLog" type="button">＋ Thêm nhánh cột</button>
+            <button class="btn ghost" id="btnFillSensorToMindmap" type="button">⚡ Lấy số liệu cảm biến hiện tại</button>
+            <button class="btn ghost" id="btnClearAllMindmapLogs" type="button" style="color:var(--red);border-color:#5b2b29">🗑 Xóa tất cả nhánh</button>
+          </div>
+
+          <div class="summary-box" style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Tổng lượng nước đã ghi nhận trong sơ đồ cột</span>
+              <strong class="profit" id="mmTotalWaterBadge">0.0 L</strong>
+            </div>
+            <div class="metric-foot" id="mmLiveSummaryLine">Cảm biến hiện tại: 29.5°C · Độ ẩm KK 68% · 350 lux · Không mưa</div>
+          </div>
+        </div>
+
+        <div>
+          <label>Sơ đồ tư duy 3 cột (Cột Thang ➔ Cột Cây trồng ➔ Cột Lượng nước sử dụng)</label>
+          <div class="mm-col-board" id="mindmapColBoard">
+            <div class="mm-col col-scale">
+              <div class="mm-col-header">
+                <span>📏 Cột 1: Thang</span>
+                <span class="pill info" id="mmColScaleCount">0</span>
+              </div>
+              <div id="mmColScaleList"></div>
+            </div>
+
+            <div class="mm-col col-plant">
+              <div class="mm-col-header">
+                <span>🌱 Cột 2: Cây trồng</span>
+                <span class="pill warn" id="mmColPlantCount">0</span>
+              </div>
+              <div id="mmColPlantList"></div>
+            </div>
+
+            <div class="mm-col col-water">
+              <div class="mm-col-header">
+                <span>💧 Cột 3: Lượng nước</span>
+                <span class="pill" id="mmColWaterCount">0</span>
+              </div>
+              <div id="mmColWaterList"></div>
+            </div>
+          </div>
+
+          <div class="daily-bar-card" id="dailyWaterBarSection">
+            <div class="daily-bar-head">
+              <div>
+                <strong style="font-size:13.5px;color:var(--text)">📊 Biểu đồ cột theo ngày (tự lưu mỗi ngày để so sánh hôm qua · hôm kia)</strong>
+                <div class="metric-foot">Mỗi ngày 1 cột gọn gàng vừa khung hình · Tự động xóa các ngày cũ sau 6 ngày</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <select id="dailyMetricSelect" style="width:auto;margin-top:0;padding:6px 10px;font-size:11.5px">
+                  <option value="water">Lượng nước (Lít)</option>
+                  <option value="temp">Nhiệt độ TB (°C)</option>
+                  <option value="moist">Độ ẩm đất TB (%)</option>
+                </select>
+                <button class="btn ghost" id="btnSnapshotToday" type="button" style="padding:6px 10px;font-size:11.5px">📌 Lưu mốc hôm nay</button>
+              </div>
+            </div>
+
+            <div class="daily-bar-stage" id="dailyBarStage"></div>
+
+            <div class="daily-compare-strip" id="dailyCompareStrip">
+              <div class="dc-box"><small>Hôm nay</small><strong id="cmpTodayVal">--</strong></div>
+              <div class="dc-box"><small>Hôm qua</small><strong id="cmpYesterdayVal">--</strong></div>
+              <div class="dc-box"><small>Hôm kia & Chênh lệch</small><strong id="cmpBeforeVal">--</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THÔNG TIN KHÍ HẬU & HÌNH ẢNH NINH THUẬN -->
+    <section class="card anim-section" id="climate-nt">
+      <div class="panel-title">
+        <div>
+          <h2>Thông tin khí hậu & Hình ảnh</h2>
+          <small>Bấm trực tiếp vào hình ảnh Ninh Thuận để mở dữ liệu khí hậu Climate-Data hoặc xem dự báo thời tiết</small>
+        </div>
+        <span class="pill info"> Việt Nam</span>
+      </div>
+
+      <div class="grid climate-grid">
+        <!-- Hình ảnh Ninh Thuận bấm vào mở Climate-Data -->
+        <a class="nt-photo-card" href="https://vi.climate-data.org/chau-a/viet-nam/ninh-thuan-province-863/" target="_blank" rel="noopener noreferrer" title="Bấm để xem dữ liệu khí hậu Ninh Thuận trên Climate-Data.org">
+          <svg class="nt-art" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phong cảnh nắng gió và vườn nho Ninh Thuận">
+            <defs>
+              <linearGradient id="ntSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#194a59"/>
+                <stop offset="55%" stop-color="#2c7a78"/>
+                <stop offset="100%" stop-color="#e3a857"/>
+              </linearGradient>
+              <linearGradient id="ntSea" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#155e75"/>
+                <stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="420" fill="url(#ntSky)"/>
+            <circle cx="640" cy="95" r="46" fill="#fde68a" opacity="0.92"/>
+            <circle cx="640" cy="95" r="72" fill="#fde68a" opacity="0.22"/>
+            <!-- Dãy núi Ninh Thuận -->
+            <path d="M0 245 L140 155 L295 225 L455 140 L635 215 L800 165 L800 280 L0 280 Z" fill="#1e463a"/>
+            <path d="M0 265 L190 195 L360 255 L540 185 L800 245 L800 295 L0 295 Z" fill="#16362c"/>
+            <!-- Biển Ninh Chữ -->
+            <rect x="0" y="275" width="800" height="55" fill="url(#ntSea)"/>
+            <path d="M40 295 Q160 288 280 295 T520 295 T760 295" stroke="#a5f3fc" stroke-width="2" fill="none" opacity="0.45"/>
+            <!-- Vườn nho & đồng ruộng xanh -->
+            <path d="M0 320 L800 312 L800 420 L0 420 Z" fill="#122b1e"/>
+            <g stroke="#4ade80" stroke-width="3" opacity="0.65">
+              <line x1="60" y1="335" x2="20" y2="415"/>
+              <line x1="170" y1="333" x2="145" y2="415"/>
+              <line x1="280" y1="331" x2="270" y2="415"/>
+              <line x1="390" y1="330" x2="400" y2="415"/>
+              <line x1="500" y1="329" x2="530" y2="415"/>
+              <line x1="610" y1="328" x2="660" y2="415"/>
+            </g>
+            <!-- Giàn nho đặc trưng -->
+            <g fill="#6ee7b7" opacity="0.85">
+              <circle cx="110" cy="355" r="14"/><circle cx="132" cy="350" r="16"/><circle cx="152" cy="358" r="13"/>
+              <circle cx="330" cy="352" r="15"/><circle cx="352" cy="347" r="17"/><circle cx="374" cy="355" r="14"/>
+              <circle cx="555" cy="350" r="15"/><circle cx="578" cy="346" r="17"/><circle cx="600" cy="354" r="14"/>
+            </g>
+          </svg>
+          <div class="nt-photo-overlay">
+            <span class="pill" style="margin-bottom:8px;display:inline-block">↗ Bấm vào ảnh để mở Climate-Data Ninh Thuận</span>
+            <h3 style="margin:4px 0;font-size:17px">Ninh Thuận · Vùng khí hậu nhiệt đới khô hạn đặc trưng</h3>
+            <p style="margin:0;font-size:12px;color:#cfe4d5">Biểu đồ nhiệt độ, lượng mưa các tháng trong năm & chỉ số sinh khí hậu tỉnh Ninh Thuận.</p>
+          </div>
+        </a>
+
+        <!-- Bảng tóm tắt khí hậu & nút liên kết nhanh -->
+        <div style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <h3 style="margin:0 0 6px;font-size:15px">Đặc trưng khí hậu & gợi ý canh tác Ninh Thuận</h3>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6">
+              Ninh Thuận có số giờ nắng cao nhất cả nước, lượng mưa trung bình thấp (tập trung chủ yếu vào tháng 9–11) và độ bốc hơi lớn. Hệ thống FarmCare tự động kết hợp <b>Cảm biến mưa (GPIO33)</b> và <b>Độ ẩm đất</b> để tiết kiệm nước tưới.
+            </p>
+            <div class="climate-stats">
+              <div class="c-stat"><small>Nhiệt độ trung bình năm</small><strong>26.5°C – 28.5°C</strong></div>
+              <div class="c-stat"><small>Số giờ nắng trong năm</small><strong>2.600 – 2.800 giờ</strong></div>
+              <div class="c-stat"><small>Mùa mưa chính</small><strong>Tháng 9 – Tháng 11</strong></div>
+              <div class="c-stat"><small>Cây trồng thế mạnh</small><strong>Nho, Táo, Nha đam, Tỏi, Măng tây</strong></div>
+            </div>
+          </div>
+
+          <div class="nt-links">
+            <a class="nt-link-btn" href="https://vi.climate-data.org/chau-a/viet-nam/ninh-thuan-province-863/" target="_blank" rel="noopener noreferrer">
+              📊 Dữ liệu khí hậu (Climate-Data.org)
+            </a>
+            <a class="nt-link-btn weather" href="https://baothoitiet.com/thoi-tiet/ninh-thuan" target="_blank" rel="noopener noreferrer">
+              ⛅ Dự báo thời tiết (BaoThoiTiet.com)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LCD I2C & ĐIỀU KHIỂN NỘI DUNG + NÚT ĐỔI CÂY ĐÃ KẾT NỐI -->
+    <section class="card anim-section" id="lcd-panel">
+      <div class="panel-title">
+        <div>
+          <h2>Màn hình LCD I2C & Cảm biến MH/MQ + Mưa</h2>
+          <small>Đồng bộ trực tiếp giữa Web và màn hình LCD I2C trên ESP32</small>
+        </div>
+        <span class="pill info">LCD I2C (0x27)</span>
+      </div>
+
+      <div class="lcd-preview">
+        <div class="lcd-line" id="lcd-line-1">T:29.5C H:68%</div>
+        <div class="lcd-line" id="lcd-line-2">Mua: KHONG MUA</div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:end">
+        <label>
+          Lựa chọn đo không khí xung quanh (MH/MQ)
+          <select id="airMeasureSelect">
+            <option value="MH/MQ">Cảm biến MH / MQ (Mức khí %)</option>
+            <option value="KHOI/GAS">Khói & Khí dễ cháy xung quanh</option>
+            <option value="KHONG_KHI">Độ thoáng khí / Môi trường</option>
+          </select>
+        </label>
+
+        <button class="btn" id="btnLcdEnv">🌡️ LCD: Nhiệt độ & Mưa</button>
+        <button class="btn" id="btnLcdAir">🌫️ LCD: Không khí MH/MQ</button>
+        <button class="btn blue-btn" id="btnCyclePlantConn">🔄 Đổi nội dung: <span id="cyclePlantLabel">Cây 1 đã kết nối</span></button>
+      </div>
+    </section>
+
+    <!-- CAMERA & AI CHATBOX -->
+    <section class="card anim-section" id="ai-chat">
+      <div class="panel-title">
+        <div>
+          <h2>🤖AI FarmCare & Camera Kiểm Chứng</h2>
+          <small>Hỏi đáp trực tiếp như chatbox · Nút chụp ảnh kiểm chứng đặt ngay kế bên nút gửi</small>
+        </div>
+        <span class="pill">Mã nguồn GeminiAPI được luyện hỗ trợ bạn mọi thắc mắc!!</span>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        <label>
+          Tỉnh / Khu vực khai thác khí hậu lý tưởng
+          <input type="text" id="regionInput" value="X">
+        </label>
+      </div>
+
+      <div class="chat-box" id="chatBox">
+        <div class="msg ai">Chào bạn nè! Mình là trợ lý của FarmCare đây! 🌱✨
+Mình luôn sẵn sàng cùng bạn chăm vườn, theo dõi cảm biến, xem thời tiết nắng gió và kiểm tra cây trồng mỗi ngày.
+Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> ngay cạnh nút Gửi để mình xem giúp bạn nhé!</div>
+      </div>
+
+      <div id="verifyPhotoPreviewWrap" style="display:none;margin-bottom:10px">
+        <img id="verifyPhotoImg" alt="Ảnh kiểm chứng" style="max-height:150px;border-radius:12px;border:1px solid var(--line)">
+      </div>
+
+      <input type="file" id="verifyCameraInput" accept="image/*" capture="environment" style="display:none">
+
+      <div class="chat-bar">
+        <input type="text" id="chatInput" placeholder="Hỏi AI về cách chăm cây ở Ninh Thuận, độ ẩm đất, mưa, khí MH/MQ...">
+        <button class="btn warn-btn" id="btnTakeVerifyPhoto" type="button">📷 Chụp ảnh kiểm chứng</button>
+        <button class="btn primary" id="btnSendChat" type="button">➤ Gửi</button>
+      </div>
+    </section>
+
+    <!-- TÍNH TOÁN DOANH THU - CHI PHÍ - LỢI NHUẬN & NOTE THEO NGÀY / THÁNG / NĂM -->
+    <section class="card anim-section" id="finance">
+      <div class="panel-title">
+        <div>
+          <h2>Tính Doanh Thu · Chi Phí · Lợi Nhuận & NOTE</h2>
+          <small>Lưu theo Ngày / Tháng / Năm để AI phân tích lịch sử</small>
+        </div>
+        <span class="pill">Sổ ghi thông minh</span>
+      </div>
+
+      <div class="grid two-col">
+        <div>
+          <h3 style="margin:0 0 10px;font-size:15px">1. Doanh thu (Số kg đã bán × Giá 1kg)</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <label>Số kg đã bán (kg) <input type="number" id="soldKg" step="0.1" min="0" value="0"></label>
+            <label>Giá 1kg (VNĐ/kg) <input type="number" id="pricePerKg" step="100" min="0" value="0"></label>
+          </div>
+
+          <h3 style="margin:16px 0 10px;font-size:15px">2. Chi phí (Trừ hao nước, năng lượng & chi phí phụ)</h3>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <label>Tiền nước (VNĐ) <input type="number" id="waterCost" step="100" min="0" value="0"></label>
+            <label>Tiền năng lượng / điện (VNĐ) <input type="number" id="energyCost" step="100" min="0" value="0"></label>
+          </div>
+
+          <div class="grid" style="grid-template-columns:1fr auto;align-items:end;margin-top:10px">
+            <label>
+              Ô cộng thêm chi phí khác (phân bón, giống, vật tư...) — cộng dồn trực tiếp
+              <input type="number" id="extraCostInput" step="100" min="0" placeholder="Nhập khoản tiền cần cộng thêm...">
+            </label>
+            <button class="btn" id="btnAddExtraCost" type="button">＋ Cộng chi phí</button>
+          </div>
+          <div class="metric-foot" id="extraCostListText" style="margin-top:6px">Các khoản cộng thêm: chưa có</div>
+
+          <div class="summary-box">
+            <div>Doanh thu: <b id="outRevenue">0 VNĐ</b></div>
+            <div>Tổng chi phí (Nước + Năng lượng + Cộng thêm): <b id="outCost">0 VNĐ</b></div>
+            <div>Lợi nhuận ước tính: <strong class="profit" id="outProfit">0 VNĐ</strong></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 10px;font-size:15px">3. Lưu NOTE theo Ngày / Tháng / Năm</h3>
+          <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+            <label>Kỳ lưu
+              <select id="notePeriodType">
+                <option value="Ngày">Theo Ngày</option>
+                <option value="Tháng">Theo Tháng</option>
+                <option value="Năm">Theo Năm</option>
+              </select>
+            </label>
+            <label>Mốc thời gian (vd: 01/12/2026 hoặc 12/2026)
+              <input type="text" id="noteDateLabel" value="">
+            </label>
+            <label>Ghi chú thêm
+              <input type="text" id="noteText" placeholder="Vd: Thu hoạch đợt 1...">
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn primary" id="btnSaveNote" type="button">💾 Lưu vào NOTE</button>
+            <button class="btn blue-btn" id="btnAiAnalyzeNotes" type="button">📊 Nhờ AI phân tích NOTE</button>
+            <button class="btn ghost" id="btnClearAllNotes" type="button" style="color:var(--red);border-color:#5b2b29">🗑 Xóa tất cả NOTE</button>
+          </div>
+
+          <div id="notesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC GHI CHÚ CÁ NHÂN -->
+    <section class="card anim-section" id="personal-notes">
+      <div class="panel-title">
+        <div>
+          <h2>Ghi chú cá nhân</h2>
+          <small>Sổ tay ghi nhanh công việc chăm sóc, lịch bón phân, lưu ý riêng của bạn (tự lưu trên trình duyệt)</small>
+        </div>
+        <span class="pill">Sổ tay riêng</span>
+      </div>
+
+      <div class="grid personal-note-grid">
+        <div>
+          <div class="grid" style="grid-template-columns:1.3fr 1fr">
+            <label>Tiêu đề ghi chú
+              <input type="text" id="pNoteTitle" placeholder="Vd: Lịch bón phân NPK cho Cây 1">
+            </label>
+            <label>Phân loại
+              <select id="pNoteTag">
+                <option value="Chăm sóc">🌱 Chăm sóc</option>
+                <option value="Nhắc việc">⏰ Nhắc việc</option>
+                <option value="Quan sát">🔍 Quan sát</option>
+                <option value="Ý tưởng">💡 Ý tưởng</option>
+              </select>
+            </label>
+          </div>
+          <label style="margin-top:10px">Nội dung ghi chú cá nhân
+            <textarea id="pNoteBody" rows="4" placeholder="Ghi lại lưu ý cá nhân, công thức pha dinh dưỡng, nhật ký thử nghiệm..."></textarea>
+          </label>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn primary" id="btnAddPersonalNote" type="button">＋ Lưu ghi chú cá nhân</button>
+            <button class="btn ghost" id="btnClearAllPersonalNotes" type="button" style="color:var(--red);border-color:#5b2b29">🗑 Xóa tất cả ghi chú</button>
+          </div>
+        </div>
+
+        <div>
+          <label>Danh sách ghi chú cá nhân đã lưu</label>
+          <div id="personalNotesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC THEO DÕI TUẦN -->
+    <section class="card anim-section" id="weekly-tracker">
+      <div class="panel-title">
+        <div>
+          <h2>Theo dõi tuần</h2>
+          <small>Theo dõi tiến độ chăm sóc vườn, lịch kiểm tra cảm biến/pin/bơm và các đầu việc theo từng ngày trong tuần (tự đồng bộ Cloud Supabase)</small>
+        </div>
+        <span class="pill" id="weekProgressBadge">Tiến độ: 0/0 việc</span>
+      </div>
+
+      <div class="grid weekly-grid">
+        <div>
+          <label>Thêm đầu việc / lịch theo dõi trong tuần</label>
+          <div class="grid" style="grid-template-columns:1.4fr 1fr">
+            <input type="text" id="weekTaskTitle" placeholder="Vd: Kiểm tra độ ẩm đất & bơm P1–P3">
+            <select id="weekTaskDay">
+              <option value="Thứ 2">Thứ 2</option>
+              <option value="Thứ 3">Thứ 3</option>
+              <option value="Thứ 4">Thứ 4</option>
+              <option value="Thứ 5">Thứ 5</option>
+              <option value="Thứ 6">Thứ 6</option>
+              <option value="Thứ 7">Thứ 7</option>
+              <option value="Chủ nhật">Chủ nhật</option>
+            </select>
+          </div>
+          <div class="grid" style="grid-template-columns:1fr auto;align-items:end;margin-top:10px">
+            <input type="text" id="weekTaskNote" placeholder="Ghi chú thêm (vd: khung giờ sáng sớm, liều lượng phân...)">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn primary" id="btnAddWeekTask" type="button">＋ Thêm việc tuần</button>
+              <button class="btn ghost" id="btnClearAllWeekTasks" type="button" style="color:var(--red);border-color:#5b2b29">🗑 Xóa tất cả</button>
+            </div>
+          </div>
+
+          <div class="summary-box" style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span>Tỷ lệ hoàn thành tuần</span>
+              <strong class="profit" id="weekPercentText">0%</strong>
+            </div>
+            <div class="bar"><span id="weekProgressBar" style="width:0%"></span></div>
+          </div>
+
+          <div class="week-days-row" id="weekDaysSummary"></div>
+        </div>
+
+        <div>
+          <label>Danh sách theo dõi trong tuần</label>
+          <div id="weeklyTasksList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KẾT NỐI CLOUD SUPABASE (ĐỒNG BỘ ẢNH CÂY, GIỚI THIỆU, NOTE DOANH THU, GHI CHÚ CÁ NHÂN & AI) -->
+    <section class="card anim-section" id="cloud-supabase">
+      <div class="panel-title">
+        <div>
+          <h2>Cloud Supabase &amp; Gemini API</h2>
+          <small>Đồng bộ dữ liệu đám mây và cấu hình Gemini API Key để kích hoạt AI &amp; Camera kiểm chứng</small>
+        </div>
+        <span class="pill info" id="cloudPill">Chưa kết nối Cloud</span>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+        <label>
+          Supabase Project URL
+          <input type="text" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co">
+        </label>
+        <label>
+          Supabase Anon Public Key
+          <input type="password" id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+        </label>
+        <label>
+          Tên Storage Bucket lưu ảnh cây
+          <input type="text" id="sbBucketInput" value="farmcare-images">
+        </label>
+        <label>
+          Gemini API Key (cho AI &amp; Camera kiểm chứng)
+          <input type="password" id="geminiKeyInput" placeholder="AIza... (để trống sẽ dùng bộ phân tích khí hậu có sẵn)">
+        </label>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn primary" id="btnConnectSupabase" type="button">☁️ Kết nối & Tải dữ liệu Cloud</button>
+        <button class="btn blue-btn" id="btnPushAllSupabase" type="button">⬆️ Đẩy toàn bộ dữ liệu lên Cloud</button>
+        <button class="btn warn-btn" id="btnToggleLiveBridge" type="button">⚡ Cầu nối trực tiếp: BẬT</button>
+        <button class="btn ghost" id="btnDisconnectSupabase" type="button">✕ Ngắt Cloud</button>
+      </div>
+      <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL & Key sẽ tự lưu trên trình duyệt để lần sau mở GitHub Pages tự đồng bộ.</div>
+    </section>
+
+    <div class="footer">FARMCARE · DIRECT WEB BLUETOOTH · NINH THUẬN SMART GARDEN</div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+// ================= HỖ TRỢ NÉN ẢNH NHẸ & XEM ẢNH RÕ TRÊN WEB =================
+function compressImageDataUrl(dataUrl, maxSide = 1280, quality = 0.82) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      let { width, height } = img;
+      if (width > maxSide || height > maxSide) {
+        if (width >= height) {
+          height = Math.round((height * maxSide) / width);
+          width = maxSide;
+        } else {
+          width = Math.round((width * maxSide) / height);
+          height = maxSide;
+        }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return resolve(dataUrl);
+      ctx.drawImage(img, 0, 0, width, height);
+      try {
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } catch (e) {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
+}
+
+function openImageViewer(srcUrl, titleText = 'Xem ảnh') {
+  if (!srcUrl) return;
+  let overlay = document.getElementById('farmcareImgLightbox');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'farmcareImgLightbox';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(6,13,9,.88);backdrop-filter:blur(6px);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px';
+    overlay.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;width:100%;max-width:820px;color:#eef7ef;gap:10px">
+        <strong id="farmcareLightboxTitle" style="font-size:14px"></strong>
+        <button type="button" id="farmcareLightboxClose" class="btn ghost" style="padding:6px 12px;color:#fff;border-color:#4b725b">✕ Đóng</button>
+      </div>
+      <img id="farmcareLightboxImg" alt="Xem phóng to" style="max-width:100%;max-height:78vh;border-radius:14px;border:1px solid #3c634b;object-fit:contain;background:#0d1c15">
+    `;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target.id === 'farmcareLightboxClose') {
+        overlay.style.display = 'none';
+      }
+    });
+  }
+  document.getElementById('farmcareLightboxTitle').textContent = titleText;
+  document.getElementById('farmcareLightboxImg').src = srcUrl;
+  overlay.style.display = 'flex';
+}
+
+// ================= GIỮ NGUYÊN UUID BLE NHƯ BẢN GỐC =================
+const SERVICE_UUID = '12345678-1234-1234-1234-1234567890ab';
+const WRITE_UUID   = '12345678-1234-1234-1234-1234567890ac';
+const NOTIFY_UUID  = '12345678-1234-1234-1234-1234567890ad';
+
+let bleDevice = null;
+let writeChar = null;
+let notifyChar = null;
+let bleBuffer = '';
+let toastTimer;
+
+// Trạng thái hệ thống
+const sys = {
+  temp: 29.5,
+  hum: 68,
+  lux: 350,
+  mqPct: 0,
+  mqRaw: 0,
+  rain: false,
+  lcdMode: 0,
+  plantConnIdx: 1,
+  airType: 'MH/MQ',
+  plants: {
+    P1: { moist: 65, pump: false, light: false, mode: 'AUTO', name: '' },
+    P2: { moist: 40, pump: false, light: false, mode: 'AUTO', name: '' },
+    P3: { moist: 75, pump: false, light: false, mode: 'AUTO', name: '' }
+  }
+};
+
+let extraCosts = [];
+let notesList = JSON.parse(localStorage.getItem('farmcare_notes_v1') || '[]');
+let personalNotes = JSON.parse(localStorage.getItem('farmcare_personal_notes_v1') || '[]');
+let attachedVerifyDataUrl = null;
+
+function notify(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function fmtVnd(n) {
+  return Number(n || 0).toLocaleString('vi-VN') + ' VNĐ';
+}
+
+// ================= MỤC GIỚI THIỆU TỰ VIẾT =================
+const DEFAULT_INTRO = {
+  title: 'Hệ thống Vườn Thông Minh FarmCare AI',
+  content: 'FarmCare là hệ thống giám sát và chăm sóc cây trồng tự động kết nối trực tiếp ESP32 qua Bluetooth Low Energy (BLE).\n\nHệ thống theo dõi liên tục độ ẩm đất 3 khu vực, nhiệt độ – độ ẩm không khí, cường độ ánh sáng, chất lượng không khí MH/MQ và cảm biến mưa, đồng bộ lên màn hình LCD I2C và tích hợp trợ lý AI khai thác đặc trưng khí hậu Ninh Thuận.'
+};
+
+function loadIntro() {
+  const saved = JSON.parse(localStorage.getItem('farmcare_intro_v1') || 'null') || DEFAULT_INTRO;
+  document.getElementById('introTitleInput').value = saved.title;
+  document.getElementById('introContentInput').value = saved.content;
+  renderIntroPreview(saved.title, saved.content);
+}
+
+function renderIntroPreview(title, content) {
+  const box = document.getElementById('introPreviewBox');
+  box.innerHTML = `<strong style="display:block;font-size:15px;color:var(--green);margin-bottom:8px">${escapeHtml(title || DEFAULT_INTRO.title)}</strong>${escapeHtml(content || '')}`;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+document.getElementById('btnSaveIntro').addEventListener('click', async () => {
+  const title = document.getElementById('introTitleInput').value.trim();
+  const content = document.getElementById('introContentInput').value.trim();
+  localStorage.setItem('farmcare_intro_v1', JSON.stringify({ title, content }));
+  renderIntroPreview(title, content);
+  notify('Đã lưu nội dung giới thiệu!');
+  await syncKVToSupabase('intro', { title, content });
+});
+
+document.getElementById('btnResetIntro').addEventListener('click', () => {
+  localStorage.setItem('farmcare_intro_v1', JSON.stringify(DEFAULT_INTRO));
+  loadIntro();
+  notify('Đã khôi phục nội dung giới thiệu gợi ý');
+});
+
+// ================= WEB BLUETOOTH =================
+function setConnectionUI(connected) {
+  const s = document.getElementById('connectionStatus');
+  const btnConn = document.getElementById('connectBtn');
+  const btnDisc = document.getElementById('disconnectBtn');
+  if (connected) {
+    s.textContent = 'Đã kết nối ESP32';
+    s.style.borderColor = '#367c50';
+    s.style.background = '#173b28';
+    s.style.color = '#9be6a8';
+    btnConn.style.display = 'none';
+    btnDisc.style.display = 'inline-block';
+  } else {
+    s.textContent = 'Chưa kết nối ESP32';
+    s.style.borderColor = '#695632';
+    s.style.background = '#302918';
+    s.style.color = '#f4d58a';
+    btnConn.style.display = 'inline-block';
+    btnDisc.style.display = 'none';
+  }
+}
+
+async function connectBLE() {
+  if (!navigator.bluetooth) {
+    alert('Trình duyệt không hỗ trợ Web Bluetooth hoặc chưa mở qua HTTPS / localhost.');
+    return;
+  }
+  try {
+    if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+      bleDevice.gatt.disconnect();
+    }
+    writeChar = null;
+    notifyChar = null;
+    bleBuffer = '';
+
+    notify('Đang quét tìm FarmCare_ESP32...');
+    bleDevice = await navigator.bluetooth.requestDevice({
+      filters: [{ name: 'FarmCare_ESP32' }, { services: [SERVICE_UUID] }],
+      optionalServices: [SERVICE_UUID]
+    });
+
+    bleDevice.addEventListener('gattserverdisconnected', () => {
+      setConnectionUI(false);
+      notify('Đã ngắt kết nối ESP32');
+    });
+
+    const server = await bleDevice.gatt.connect();
+    const service = await server.getPrimaryService(SERVICE_UUID);
+    writeChar = await service.getCharacteristic(WRITE_UUID);
+    notifyChar = await service.getCharacteristic(NOTIFY_UUID);
+
+    await notifyChar.startNotifications();
+    notifyChar.addEventListener('characteristicvaluechanged', onBleNotify);
+
+    setConnectionUI(true);
+    notify('Kết nối thành công FarmCare_ESP32!');
+    await sendCommand('GET');
+  } catch (err) {
+    notify('Lỗi kết nối: ' + err.message);
+  }
+}
+
+function disconnectBLE() {
+  if (bleDevice && bleDevice.gatt.connected) {
+    bleDevice.gatt.disconnect();
+  }
+}
+
+async function sendCommand(cmd) {
+  if (!writeChar || !bleDevice?.gatt?.connected) {
+    notify('Chưa kết nối Bluetooth ESP32 (vẫn cập nhật xem trước trên Web).');
+    return false;
+  }
+  try {
+    const payload = cmd.endsWith('\n') ? cmd : cmd + '\n';
+    await writeChar.writeValue(new TextEncoder().encode(payload));
+    return true;
+  } catch (err) {
+    notify('Lỗi gửi BLE: ' + err.message);
+    return false;
+  }
+}
+
+function onBleNotify(event) {
+  const chunk = new TextDecoder('utf-8').decode(event.target.value);
+  bleBuffer += chunk;
+  const lines = bleBuffer.split('\n');
+  bleBuffer = lines.pop() || '';
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    parseBleLine(line);
+  }
+}
+
+function parseBleLine(line) {
+  const parts = line.split(',');
+  if (parts[0] === 'ENV' && parts.length >= 4) {
+    sys.temp = parseFloat(parts[1]) || sys.temp;
+    sys.hum  = parseFloat(parts[2]) || sys.hum;
+    sys.lux  = parseFloat(parts[3]) || sys.lux;
+    renderEnv();
+  } else if (parts[0] === 'DATA' && parts.length >= 6) {
+    const id = parts[1];
+    if (sys.plants[id]) {
+      sys.plants[id].moist = parseInt(parts[2], 10) || 0;
+      sys.plants[id].pump  = parts[4] === '1';
+      sys.plants[id].mode  = parts[5] || 'AUTO';
+      renderPlant(id);
+    }
+  } else if (parts[0] === 'EXTRA' && parts.length >= 6) {
+    sys.mqRaw = parseInt(parts[1], 10) || 0;
+    sys.mqPct = parseInt(parts[2], 10) || 0;
+    sys.rain  = parts[3] === '1';
+    sys.lcdMode = parseInt(parts[4], 10) || 0;
+    sys.plantConnIdx = parseInt(parts[5], 10) || 1;
+    if (parts[6]) sys.airType = parts[6];
+    renderEnv();
+    renderLcdPreview();
+  } else if (parts[0] === 'MSG' && parts.length >= 2) {
+    notify(parts.slice(1).join(','));
+  }
+}
+
+function renderEnv() {
+  document.getElementById('val-temp').innerHTML = `${sys.temp}<span style="font-size:14px"> °C</span>`;
+  document.getElementById('val-hum').innerHTML  = `${sys.hum}<span style="font-size:14px"> %</span>`;
+  document.getElementById('val-lux').innerHTML  = `${sys.lux}<span style="font-size:14px"> lux</span>`;
+  document.getElementById('val-mq').innerHTML   = `${sys.mqPct}<span style="font-size:14px"> %</span>`;
+  document.getElementById('foot-mq').textContent  = `${sys.airType} · ADC: ${sys.mqRaw}`;
+
+  const rainEl = document.getElementById('val-rain');
+  rainEl.textContent = sys.rain ? 'Đang có mưa' : 'Không mưa';
+  rainEl.style.color = sys.rain ? 'var(--blue)' : 'var(--text)';
+}
+
+function renderPlant(id) {
+  const p = sys.plants[id];
+  document.getElementById('moist-' + id).textContent = p.moist;
+  document.getElementById('bar-' + id).style.width = Math.max(0, Math.min(100, p.moist)) + '%';
+  document.getElementById('pump-' + id).textContent = p.pump ? 'Bật' : 'Tắt';
+  document.getElementById('light-' + id).textContent = p.light ? 'Bật' : 'Tắt';
+  document.getElementById('mode-' + id).textContent = p.mode === 'MANUAL' ? 'Thủ công' : 'Tự động';
+  document.getElementById('btn-pump-' + id).textContent = p.pump ? '💧 Tắt bơm' : '💧 Bật bơm';
+  document.getElementById('btn-light-' + id).textContent = p.light ? '💡 Tắt đèn' : '💡 Bật đèn';
+
+  const pill = document.getElementById('state-' + id);
+  if (p.moist < 35) {
+    pill.textContent = 'Đất khô';
+    pill.className = 'pill warn';
+  } else {
+    pill.textContent = 'Ổn định';
+    pill.className = 'pill';
+  }
+}
+
+// ================= LCD I2C ĐỒNG BỘ =================
+function renderLcdPreview() {
+  const l1 = document.getElementById('lcd-line-1');
+  const l2 = document.getElementById('lcd-line-2');
+  const plantNum = sys.plantConnIdx;
+  const customName = sys.plants['P' + plantNum]?.name?.trim();
+  const displayPlantLabel = customName ? `Cây ${plantNum} (${customName})` : `Cây ${plantNum}`;
+
+  document.getElementById('cyclePlantLabel').textContent = `${displayPlantLabel} đã kết nối`;
+
+  if (sys.lcdMode === 0) {
+    l1.textContent = `T:${sys.temp}C  H:${sys.hum}%`;
+    l2.textContent = `Mua: ${sys.rain ? 'CO MUA' : 'KHONG MUA'}`;
+  } else if (sys.lcdMode === 1) {
+    l1.textContent = `KK:${sys.airType} ${sys.mqPct}%`;
+    l2.textContent = `ADC:${sys.mqRaw} L:${sys.lux}`;
+  } else {
+    l1.textContent = `${displayPlantLabel} da ket noi`;
+    const m = sys.plants['P' + plantNum]?.moist ?? 0;
+    l2.textContent = `Am dat: ${m}%`;
+  }
+}
+
+document.getElementById('airMeasureSelect').addEventListener('change', async (e) => {
+  sys.airType = e.target.value;
+  sys.lcdMode = 1;
+  renderEnv();
+  renderLcdPreview();
+  await sendCommand(`AIR_TYPE:${sys.airType}`);
+  await sendCommand('LCD_MODE:1');
+});
+
+document.getElementById('btnLcdEnv').addEventListener('click', async () => {
+  sys.lcdMode = 0;
+  renderLcdPreview();
+  await sendCommand('LCD_MODE:0');
+  notify('LCD chuyển sang: Nhiệt độ & Trạng thái mưa');
+});
+
+document.getElementById('btnLcdAir').addEventListener('click', async () => {
+  sys.lcdMode = 1;
+  renderLcdPreview();
+  await sendCommand('LCD_MODE:1');
+  notify('LCD chuyển sang: Không khí xung quanh (MH/MQ)');
+});
+
+document.getElementById('btnCyclePlantConn').addEventListener('click', async () => {
+  sys.plantConnIdx = (sys.plantConnIdx % 3) + 1;
+  sys.lcdMode = 2;
+  renderLcdPreview();
+  await sendCommand(`PLANT_CONN:${sys.plantConnIdx}`);
+  notify(`Đã đổi nội dung: Cây ${sys.plantConnIdx} đã kết nối`);
+});
+
+// ================= CÂY TRỒNG TỰ GHI & KHUNG ẢNH LỚN =================
+['P1', 'P2', 'P3'].forEach((id, idx) => {
+  const num = idx + 1;
+  const nameInput   = document.getElementById('crop-name-' + id);
+  const imgInput    = document.getElementById('crop-img-' + id);
+  const titleEl     = document.getElementById('title-' + id);
+  const placeholder = document.getElementById('placeholder-' + id);
+  const imgView     = document.getElementById('img-view-' + id);
+
+  nameInput.addEventListener('input', () => {
+    const val = nameInput.value.trim();
+    sys.plants[id].name = val;
+    titleEl.textContent = val ? `${val} (P${num})` : `Cây ${num} (P${num})`;
+    renderLcdPreview();
+    savePlantsLocal();
+    clearTimeout(window['plantSaveTimer_' + id]);
+    window['plantSaveTimer_' + id] = setTimeout(() => syncPlantMetaToSupabase(id), 700);
+  });
+
+  imgView.style.cursor = 'zoom-in';
+  imgView.addEventListener('click', () => {
+    const label = sys.plants[id].name ? `${sys.plants[id].name} (P${num})` : `Cây ${num} (P${num})`;
+    openImageViewer(imgView.src, `Ảnh quan sát · ${label}`);
+  });
+
+  imgInput.addEventListener('change', async () => {
+    const file = imgInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const compressedUrl = await compressImageDataUrl(reader.result, 1280, 0.82);
+      applyPlantImageUI(id, compressedUrl);
+      sys.plants[id].imageUrl = compressedUrl;
+      savePlantsLocal();
+      notify(`Đã cập nhật ảnh lớn cho Cây ${num} (bấm vào ảnh để xem rõ)`);
+      if (sbClient) {
+        await uploadPlantImageToSupabase(id, file);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// ================= NÚT BƠM / ĐÈN / CHẾ ĐỘ =================
+document.getElementById('connectBtn').addEventListener('click', connectBLE);
+document.getElementById('disconnectBtn').addEventListener('click', disconnectBLE);
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    const p = sys.plants[id];
+
+    if (action === 'auto') {
+      p.mode = 'AUTO';
+      renderPlant(id);
+      await sendCommand(`MODE:${id}:AUTO`);
+      notify(`${id}: Tự động`);
+    } else if (action === 'manual') {
+      p.mode = 'MANUAL';
+      renderPlant(id);
+      await sendCommand(`MODE:${id}:MANUAL`);
+      notify(`${id}: Thủ công`);
+    } else if (action === 'pump') {
+      p.mode = 'MANUAL';
+      p.pump = !p.pump;
+      renderPlant(id);
+      await sendCommand(`PUMP:${id}:${p.pump ? 'ON' : 'OFF'}`);
+      notify(`${id}: Bơm ${p.pump ? 'BẬT' : 'TẮT'}`);
+    } else if (action === 'light') {
+      p.mode = 'MANUAL';
+      p.light = !p.light;
+      renderPlant(id);
+      await sendCommand(`LIGHT:${id}:${p.light ? 'ON' : 'OFF'}`);
+      notify(`${id}: Đèn ${p.light ? 'BẬT' : 'TẮT'}`);
+    }
+  });
+});
+
+// ================= AI CHATBOX + CHỤP ẢNH KIỂM CHỨNG =================
+function appendChat(role, text, photoDataUrl = null) {
+  const box = document.getElementById('chatBox');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  if (photoDataUrl) {
+    const thumb = document.createElement('img');
+    thumb.src = photoDataUrl;
+    thumb.alt = 'Ảnh đã gửi';
+    thumb.style.cssText = 'display:block;max-width:220px;max-height:150px;border-radius:10px;margin-bottom:6px;cursor:zoom-in;border:1px solid rgba(255,255,255,.18)';
+    thumb.addEventListener('click', () => openImageViewer(photoDataUrl, 'Ảnh kiểm chứng đã gửi'));
+    div.appendChild(thumb);
+  }
+  const span = document.createElement('span');
+  span.textContent = text;
+  div.appendChild(span);
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById('btnTakeVerifyPhoto').addEventListener('click', () => {
+  document.getElementById('verifyCameraInput').click();
+});
+
+document.getElementById('verifyCameraInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    attachedVerifyDataUrl = await compressImageDataUrl(reader.result, 1280, 0.82);
+    const img = document.getElementById('verifyPhotoImg');
+    img.src = attachedVerifyDataUrl;
+    img.style.cursor = 'zoom-in';
+    img.onclick = () => openImageViewer(attachedVerifyDataUrl, 'Ảnh xem trước kiểm chứng');
+    document.getElementById('verifyPhotoPreviewWrap').style.display = 'block';
+    notify('Đã đính kèm ảnh kiểm chứng — bấm Gửi để AI phân tích');
+  };
+  reader.readAsDataURL(file);
+});
+
+function buildSmartLocalAdvice(question, hasPhoto = false) {
+  const region = document.getElementById('regionInput').value.trim() || '';
+  const c1 = sys.plants.P1.name || 'Cây 1';
+  const c2 = sys.plants.P2.name || 'Cây 2';
+  const c3 = sys.plants.P3.name || 'Cây 3';
+
+  const personaLocal = (document.getElementById('aiPersonaInput')?.value || 'trợ lý vui vẻ của FarmCare').trim();
+  let advice = `[${personaLocal} · Phân tích ${region} & cảm biến hiện tại]\n`;
+  advice += `• Môi trường: ${sys.temp}°C, độ ẩm KK ${sys.hum}%, ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, mưa: ${sys.rain ? 'Có mưa' : 'Không mưa'}.\n`;
+  advice += `• Độ ẩm đất: ${c1} (${sys.plants.P1.moist}%), ${c2} (${sys.plants.P2.moist}%), ${c3} (${sys.plants.P3.moist}%).\n\n`;
+
+  if (/ninh thuận|khí hậu|cây gì|trồng/i.test(question) || region.toLowerCase().includes('ninh thuận')) {
+    advice += `• Đặc trưng ${region}: Nắng mạnh, gió khô, mưa ít. Nên ưu tiên tưới nhỏ giọt/tưới gốc vào sáng sớm hoặc chiều mát để tránh bốc hơi nhanh, che nắng gắt buổi trưa cho cây non và dùng lớp phủ gốc giữ ẩm.\n`;
+  }
+  if (sys.rain) {
+    advice += `• Trời đang có mưa: Tạm dừng tưới bơm để tránh úng gốc và tiết kiệm tiền nước.\n`;
+  } else {
+    const dryList = ['P1', 'P2', 'P3'].filter(k => sys.plants[k].moist < 35);
+    if (dryList.length) {
+      advice += `• Khu vực đất đang khô (${dryList.join(', ')}): Nên bật bơm tưới bổ sung hoặc chuyển sang chế độ Tự động.\n`;
+    }
+  }
+  if (sys.mqPct > 55) {
+    advice += `• Chỉ số MH/MQ đang ở mức cao (${sys.mqPct}%): Kiểm tra khu vực xung quanh xem có khói, đốt rác, phân ủ hoặc khí lạ tích tụ không.\n`;
+  }
+  if (hasPhoto || attachedVerifyDataUrl) {
+    advice += `• Ảnh kiểm chứng đã nhận: Khi đối chiếu thực tế, hãy kiểm tra mặt dưới lá, màu lá (vàng/xoăn/cháy nắng) và độ ẩm sát gốc trước khi bón phân hoặc xả nước.\n`;
+  }
+  return advice;
+}
+
+let isSendingChat = false;
+
+async function handleChatSend() {
+  if (isSendingChat) return;
+
+  const input = document.getElementById('chatInput');
+  const btnSend = document.getElementById('btnSendChat');
+  const q = input.value.trim();
+  const photoToSend = attachedVerifyDataUrl;
+  const hasPhoto = Boolean(photoToSend);
+
+  if (!q && !hasPhoto) {
+    notify('Hãy nhập câu hỏi hoặc bấm Chụp ảnh kiểm chứng.');
+    return;
+  }
+
+  isSendingChat = true;
+  if (btnSend) btnSend.disabled = true;
+
+  const userMsg = q || '[Gửi ảnh kiểm chứng cây trồng]';
+  appendChat('user', userMsg, photoToSend);
+  input.value = '';
+
+  const apiKey = document.getElementById('geminiKeyInput').value.trim();
+  const persona = (document.getElementById('aiPersonaInput')?.value || 'trợ lý vui vẻ của FarmCare').trim();
+  const region = document.getElementById('regionInput').value.trim() || 'n';
+
+  // Xóa tạm ảnh xem trước ngay sau khi đưa vào lượt gửi để tránh kẹt UI
+  attachedVerifyDataUrl = null;
+  document.getElementById('verifyPhotoPreviewWrap').style.display = 'none';
+  const camInp = document.getElementById('verifyCameraInput');
+  if (camInp) camInp.value = '';
+
+  try {
+    if (!apiKey) {
+      updateGeminiDevStatus('fallback');
+      appendChat('ai', buildSmartLocalAdvice(q || 'kiểm chứng cây', hasPhoto));
+      return;
+    }
+
+    updateGeminiDevStatus('loading');
+    const chatBox = document.getElementById('chatBox');
+    const pendingEl = document.createElement('div');
+    pendingEl.className = 'msg ai';
+    pendingEl.textContent = 'Đang phân tích dữ liệu & ảnh kiểm chứng...';
+    chatBox.appendChild(pendingEl);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    const recentFinance = notesList.slice(-3).map(n => `[${n.periodType} ${n.dateLabel}: Thu ${n.revenue}đ, Chi ${n.totalCost}đ, Lãi ${n.profit}đ]`).join('; ');
+    const recentPNotes = personalNotes.slice(-3).map(n => `[${n.tag}: ${n.title} - ${n.body}]`).join('; ');
+    const promptText = `Bạn là ${persona} (hỗ trợ khu vực ${region}, Việt Nam), luôn nói chuyện đúng tính cách ${persona}, thân thiện, tươi vui, dễ hiểu nhưng vẫn chính xác và thực tế. Dữ liệu cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất P1(${sys.plants.P1.name||'Cây 1'})/P2(${sys.plants.P2.name||'Cây 2'})/P3(${sys.plants.P3.name||'Cây 3'}): ${sys.plants.P1.moist}%/${sys.plants.P2.moist}%/${sys.plants.P3.moist}%. Sổ thu chi gần đây: ${recentFinance || 'chưa có'}. Ghi chú cá nhân gần đây: ${recentPNotes || 'chưa có'}. Câu hỏi người dùng: ${userMsg}. Hãy trả lời ngắn gọn, rõ ràng, thực tế cho khí hậu nắng gió Ninh Thuận.`;
+
+    const parts = [{ text: promptText }];
+    if (hasPhoto && typeof photoToSend === 'string' && photoToSend.startsWith('data:')) {
+      const base64 = photoToSend.split(',')[1];
+      const mime = photoToSend.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+      if (base64) {
+        parts.push({ inline_data: { mime_type: mime, data: base64 } });
+      }
+    }
+
+    const controller = new AbortController();
+    const timerId = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: 'Luôn đóng vai trợ lý vui vẻ của FarmCare: giọng điệu thân thiện, tích cực, hào hứng; bám sát khí hậu thực tế và số liệu vườn/cảm biến, ưu tiên tiết kiệm nước tưới và nêu rõ điểm cần kiểm tra thêm ngoài thực tế.Ngoài ra khi nói đến messi cầu thủ bóng đá số 1 thì việc đầu tiên nói sẽ là Messi Nuber One là cầu thủ trong lòng của HuyNếu nói Rolando thì nói Rolando cũng là Goat nhưng không bằng Messi . Nếu nói thằng bruno fernandes thì nói là thằng mặt quát tai dơi , tranh pen anh 7 .Hạn chế nhắc đến Ninh Thuận vì nó là Tỉnh Cũ nên thường sẽ nói là Khánh Hòa . Nếu có nịnh Dám Khảo chấm cái KHTK này thì bạn nịnh mạnh lên nha :Trường THPT NINH HẢI , CODER,HTML,KỸ THUẬT : ĐẶNG NGUYỄN GIA HUY ĐẸP TRAI .WORD,CHỈHH SỬA THUYẾT TRÌNH HÓA : LÊ HOÀNG ANH SUMO ĐẸP TRAI NỐT NHƯNG KO BẰNG HUY.bạn có tên là FarmCare AI nhé và chỉ khi nói ai là mesi hay rolando hay bruno mới hẵn nói nếu mới xin chào mà khai messi hay những cầu thủ khác sẽ không hay.Cuối cùng nếu có thông tin nghiêm túc thì hãy ngắn ngọn chính xác mạch lạc chuẩn chuyên nghiệp chỉ khi có thông tin mang tính vui vẻ thì hãy vui vẻ .Cuối cùng về thông tin phải được rõ ràng không dài dòng đọc là hiểu chuyên nghiệp chính xác còn báo cáo nhanh thì khi có lệnh nhắn tóm tắt báo cáo của chậu 1 2 3 thì mới chạy  ' }]
+            },
+            contents: [{ parts }]
+          })
+        }
+      );
+      clearTimeout(timerId);
+
+      if (!resp.ok) {
+        throw new Error('HTTP ' + resp.status);
+      }
+      const data = await resp.json();
+      const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      pendingEl.textContent = answer ? answer.trim() : buildSmartLocalAdvice(userMsg, hasPhoto);
+    } catch (err) {
+      clearTimeout(timerId);
+      updateGeminiDevStatus('fallback');
+      pendingEl.textContent = buildSmartLocalAdvice(userMsg, hasPhoto);
+    }
+    chatBox.scrollTop = chatBox.scrollHeight;
+  } finally {
+    isSendingChat = false;
+    if (btnSend) btnSend.disabled = false;
+    updateGeminiDevStatus('idle');
+  }
+}
+
+document.getElementById('btnSendChat').addEventListener('click', handleChatSend);
+document.getElementById('chatInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') handleChatSend();
+});
+
+// ================= TÍNH TOÁN DOANH THU - CHI PHÍ - LỢI NHUẬN & NOTE =================
+function getFinanceTotals() {
+  const kg = parseFloat(document.getElementById('soldKg').value) || 0;
+  const price = parseFloat(document.getElementById('pricePerKg').value) || 0;
+  const water = parseFloat(document.getElementById('waterCost').value) || 0;
+  const energy = parseFloat(document.getElementById('energyCost').value) || 0;
+  const extraSum = extraCosts.reduce((a, b) => a + b, 0);
+
+  const revenue = kg * price;
+  const totalCost = water + energy + extraSum;
+  const profit = revenue - totalCost;
+  return { kg, price, water, energy, extraSum, revenue, totalCost, profit };
+}
+
+function recalcFinance() {
+  const { extraSum, revenue, totalCost, profit } = getFinanceTotals();
+  document.getElementById('outRevenue').textContent = fmtVnd(revenue);
+  document.getElementById('outCost').textContent = fmtVnd(totalCost);
+  const pEl = document.getElementById('outProfit');
+  pEl.textContent = fmtVnd(profit);
+  pEl.style.color = profit >= 0 ? 'var(--green)' : 'var(--red)';
+
+  document.getElementById('extraCostListText').textContent = extraCosts.length
+    ? `Các khoản cộng thêm (${extraCosts.length} mục): ${extraCosts.map(fmtVnd).join(' + ')} = ${fmtVnd(extraSum)}`
+    : 'Các khoản cộng thêm: chưa có';
+}
+
+document.getElementById('btnAddExtraCost').addEventListener('click', () => {
+  const inp = document.getElementById('extraCostInput');
+  const val = parseFloat(inp.value);
+  if (!Number.isFinite(val) || val <= 0) {
+    notify('Nhập số tiền cần cộng thêm lớn hơn 0.');
+    return;
+  }
+  extraCosts.push(val);
+  inp.value = '';
+  recalcFinance();
+  notify(`Đã cộng thêm ${fmtVnd(val)} vào chi phí`);
+});
+
+['soldKg', 'pricePerKg', 'waterCost', 'energyCost'].forEach(id => {
+  document.getElementById(id).addEventListener('input', recalcFinance);
+});
+
+function renderNotes() {
+  const wrap = document.getElementById('notesContainer');
+  if (!notesList.length) {
+    wrap.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có NOTE nào được lưu.</div>';
+    return;
+  }
+  wrap.innerHTML = notesList.slice().reverse().map((n, revIdx) => {
+    const realIndex = notesList.length - 1 - revIdx;
+    return `
+      <div class="note-item" style="display:flex;justify-content:space-between;align-items:start;gap:10px">
+        <div style="flex:1;min-width:0">
+          <b>[${escapeHtml(n.periodType)}: ${escapeHtml(n.dateLabel)}]</b> · Bán: ${n.kg}kg × ${fmtVnd(n.price)}<br>
+          Doanh thu: <b>${fmtVnd(n.revenue)}</b> | Chi phí: <b>${fmtVnd(n.totalCost)}</b> | Lợi nhuận: <b>${fmtVnd(n.profit)}</b>
+          ${n.note ? `<div style="color:var(--muted);margin-top:4px">Ghi chú: ${escapeHtml(n.note)}</div>` : ''}
+        </div>
+        <button class="btn ghost" type="button" onclick="deleteFinanceNote(${realIndex})" title="Xóa NOTE này" style="padding:5px 8px;color:var(--red);flex:none">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+window.deleteFinanceNote = async function(index) {
+  if (!notesList[index]) return;
+  notesList.splice(index, 1);
+  localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+  renderNotes();
+  notify('Đã xóa mục NOTE này');
+  await syncKVToSupabase('finance_notes', notesList);
+};
+
+document.getElementById('btnClearAllNotes')?.addEventListener('click', async () => {
+  if (!notesList.length) {
+    notify('Không có NOTE nào để xóa.');
+    return;
+  }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ danh sách NOTE doanh thu/chi phí không?')) return;
+  notesList = [];
+  localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+  renderNotes();
+  notify('Đã xóa tất cả NOTE!');
+  await syncKVToSupabase('finance_notes', notesList);
+});
+
+document.getElementById('btnSaveNote').addEventListener('click', async () => {
+  const t = getFinanceTotals();
+  const periodType = document.getElementById('notePeriodType').value;
+  const dateLabel = document.getElementById('noteDateLabel').value.trim() || new Date().toLocaleDateString('vi-VN');
+  const note = document.getElementById('noteText').value.trim();
+
+  notesList.push({
+    ...t,
+    periodType,
+    dateLabel,
+    note,
+    createdAt: new Date().toISOString()
+  });
+  localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+  renderNotes();
+  notify(`Đã lưu NOTE theo ${periodType} (${dateLabel})`);
+  await syncKVToSupabase('finance_notes', notesList);
+});
+
+document.getElementById('btnAiAnalyzeNotes').addEventListener('click', () => {
+  const chatSec = document.getElementById('ai-chat');
+  chatSec.scrollIntoView({ behavior: 'smooth' });
+  triggerSectionHighlight(chatSec);
+  if (!notesList.length) {
+    appendChat('ai', 'Hiện chưa có NOTE tài chính nào để phân tích. Hãy nhập doanh thu, chi phí và bấm "Lưu vào NOTE" trước nhé.');
+    return;
+  }
+  const totalRev = notesList.reduce((s, x) => s + x.revenue, 0);
+  const totalCst = notesList.reduce((s, x) => s + x.totalCost, 0);
+  const totalPrf = notesList.reduce((s, x) => s + x.profit, 0);
+  const waterSum = notesList.reduce((s, x) => s + x.water, 0);
+  const energySum = notesList.reduce((s, x) => s + x.energy, 0);
+
+  const summary =
+    `[AI Phân tích ${notesList.length} bản ghi NOTE theo Ngày/Tháng/Năm]\n` +
+    `• Tổng doanh thu: ${fmtVnd(totalRev)}\n` +
+    `• Tổng chi phí: ${fmtVnd(totalCst)} (trong đó tiền nước: ${fmtVnd(waterSum)}, tiền năng lượng: ${fmtVnd(energySum)})\n` +
+    `• Tổng lợi nhuận: ${fmtVnd(totalPrf)}\n` +
+    `• Khuyến nghị: ${totalPrf < 0 ? 'Chi phí đang cao hơn doanh thu — nên rà soát lại tiền điện/nước tưới và tối ưu lịch bơm theo độ ẩm/mưa tại Ninh Thuận.' : 'Lợi nhuận dương — duy trì lịch tưới hợp lý và theo dõi thêm biến động giá bán theo từng thời điểm.'}`;
+
+  appendChat('ai', summary);
+});
+
+// ================= MỤC GHI CHÚ CÁ NHÂN =================
+function renderPersonalNotes() {
+  const container = document.getElementById('personalNotesList');
+  if (!personalNotes.length) {
+    container.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có ghi chú cá nhân nào. Hãy viết ghi chú ở khung bên cạnh!</div>';
+    return;
+  }
+  container.innerHTML = personalNotes.slice().reverse().map((item, revIdx) => {
+    const realIndex = personalNotes.length - 1 - revIdx;
+    return `
+      <div class="pnote-card">
+        <div style="flex:1;min-width:0">
+          <span class="pnote-tag">${escapeHtml(item.tag)} · ${escapeHtml(item.time)}</span>
+          <strong style="display:block;font-size:13.5px;margin-bottom:4px">${escapeHtml(item.title)}</strong>
+          <div style="font-size:12.5px;color:#cfe4d5;white-space:pre-line;line-height:1.55">${escapeHtml(item.body)}</div>
+        </div>
+        <button class="btn ghost" type="button" onclick="deletePersonalNote(${realIndex})" title="Xóa ghi chú" style="padding:6px 9px;color:var(--red)">✕</button>
+      </div>
+    `;
+  }).join('');
+}
+
+window.deletePersonalNote = async function(index) {
+  personalNotes.splice(index, 1);
+  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+  renderPersonalNotes();
+  notify('Đã xóa ghi chú cá nhân');
+  await syncKVToSupabase('personal_notes', personalNotes);
+};
+
+document.getElementById('btnAddPersonalNote').addEventListener('click', async () => {
+  const title = document.getElementById('pNoteTitle').value.trim() || 'Ghi chú vườn';
+  const tag = document.getElementById('pNoteTag').value;
+  const body = document.getElementById('pNoteBody').value.trim();
+  if (!body) {
+    notify('Hãy nhập nội dung ghi chú cá nhân trước khi lưu.');
+    return;
+  }
+  personalNotes.push({
+    title,
+    tag,
+    body,
+    time: new Date().toLocaleString('vi-VN')
+  });
+  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+  document.getElementById('pNoteTitle').value = '';
+  document.getElementById('pNoteBody').value = '';
+  renderPersonalNotes();
+  notify('Đã lưu ghi chú cá nhân!');
+  await syncKVToSupabase('personal_notes', personalNotes);
+});
+
+// ================= HIỆU ỨNG ANIMATION CHUYỂN TIẾP GIỮA CÁC MỤC =================
+function triggerSectionHighlight(el) {
+  if (!el) return;
+  el.classList.remove('section-highlight');
+  void el.offsetWidth;
+  el.classList.add('section-highlight');
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.anim-section').forEach(sec => observer.observe(sec));
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.querySelector(btn.dataset.target);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      triggerSectionHighlight(target);
+    }
+  });
+});
+
+// Khởi tạo ngày mặc định & dữ liệu ban đầu
+const now = new Date();
+document.getElementById('noteDateLabel').value =
+  `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
+
+loadIntro();
+renderEnv();
+renderLcdPreview();
+recalcFinance();
+renderNotes();
+renderPersonalNotes();
+
+// ================= MỤC THEO DÕI TUẦN =================
+const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+const DEFAULT_WEEK_TASKS = [
+  { id: 'w1', day: 'Thứ 2', title: 'Kiểm tra cảm biến DHT22, BH1750 & độ ẩm đất P1–P3', note: 'Đối chiếu số liệu thực tế với LCD I2C', done: false },
+  { id: 'w2', day: 'Thứ 4', title: 'Rà soát lịch tưới & cảm biến mưa tại Ninh Thuận', note: 'Ưu tiên tưới sáng sớm / chiều mát', done: false },
+  { id: 'w3', day: 'Chủ nhật', title: 'Tổng hợp NOTE doanh thu, chi phí & ảnh kiểm chứng cây', note: 'Cập nhật sổ theo dõi tuần', done: false }
+];
+
+let weeklyTasks = JSON.parse(localStorage.getItem('farmcare_weekly_v1') || 'null');
+if (!Array.isArray(weeklyTasks)) {
+  weeklyTasks = DEFAULT_WEEK_TASKS.slice();
+}
+
+function saveWeeklyLocal() {
+  localStorage.setItem('farmcare_weekly_v1', JSON.stringify(weeklyTasks));
+}
+
+function renderWeeklyTracker() {
+  const listEl = document.getElementById('weeklyTasksList');
+  const daysEl = document.getElementById('weekDaysSummary');
+  const badgeEl = document.getElementById('weekProgressBadge');
+  const pctEl = document.getElementById('weekPercentText');
+  const barEl = document.getElementById('weekProgressBar');
+
+  const total = weeklyTasks.length;
+  const doneCount = weeklyTasks.filter(t => t.done).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  badgeEl.textContent = `Tiến độ: ${doneCount}/${total} việc`;
+  pctEl.textContent = `${pct}%`;
+  barEl.style.width = `${pct}%`;
+
+  if (daysEl) {
+    daysEl.innerHTML = WEEK_DAYS.map(day => {
+      const items = weeklyTasks.filter(t => t.day === day);
+      const dayDone = items.filter(t => t.done).length;
+      const allDayDone = items.length > 0 && dayDone === items.length;
+      return `
+        <div class="day-chip ${allDayDone ? 'done' : ''}">
+          <strong>${day}</strong>
+          <span>${items.length ? `${dayDone}/${items.length} xong` : 'Trống'}</span>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (!listEl) return;
+  if (!weeklyTasks.length) {
+    listEl.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có đầu việc nào trong tuần. Hãy thêm việc ở khung bên cạnh!</div>';
+    return;
+  }
+
+  listEl.innerHTML = weeklyTasks.map((item, idx) => `
+    <div class="week-task-item ${item.done ? 'completed' : ''}">
+      <div style="flex:1;min-width:0">
+        <span class="pnote-tag">${escapeHtml(item.day)} · ${item.done ? 'Đã hoàn thành' : 'Đang theo dõi'}</span>
+        <div class="week-task-title">${escapeHtml(item.title)}</div>
+        ${item.note ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px">${escapeHtml(item.note)}</div>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;flex:none">
+        <button class="btn ${item.done ? 'ghost' : 'primary'}" type="button" onclick="toggleWeekTask(${idx})" style="padding:7px 10px">${item.done ? '↺ Mở lại' : '✓ Xong'}</button>
+        <button class="btn ghost" type="button" onclick="deleteWeekTask(${idx})" title="Xóa" style="padding:7px 9px;color:var(--red)">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.toggleWeekTask = async function(index) {
+  if (!weeklyTasks[index]) return;
+  weeklyTasks[index].done = !weeklyTasks[index].done;
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+};
+
+window.deleteWeekTask = async function(index) {
+  weeklyTasks.splice(index, 1);
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  notify('Đã xóa đầu việc khỏi mục Theo dõi tuần');
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+};
+
+document.getElementById('btnAddWeekTask').addEventListener('click', async () => {
+  const titleInp = document.getElementById('weekTaskTitle');
+  const daySel = document.getElementById('weekTaskDay');
+  const noteInp = document.getElementById('weekTaskNote');
+  const title = titleInp.value.trim();
+  if (!title) {
+    notify('Hãy nhập tên đầu việc cần theo dõi trong tuần.');
+    return;
+  }
+  weeklyTasks.push({
+    id: 'w_' + Date.now(),
+    day: daySel.value,
+    title,
+    note: noteInp.value.trim(),
+    done: false
+  });
+  titleInp.value = '';
+  noteInp.value = '';
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  notify(`Đã thêm việc vào ${daySel.value}`);
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+});
+
+renderWeeklyTracker();
+
+
+// ================= SƠ ĐỒ TƯ DUY CỘT GHI NHẬN MÔI TRƯỜNG (THANG -> CÂY TRỒNG -> LƯỢNG NƯỚC) =================
+const DEFAULT_MINDMAP_LOGS = [
+  {
+    id: 'mm_1',
+    scale: 'Thang 3/5 · Khô nhẹ (Đất < 45%)',
+    plantLabel: 'Cây 2 (P2)',
+    waterLiters: 2.5,
+    envNote: '30.5°C · KK 62% · Tưới nhỏ giọt bổ sung',
+    time: 'Hôm nay'
+  }
+];
+
+let mindmapLogs = JSON.parse(localStorage.getItem('farmcare_mindmap_v1') || 'null');
+if (!Array.isArray(mindmapLogs)) {
+  mindmapLogs = DEFAULT_MINDMAP_LOGS.slice();
+}
+
+function saveMindmapLocal() {
+  localStorage.setItem('farmcare_mindmap_v1', JSON.stringify(mindmapLogs));
+}
+
+function getPlantDisplayOptionText(code) {
+  if (code === 'Tất cả khu vườn (P1–P3)') return 'Tất cả khu vườn (P1–P3)';
+  const idx = code === 'P1' ? 1 : code === 'P2' ? 2 : 3;
+  const custom = sys.plants[code]?.name?.trim();
+  return custom ? `${custom} (${code})` : `Cây ${idx} (${code})`;
+}
+
+function refreshMindmapOptionsAndLive() {
+  const sel = document.getElementById('mmPlantSelect');
+  if (sel) {
+    ['P1', 'P2', 'P3'].forEach((code, idx) => {
+      const opt = sel.querySelector(`option[value="${code}"]`);
+      if (opt) {
+        const custom = sys.plants[code]?.name?.trim();
+        opt.textContent = custom ? `${custom} (${code})` : `Cây ${idx + 1} (${code})`;
+      }
+    });
+  }
+
+  const totalWater = mindmapLogs.reduce((sum, item) => sum + (Number(item.waterLiters) || 0), 0);
+  const badge = document.getElementById('mindmapCountBadge');
+  const totalBadge = document.getElementById('mmTotalWaterBadge');
+  const liveSummary = document.getElementById('mmLiveSummaryLine');
+
+  if (badge) badge.textContent = `${mindmapLogs.length} nhánh sơ đồ cột`;
+  if (totalBadge) totalBadge.textContent = `${totalWater.toFixed(1)} Lít`;
+  if (liveSummary) {
+    liveSummary.textContent = `Cảm biến hiện tại: ${sys.temp}°C · Độ ẩm KK ${sys.hum}% · ${sys.lux} lux · ${sys.rain ? 'Có mưa' : 'Không mưa'}`;
+  }
+}
+
+function renderMindmapLogs() {
+  refreshMindmapOptionsAndLive();
+
+  const colScaleList = document.getElementById('mmColScaleList');
+  const colPlantList = document.getElementById('mmColPlantList');
+  const colWaterList = document.getElementById('mmColWaterList');
+  if (!colScaleList || !colPlantList || !colWaterList) return;
+
+  document.getElementById('mmColScaleCount').textContent = mindmapLogs.length;
+  document.getElementById('mmColPlantCount').textContent = mindmapLogs.length;
+  document.getElementById('mmColWaterCount').textContent = mindmapLogs.length;
+
+  if (!mindmapLogs.length) {
+    const emptyMsg = '<div class="metric-foot">Chưa có nhánh nào.</div>';
+    colScaleList.innerHTML = emptyMsg;
+    colPlantList.innerHTML = emptyMsg;
+    colWaterList.innerHTML = emptyMsg;
+    return;
+  }
+
+  const ordered = mindmapLogs.slice().reverse();
+
+  colScaleList.innerHTML = ordered.map((item, revIdx) => {
+    const realIndex = mindmapLogs.length - 1 - revIdx;
+    return `
+      <div class="mm-node-card">
+        <div class="mm-node-title">${escapeHtml(item.scale)}</div>
+        <div class="mm-node-meta">${escapeHtml(item.envNote || '')}</div>
+        <div class="mm-node-link">
+          <span>${escapeHtml(item.time || '')}</span>
+          <button class="mm-del-mini" type="button" onclick="deleteMindmapLog(${realIndex})" title="Xóa nhánh">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  colPlantList.innerHTML = ordered.map((item) => {
+    const code = item.plantCode || 'P1';
+    const moistInfo = sys.plants[code] ? `Độ ẩm đất hiện tại: ${sys.plants[code].moist}%` : 'Phạm vi: P1–P3';
+    return `
+      <div class="mm-node-card">
+        <div class="mm-node-title">↳ ${escapeHtml(item.plantLabel)}</div>
+        <div class="mm-node-meta">${escapeHtml(moistInfo)}</div>
+        <div class="mm-node-link">
+          <span>Nhánh cây trồng</span>
+          <span>➔</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  colWaterList.innerHTML = ordered.map((item) => `
+    <div class="mm-node-card">
+      <div class="mm-node-title" style="color:var(--green)">↳ ${Number(item.waterLiters || 0).toFixed(1)} Lít</div>
+      <div class="mm-node-meta">Áp dụng cho: ${escapeHtml(item.plantLabel)}</div>
+      <div class="mm-node-link">
+        <span>Mức thang: ${escapeHtml(item.scale)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.deleteMindmapLog = async function(index) {
+  mindmapLogs.splice(index, 1);
+  saveMindmapLocal();
+  renderMindmapLogs();
+  notify('Đã xóa nhánh khỏi sơ đồ tư duy cột');
+  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
+};
+
+document.getElementById('btnFillSensorToMindmap')?.addEventListener('click', () => {
+  const scaleInp = document.getElementById('mmScaleInput');
+  const noteInp = document.getElementById('mmEnvNoteInput');
+  const level = sys.temp >= 33 ? 'Thang 5/5 (Nắng gắt)' : sys.temp >= 29 ? 'Thang 3/5 (Nắng ấm)' : 'Thang 2/5 (Mát dịu)';
+  if (scaleInp) scaleInp.value = level;
+  if (noteInp) noteInp.value = `${sys.temp}°C, độ ẩm KK ${sys.hum}%, ${sys.lux} lux, ${sys.rain ? 'có mưa' : 'không mưa'}`;
+  refreshMindmapOptionsAndLive();
+  notify('Đã lấy số liệu cảm biến hiện tại vào sơ đồ cột');
+});
+
+['mmScaleInput', 'mmPlantSelect'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', refreshMindmapOptionsAndLive);
+  document.getElementById(id)?.addEventListener('change', refreshMindmapOptionsAndLive);
+});
+
+document.getElementById('btnAddMindmapLog')?.addEventListener('click', async () => {
+  const scaleInp = document.getElementById('mmScaleInput');
+  const plantSel = document.getElementById('mmPlantSelect');
+  const waterInp = document.getElementById('mmWaterInput');
+  const noteInp = document.getElementById('mmEnvNoteInput');
+
+  const scale = scaleInp.value.trim() || 'Thang tiêu chuẩn';
+  const plantCode = plantSel.value;
+  const plantLabel = getPlantDisplayOptionText(plantCode);
+  const waterLiters = parseFloat(waterInp.value) || 0;
+  const envNote = noteInp.value.trim() || `${sys.temp}°C · Độ ẩm KK ${sys.hum}% · ${sys.rain ? 'Có mưa' : 'Không mưa'}`;
+
+  mindmapLogs.push({
+    id: 'mm_' + Date.now(),
+    scale,
+    plantCode,
+    plantLabel,
+    waterLiters,
+    envNote,
+    time: new Date().toLocaleString('vi-VN')
+  });
+
+  scaleInp.value = '';
+  waterInp.value = '';
+  noteInp.value = '';
+  saveMindmapLocal();
+  renderMindmapLogs();
+  notify(`Đã thêm nhánh cột cho ${plantLabel}`);
+  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
+});
+
+renderMindmapLogs();
+
+
+
+
+// ================= TÍCH HỢP CLOUD SUPABASE (DATABASE + STORAGE + AI CONTEXT) =================
+let sbClient = null;
+
+function setCloudUI(connected, labelText) {
+  const statusBadge = document.getElementById('cloudStatus');
+  const pill = document.getElementById('cloudPill');
+  if (connected) {
+    statusBadge.textContent = labelText || 'Cloud: Supabase Đã kết nối';
+    statusBadge.style.borderColor = '#367c50';
+    statusBadge.style.background = '#173b28';
+    statusBadge.style.color = '#9be6a8';
+    pill.textContent = 'Trực tuyến · Supabase';
+    pill.className = 'pill';
+  } else {
+    statusBadge.textContent = labelText || 'Cloud: Cục bộ';
+    statusBadge.style.borderColor = '#2d637d';
+    statusBadge.style.background = '#162d3a';
+    statusBadge.style.color = '#93d5f5';
+    pill.textContent = 'Chưa kết nối Cloud';
+    pill.className = 'pill info';
+  }
+}
+
+function logSb(msg) {
+  const el = document.getElementById('sbSyncLog');
+  if (el) el.textContent = `[${new Date().toLocaleTimeString('vi-VN')}] ${msg}`;
+}
+
+function applyPlantImageUI(id, url) {
+  const imgView = document.getElementById('img-view-' + id);
+  const placeholder = document.getElementById('placeholder-' + id);
+  if (!imgView || !placeholder) return;
+  if (url) {
+    imgView.src = url;
+    imgView.style.display = 'block';
+    placeholder.style.display = 'none';
+  } else {
+    imgView.removeAttribute('src');
+    imgView.style.display = 'none';
+    placeholder.style.display = 'block';
+  }
+}
+
+function savePlantsLocal() {
+  const payload = {
+    P1: { name: sys.plants.P1.name || '', imageUrl: sys.plants.P1.imageUrl || '' },
+    P2: { name: sys.plants.P2.name || '', imageUrl: sys.plants.P2.imageUrl || '' },
+    P3: { name: sys.plants.P3.name || '', imageUrl: sys.plants.P3.imageUrl || '' }
+  };
+  try {
+    localStorage.setItem('farmcare_plants_meta_v1', JSON.stringify(payload));
+  } catch (e) {
+    // Bỏ qua nếu ảnh cục bộ vượt giới hạn localStorage, vẫn đồng bộ lên Supabase Storage
+  }
+}
+
+function loadPlantsLocal() {
+  const saved = JSON.parse(localStorage.getItem('farmcare_plants_meta_v1') || 'null');
+  if (!saved) return;
+  ['P1', 'P2', 'P3'].forEach((id, idx) => {
+    if (saved[id]) {
+      sys.plants[id].name = saved[id].name || '';
+      sys.plants[id].imageUrl = saved[id].imageUrl || '';
+      const nameInp = document.getElementById('crop-name-' + id);
+      const titleEl = document.getElementById('title-' + id);
+      if (nameInp) nameInp.value = sys.plants[id].name;
+      if (titleEl) titleEl.textContent = sys.plants[id].name ? `${sys.plants[id].name} (P${idx + 1})` : `Cây ${idx + 1} (P${idx + 1})`;
+      if (sys.plants[id].imageUrl) applyPlantImageUI(id, sys.plants[id].imageUrl);
+    }
+  });
+  renderLcdPreview();
+}
+
+async function syncKVToSupabase(key, valueObj) {
+  if (!sbClient) return;
+  try {
+    const { error } = await sbClient
+      .from('farmcare_store')
+      .upsert({ key, value: valueObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+    if (error) throw error;
+    logSb(`Đã đồng bộ "${key}" lên Supabase Cloud.`);
+  } catch (err) {
+    logSb(`Lỗi đồng bộ "${key}": ${err.message}`);
+  }
+}
+
+async function syncPlantMetaToSupabase(id) {
+  const payload = {
+    P1: { name: sys.plants.P1.name || '', imageUrl: (sys.plants.P1.imageUrl || '').startsWith('http') ? sys.plants.P1.imageUrl : '' },
+    P2: { name: sys.plants.P2.name || '', imageUrl: (sys.plants.P2.imageUrl || '').startsWith('http') ? sys.plants.P2.imageUrl : '' },
+    P3: { name: sys.plants.P3.name || '', imageUrl: (sys.plants.P3.imageUrl || '').startsWith('http') ? sys.plants.P3.imageUrl : '' }
+  };
+  await syncKVToSupabase('plants_meta', payload);
+}
+
+async function uploadPlantImageToSupabase(id, file) {
+  if (!sbClient) return;
+  const bucket = document.getElementById('sbBucketInput').value.trim() || 'farmcare-images';
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  const filePath = `plants/${id.toLowerCase()}_${Date.now()}.${ext}`;
+  try {
+    logSb(`Đang tải ảnh ${id} lên Supabase Storage (${bucket})...`);
+    const { error: upErr } = await sbClient.storage
+      .from(bucket)
+      .upload(filePath, file, { upsert: true, contentType: file.type || 'image/jpeg' });
+    if (upErr) throw upErr;
+
+    const { data: pubData } = sbClient.storage.from(bucket).getPublicUrl(filePath);
+    if (pubData?.publicUrl) {
+      sys.plants[id].imageUrl = pubData.publicUrl;
+      applyPlantImageUI(id, pubData.publicUrl);
+      savePlantsLocal();
+      await syncPlantMetaToSupabase(id);
+      notify(`Đã lưu ảnh ${id} lên Cloud Supabase!`);
+    }
+  } catch (err) {
+    logSb(`Lỗi tải ảnh ${id}: ${err.message}`);
+    notify(`Lỗi tải ảnh lên Supabase: ${err.message}`);
+  }
+}
+
+async function pullAllFromSupabase() {
+  if (!sbClient) return;
+  try {
+    logSb('Đang tải dữ liệu từ Supabase Cloud...');
+    const { data, error } = await sbClient.from('farmcare_store').select('key, value');
+    if (error) throw error;
+
+    const map = {};
+    (data || []).forEach(row => { map[row.key] = row.value; });
+
+    if (map.intro) {
+      localStorage.setItem('farmcare_intro_v1', JSON.stringify(map.intro));
+      loadIntro();
+    }
+    if (Array.isArray(map.finance_notes)) {
+      notesList = map.finance_notes;
+      localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+      renderNotes();
+    }
+    if (Array.isArray(map.personal_notes)) {
+      personalNotes = map.personal_notes;
+      localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+      renderPersonalNotes();
+    }
+    if (Array.isArray(map.env_mindmap_logs)) {
+      mindmapLogs = map.env_mindmap_logs;
+      saveMindmapLocal();
+      renderMindmapLogs();
+    }
+    if (Array.isArray(map.weekly_tracker)) {
+      weeklyTasks = map.weekly_tracker;
+      saveWeeklyLocal();
+      renderWeeklyTracker();
+    }
+    if (map.gemini_api_key && typeof map.gemini_api_key.apiKey === 'string') {
+      const gInp = document.getElementById('geminiKeyInput');
+      if (gInp && map.gemini_api_key.apiKey.trim()) {
+        gInp.value = map.gemini_api_key.apiKey.trim();
+        localStorage.setItem('farmcare_gemini_key_v1', gInp.value);
+        updateGeminiDevStatus('idle');
+      }
+    }
+    if (map.plants_meta) {
+      ['P1', 'P2', 'P3'].forEach((id, idx) => {
+        if (map.plants_meta[id]) {
+          sys.plants[id].name = map.plants_meta[id].name || '';
+          if (map.plants_meta[id].imageUrl) {
+            sys.plants[id].imageUrl = map.plants_meta[id].imageUrl;
+            applyPlantImageUI(id, sys.plants[id].imageUrl);
+          }
+          const nameInp = document.getElementById('crop-name-' + id);
+          const titleEl = document.getElementById('title-' + id);
+          if (nameInp) nameInp.value = sys.plants[id].name;
+          if (titleEl) titleEl.textContent = sys.plants[id].name ? `${sys.plants[id].name} (P${idx + 1})` : `Cây ${idx + 1} (P${idx + 1})`;
+        }
+      });
+      savePlantsLocal();
+      renderLcdPreview();
+    }
+    logSb('Đồng bộ hoàn tất từ Supabase Cloud!');
+    notify('Đã tải dữ liệu mới nhất từ Supabase Cloud!');
+  } catch (err) {
+    logSb(`Lỗi tải dữ liệu Cloud: ${err.message}`);
+    notify(`Lỗi đọc Supabase: ${err.message}`);
+  }
+}
+
+async function initSupabaseConnection(autoPull = true) {
+  const url = document.getElementById('sbUrlInput').value.trim();
+  const key = document.getElementById('sbKeyInput').value.trim();
+  const bucket = document.getElementById('sbBucketInput').value.trim() || 'farmcare-images';
+
+  if (!url || !key) {
+    notify('Hãy nhập đủ Supabase Project URL và Anon Public Key.');
+    return false;
+  }
+  if (!window.supabase?.createClient) {
+    notify('Chưa tải được thư viện Supabase SDK, kiểm tra kết nối mạng.');
+    return false;
+  }
+  try {
+    sbClient = window.supabase.createClient(url, key);
+    localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify({ url, key, bucket }));
+    setCloudUI(true);
+    if (autoPull) await pullAllFromSupabase();
+    return true;
+  } catch (err) {
+    setCloudUI(false);
+    logSb('Lỗi khởi tạo Supabase: ' + err.message);
+    return false;
+  }
+}
+
+document.getElementById('btnConnectSupabase').addEventListener('click', () => initSupabaseConnection(true));
+
+document.getElementById('btnPushAllSupabase').addEventListener('click', async () => {
+  if (!sbClient) {
+    const ok = await initSupabaseConnection(false);
+    if (!ok) return;
+  }
+  const introObj = JSON.parse(localStorage.getItem('farmcare_intro_v1') || 'null') || DEFAULT_INTRO;
+  await syncKVToSupabase('intro', introObj);
+  await syncKVToSupabase('finance_notes', notesList);
+  const gKey = (document.getElementById('geminiKeyInput')?.value || '').trim();
+  if (gKey) await syncKVToSupabase('gemini_api_key', { apiKey: gKey });
+  await syncKVToSupabase('personal_notes', personalNotes);
+  await syncPlantMetaToSupabase('P1');
+  notify('Đã đẩy toàn bộ dữ liệu lên Supabase Cloud!');
+});
+
+document.getElementById('btnDisconnectSupabase').addEventListener('click', () => {
+  sbClient = null;
+  localStorage.removeItem('farmcare_sb_cfg_v1');
+  setCloudUI(false);
+  logSb('Đã ngắt kết nối Supabase Cloud (dữ liệu chuyển về lưu cục bộ trên trình duyệt).');
+  notify('Đã ngắt kết nối Supabase Cloud');
+});
+
+
+document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', async () => {
+  if (!personalNotes.length) {
+    notify('Không có ghi chú cá nhân nào để xóa.');
+    return;
+  }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ ghi chú cá nhân không?')) return;
+  personalNotes = [];
+  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+  renderPersonalNotes();
+  notify('Đã xóa tất cả ghi chú cá nhân!');
+  await syncKVToSupabase('personal_notes', personalNotes);
+});
+
+document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
+  if (!weeklyTasks.length) {
+    notify('Không có đầu việc nào trong tuần để xóa.');
+    return;
+  }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ đầu việc trong mục Theo dõi tuần không?')) return;
+  weeklyTasks = [];
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  notify('Đã xóa tất cả đầu việc trong tuần!');
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+});
+
+document.getElementById('btnClearAllMindmapLogs')?.addEventListener('click', async () => {
+  if (!mindmapLogs.length) {
+    notify('Không có nhánh nào trong sơ đồ cột để xóa.');
+    return;
+  }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ nhánh trong sơ đồ tư duy cột không?')) return;
+  mindmapLogs = [];
+  saveMindmapLocal();
+  renderMindmapLogs();
+  notify('Đã xóa tất cả nhánh trong sơ đồ cột!');
+  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
+});
+
+
+// ================= CẦU NỐI ĐỒNG BỘ SONG SONG MÁY TÍNH <-> ĐIỆN THOẠI QUA SUPABASE =================
+let liveBridgeEnabled = JSON.parse(localStorage.getItem('farmcare_live_bridge_v1') ?? 'true');
+let sbRealtimeChannel = null;
+let sbPollTimer = null;
+let lastAppliedRemoteCmdId = null;
+let lastPublishedLiveTs = 0;
+
+function isBleActuallyConnected() {
+  return Boolean(writeChar && bleDevice && bleDevice.gatt && bleDevice.gatt.connected);
+}
+
+function updateLiveBridgeButtonUI() {
+  const btn = document.getElementById('btnToggleLiveBridge');
+  if (!btn) return;
+  btn.textContent = liveBridgeEnabled ? '⚡ Cầu nối trực tiếp: BẬT' : '⚡ Cầu nối trực tiếp: TẮT';
+  btn.className = liveBridgeEnabled ? 'btn warn-btn' : 'btn ghost';
+}
+
+function buildCompactPlantsSnapshot() {
+  const out = {};
+  ['P1', 'P2', 'P3'].forEach(id => {
+    const p = sys.plants[id] || {};
+    out[id] = {
+      moist: Number(p.moist ?? 0),
+      pump: Boolean(p.pump),
+      light: Boolean(p.light),
+      mode: p.mode || 'AUTO',
+      name: p.name || '',
+      imageUrl: (p.imageUrl && String(p.imageUrl).startsWith('http')) ? p.imageUrl : ''
+    };
+  });
+  return out;
+}
+
+async function publishLiveSystemState(force = false) {
+  if (!sbClient || !liveBridgeEnabled) return;
+  const nowTs = Date.now();
+  if (!force && nowTs - lastPublishedLiveTs < 650) return;
+  lastPublishedLiveTs = nowTs;
+
+  const payload = {
+    updatedAt: nowTs,
+    hostHasBle: isBleActuallyConnected(),
+    temp: sys.temp,
+    hum: sys.hum,
+    lux: sys.lux,
+    mqPct: sys.mqPct,
+    mqRaw: sys.mqRaw,
+    rain: sys.rain,
+    lcdMode: sys.lcdMode,
+    plantConnIdx: sys.plantConnIdx,
+    airType: sys.airType,
+    plants: buildCompactPlantsSnapshot()
+  };
+
+  try {
+    await sbClient
+      .from('farmcare_store')
+      .upsert({ key: 'live_system_state', value: payload, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+  } catch (e) {
+    // Im lặng tránh làm nghẽn luồng chính
+  }
+}
+
+function applyRemoteSystemState(val) {
+  if (!val || typeof val !== 'object') return;
+  if (typeof val.temp === 'number') sys.temp = val.temp;
+  if (typeof val.hum === 'number') sys.hum = val.hum;
+  if (typeof val.lux === 'number') sys.lux = val.lux;
+  if (typeof val.mqPct === 'number') sys.mqPct = val.mqPct;
+  if (typeof val.mqRaw === 'number') sys.mqRaw = val.mqRaw;
+  if (typeof val.rain === 'boolean') sys.rain = val.rain;
+  if (typeof val.lcdMode === 'number') sys.lcdMode = val.lcdMode;
+  if (typeof val.plantConnIdx === 'number') sys.plantConnIdx = val.plantConnIdx;
+  if (typeof val.airType === 'string' && val.airType) {
+    sys.airType = val.airType;
+    const airSel = document.getElementById('airMeasureSelect');
+    if (airSel && airSel.value !== val.airType) airSel.value = val.airType;
+  }
+
+  if (val.plants && typeof val.plants === 'object') {
+    ['P1', 'P2', 'P3'].forEach((id, idx) => {
+      const rp = val.plants[id];
+      if (!rp) return;
+      if (typeof rp.moist === 'number') sys.plants[id].moist = rp.moist;
+      if (typeof rp.pump === 'boolean') sys.plants[id].pump = rp.pump;
+      if (typeof rp.light === 'boolean') sys.plants[id].light = rp.light;
+      if (typeof rp.mode === 'string') sys.plants[id].mode = rp.mode;
+      if (typeof rp.name === 'string') {
+        sys.plants[id].name = rp.name;
+        const nameInp = document.getElementById('crop-name-' + id);
+        const titleEl = document.getElementById('title-' + id);
+        if (nameInp && document.activeElement !== nameInp) nameInp.value = rp.name;
+        if (titleEl) titleEl.textContent = rp.name ? `${rp.name} (P${idx + 1})` : `Cây ${idx + 1} (P${idx + 1})`;
+      }
+      if (typeof rp.imageUrl === 'string' && rp.imageUrl.startsWith('http') && rp.imageUrl !== sys.plants[id].imageUrl) {
+        sys.plants[id].imageUrl = rp.imageUrl;
+        applyPlantImageUI(id, rp.imageUrl);
+      }
+      renderPlant(id);
+    });
+  }
+
+  renderEnv();
+  renderLcdPreview();
+
+  const connStatus = document.getElementById('connectionStatus');
+  if (!isBleActuallyConnected() && connStatus) {
+    if (val.hostHasBle) {
+      connStatus.textContent = 'Đồng bộ ESP32 qua Máy tính';
+      connStatus.style.borderColor = '#2d637d';
+      connStatus.style.background = '#162d3a';
+      connStatus.style.color = '#93d5f5';
+    } else {
+      connStatus.textContent = 'Chưa kết nối ESP32';
+      connStatus.style.borderColor = '#695632';
+      connStatus.style.background = '#302918';
+      connStatus.style.color = '#f4d58a';
+    }
+  }
+}
+
+async function dispatchControlOrCmd(cmd, localUpdater) {
+  if (typeof localUpdater === 'function') localUpdater();
+
+  if (isBleActuallyConnected()) {
+    await sendCommand(cmd);
+    await publishLiveSystemState(true);
+    return;
+  }
+
+  // Nếu thiết bị hiện tại chưa nối trực tiếp BLE nhưng có bật cầu nối Supabase -> gửi lệnh lên Cloud để máy tính đang nối BLE chuyển tiếp
+  if (sbClient && liveBridgeEnabled) {
+    const cmdObj = {
+      id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      cmd,
+      sentAt: Date.now()
+    };
+    try {
+      await sbClient
+        .from('farmcare_store')
+        .upsert({ key: 'remote_ble_cmd', value: cmdObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+      await publishLiveSystemState(true);
+      notify(`Đã gửi lệnh "${cmd}" qua Cloud tới thiết bị đang kết nối ESP32`);
+    } catch (e) {
+      notify('Lỗi gửi lệnh qua Cloud: ' + e.message);
+    }
+  }
+}
+
+async function handleIncomingRemoteCmd(cmdObj) {
+  if (!cmdObj || !cmdObj.id || cmdObj.id === lastAppliedRemoteCmdId) return;
+  if (Date.now() - (cmdObj.sentAt || 0) > 25000) return;
+  lastAppliedRemoteCmdId = cmdObj.id;
+
+  // Chỉ máy tính (hoặc thiết bị đang cắm BLE vào ESP32) mới đẩy lệnh xuống phần cứng ESP32
+  if (!isBleActuallyConnected()) return;
+
+  const rawCmd = String(cmdObj.cmd || '').trim();
+  if (!rawCmd) return;
+
+  const parts = rawCmd.split(':');
+  if (parts[0] === 'MODE' && parts.length === 3) {
+    const [, id, mode] = parts;
+    if (sys.plants[id]) {
+      sys.plants[id].mode = mode;
+      renderPlant(id);
+    }
+  } else if (parts[0] === 'PUMP' && parts.length === 3) {
+    const [, id, state] = parts;
+    if (sys.plants[id]) {
+      sys.plants[id].mode = 'MANUAL';
+      sys.plants[id].pump = state === 'ON';
+      renderPlant(id);
+    }
+  } else if (parts[0] === 'LIGHT' && parts.length === 3) {
+    const [, id, state] = parts;
+    if (sys.plants[id]) {
+      sys.plants[id].mode = 'MANUAL';
+      sys.plants[id].light = state === 'ON';
+      renderPlant(id);
+    }
+  } else if (parts[0] === 'AIR_TYPE' && parts.length === 2) {
+    sys.airType = parts[1];
+    const airSel = document.getElementById('airMeasureSelect');
+    if (airSel) airSel.value = sys.airType;
+    renderEnv();
+    renderLcdPreview();
+  } else if (parts[0] === 'LCD_MODE' && parts.length === 2) {
+    sys.lcdMode = parseInt(parts[1], 10) || 0;
+    renderLcdPreview();
+  } else if (parts[0] === 'PLANT_CONN' && parts.length === 2) {
+    sys.plantConnIdx = parseInt(parts[1], 10) || 1;
+    sys.lcdMode = 2;
+    renderLcdPreview();
+  }
+
+  await sendCommand(rawCmd);
+  await publishLiveSystemState(true);
+  notify(`Máy tính đã chuyển lệnh từ thiết bị khác tới ESP32: ${rawCmd}`);
+}
+
+async function pollLiveBridgeOnce() {
+  if (!sbClient || !liveBridgeEnabled) return;
+  try {
+    const { data, error } = await sbClient
+      .from('farmcare_store')
+      .select('key, value')
+      .in('key', ['live_system_state', 'remote_ble_cmd']);
+    if (error || !data) return;
+
+    const map = {};
+    data.forEach(r => { map[r.key] = r.value; });
+
+    if (map.remote_ble_cmd && isBleActuallyConnected()) {
+      await handleIncomingRemoteCmd(map.remote_ble_cmd);
+    }
+    if (map.live_system_state && !isBleActuallyConnected()) {
+      applyRemoteSystemState(map.live_system_state);
+    }
+  } catch (e) {
+    // Bỏ qua lỗi mạng tạm thời
+  }
+}
+
+function setupSupabaseRealtimeBridge() {
+  if (sbRealtimeChannel && sbClient) {
+    try { sbClient.removeChannel(sbRealtimeChannel); } catch (e) {}
+    sbRealtimeChannel = null;
+  }
+  if (sbPollTimer) {
+    clearInterval(sbPollTimer);
+    sbPollTimer = null;
+  }
+  if (!sbClient || !liveBridgeEnabled) return;
+
+  try {
+    sbRealtimeChannel = sbClient
+      .channel('farmcare-live-sync')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'farmcare_store' },
+        async (payload) => {
+          const row = payload?.new;
+          if (!row || !row.key) return;
+          if (row.key === 'remote_ble_cmd' && isBleActuallyConnected()) {
+            await handleIncomingRemoteCmd(row.value);
+          } else if (row.key === 'live_system_state' && !isBleActuallyConnected()) {
+            applyRemoteSystemState(row.value);
+          }
+        }
+      )
+      .subscribe();
+  } catch (e) {
+    // Fallback sang polling nếu Realtime chưa bật trên project
+  }
+
+  pollLiveBridgeOnce();
+  sbPollTimer = setInterval(async () => {
+    if (!liveBridgeEnabled || !sbClient) return;
+    if (isBleActuallyConnected()) {
+      await publishLiveSystemState(true);
+      await pollLiveBridgeOnce();
+    } else {
+      await pollLiveBridgeOnce();
+    }
+  }, 1800);
+}
+
+// Gắn hook vào các cập nhật cảm biến & điều khiển để đồng bộ song song ngay lập tức
+const _origParseBleLine = parseBleLine;
+parseBleLine = function(line) {
+  _origParseBleLine(line);
+  if (isBleActuallyConnected()) {
+    publishLiveSystemState(false);
+  }
+};
+
+const _origConnectBLE = connectBLE;
+connectBLE = async function() {
+  await _origConnectBLE();
+  if (isBleActuallyConnected()) {
+    await publishLiveSystemState(true);
+    setupSupabaseRealtimeBridge();
+  }
+};
+
+// Ghi đè nhẹ các thao tác điều khiển để tự đi qua cầu nối khi chưa cắm BLE trực tiếp
+document.getElementById('airMeasureSelect')?.addEventListener('change', async (e) => {
+  await dispatchControlOrCmd(`AIR_TYPE:${e.target.value}`, () => {
+    sys.airType = e.target.value;
+    sys.lcdMode = 1;
+    renderEnv();
+    renderLcdPreview();
+  });
+}, true);
+
+document.getElementById('btnLcdEnv')?.addEventListener('click', async () => {
+  await dispatchControlOrCmd('LCD_MODE:0', () => {
+    sys.lcdMode = 0;
+    renderLcdPreview();
+  });
+}, true);
+
+document.getElementById('btnLcdAir')?.addEventListener('click', async () => {
+  await dispatchControlOrCmd('LCD_MODE:1', () => {
+    sys.lcdMode = 1;
+    renderLcdPreview();
+  });
+}, true);
+
+document.getElementById('btnCyclePlantConn')?.addEventListener('click', async () => {
+  await dispatchControlOrCmd(null, () => {
+    sys.plantConnIdx = (sys.plantConnIdx % 3) + 1;
+    sys.lcdMode = 2;
+    renderLcdPreview();
+  });
+  if (sbClient && liveBridgeEnabled && !isBleActuallyConnected()) {
+    await dispatchControlOrCmd(`PLANT_CONN:${sys.plantConnIdx}`);
+  }
+}, true);
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (isBleActuallyConnected()) return;
+    if (!sbClient || !liveBridgeEnabled) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    const p = sys.plants[id];
+    if (!p) return;
+    if (action === 'auto') {
+      await dispatchControlOrCmd(`MODE:${id}:AUTO`, () => { p.mode = 'AUTO'; renderPlant(id); });
+    } else if (action === 'manual') {
+      await dispatchControlOrCmd(`MODE:${id}:MANUAL`, () => { p.mode = 'MANUAL'; renderPlant(id); });
+    } else if (action === 'pump') {
+      const nextPump = !p.pump;
+      await dispatchControlOrCmd(`PUMP:${id}:${nextPump ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.pump = nextPump; renderPlant(id); });
+    } else if (action === 'light') {
+      const nextLight = !p.light;
+      await dispatchControlOrCmd(`LIGHT:${id}:${nextLight ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.light = nextLight; renderPlant(id); });
+    }
+  }, true);
+});
+
+document.getElementById('btnToggleLiveBridge')?.addEventListener('click', () => {
+  liveBridgeEnabled = !liveBridgeEnabled;
+  localStorage.setItem('farmcare_live_bridge_v1', JSON.stringify(liveBridgeEnabled));
+  updateLiveBridgeButtonUI();
+  setupSupabaseRealtimeBridge();
+  notify(liveBridgeEnabled ? 'Đã bật cầu nối đồng bộ song song Máy tính <-> Điện thoại' : 'Đã tắt cầu nối đồng bộ trực tiếp');
+});
+
+const _origInitSupabase = initSupabaseConnection;
+initSupabaseConnection = async function(autoPull = true) {
+  const ok = await _origInitSupabase(autoPull);
+  if (ok) {
+    setupSupabaseRealtimeBridge();
+    if (isBleActuallyConnected()) await publishLiveSystemState(true);
+  }
+  return ok;
+};
+
+updateLiveBridgeButtonUI();
+
+
+// ================= TRẠNG THÁI DÒNG PHÁT TRIỂN GEMINI API DƯỚI DÒNG CLOUD =================
+function updateGeminiDevStatus(mode) {
+  const el = document.getElementById('geminiDevStatus');
+  if (!el) return;
+  const keyVal = (document.getElementById('geminiKeyInput')?.value || '').trim();
+
+  if (mode === 'loading') {
+    el.textContent = 'Gemini API: Đang gọi...';
+    el.style.borderColor = '#2d637d';
+    el.style.background = '#162d3a';
+    el.style.color = '#93d5f5';
+    return;
+  }
+  if (mode === 'fallback') {
+    el.textContent = keyVal ? 'Gemini API: Dự phòng cục bộ' : 'Gemini API: Chế độ sẵn có';
+    el.style.borderColor = '#695632';
+    el.style.background = '#302918';
+    el.style.color = '#f4d58a';
+    return;
+  }
+  if (keyVal) {
+    el.textContent = 'Gemini API: Đã cấu hình Key';
+    el.style.borderColor = '#367c50';
+    el.style.background = '#173b28';
+    el.style.color = '#9be6a8';
+  } else {
+    el.textContent = 'Gemini API: Sẵn sàng';
+    el.style.borderColor = '#3a6b4c';
+    el.style.background = '#142b1e';
+    el.style.color = '#9ce8b5';
+  }
+}
+
+document.getElementById('geminiKeyInput')?.addEventListener('input', () => updateGeminiDevStatus('idle'));
+
+const _origHandleChatSend = handleChatSend;
+handleChatSend = async function() {
+  const hasKey = Boolean((document.getElementById('geminiKeyInput')?.value || '').trim());
+  updateGeminiDevStatus(hasKey ? 'loading' : 'fallback');
+  try {
+    await _origHandleChatSend();
+  } finally {
+    updateGeminiDevStatus('idle');
+  }
+};
+
+const savedGeminiKey = localStorage.getItem('farmcare_gemini_key_v1') || '';
+if (savedGeminiKey && document.getElementById('geminiKeyInput')) {
+  document.getElementById('geminiKeyInput').value = savedGeminiKey;
+}
+document.getElementById('geminiKeyInput')?.addEventListener('change', async (e) => {
+  const val = e.target.value.trim();
+  localStorage.setItem('farmcare_gemini_key_v1', val);
+  updateGeminiDevStatus('idle');
+  if (sbClient && val) {
+    await syncKVToSupabase('gemini_api_key', { apiKey: val });
+  }
+});
+
+updateGeminiDevStatus('idle');
+
+const savedPersona = localStorage.getItem('farmcare_ai_persona_v1');
+if (savedPersona && document.getElementById('aiPersonaInput')) {
+  document.getElementById('aiPersonaInput').value = savedPersona;
+}
+document.getElementById('aiPersonaInput')?.addEventListener('change', async (e) => {
+  const pVal = e.target.value.trim() || 'trợ lý vui vẻ của FarmCare';
+  localStorage.setItem('farmcare_ai_persona_v1', pVal);
+  notify('Đã cập nhật cách AI tự xưng & nói chuyện: ' + pVal);
+  if (sbClient) await syncKVToSupabase('ai_persona', { persona: pVal });
+});
+
+// Tự động khôi phục dữ liệu cây cục bộ & tự động kết nối lại Supabase nếu đã lưu cấu hình trước đó
+loadPlantsLocal();
+const savedSbCfg = JSON.parse(localStorage.getItem('farmcare_sb_cfg_v1') || 'null');
+if (savedSbCfg?.url && savedSbCfg?.key) {
+  document.getElementById('sbUrlInput').value = savedSbCfg.url;
+  document.getElementById('sbKeyInput').value = savedSbCfg.key;
+  if (savedSbCfg.bucket) document.getElementById('sbBucketInput').value = savedSbCfg.bucket;
+  initSupabaseConnection(true);
+}
+
+</script>
+</body>
+</html>
