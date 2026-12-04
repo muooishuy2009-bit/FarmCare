@@ -78,7 +78,6 @@
     h2{font-size:18px;margin:0}
     .section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
 
-    /* Mục Giới Thiệu Dự Án / Tác Giả */
     .intro-grid{grid-template-columns:1.35fr 1fr;align-items:stretch}
     .intro-editor{
       width:100%;min-height:130px;resize:vertical;background:#0f1f17;color:var(--text);
@@ -90,7 +89,6 @@
       font-size:13.5px;line-height:1.68;color:#dcece0;white-space:pre-line;min-height:130px;margin-top:8px
     }
 
-    /* Vườn cây 2 cây P1 & P2 */
     .plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .plant-card{display:flex;flex-direction:column;padding:16px}
     .plant-camera-frame{
@@ -143,7 +141,6 @@
     }
     .lcd-line{font-size:15px;letter-spacing:1px;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    /* Khí hậu & Hình ảnh */
     .climate-grid{grid-template-columns:1.1fr 1fr;align-items:stretch}
     .nt-photo-card{
       position:relative;border-radius:16px;overflow:hidden;border:1px solid #355843;
@@ -170,7 +167,6 @@
     .c-stat small{display:block;color:var(--muted);font-size:11px}
     .c-stat strong{display:block;font-size:15px;color:var(--text);margin-top:3px}
 
-    /* Chatbox & Camera */
     .chat-box{
       background:#0e1c15;border:1px solid var(--line);border-radius:16px;padding:14px;
       max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0
@@ -181,7 +177,6 @@
     .chat-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .chat-bar input[type=text]{flex:1;min-width:200px;margin-top:0}
 
-    /* Tài chính & Ghi chú cá nhân */
     .note-item{border:1px solid var(--line);background:#102018;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:10px;position:relative}
     .note-item b{color:var(--green)}
     .summary-box{background:#102018;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:6px;font-size:13px}
@@ -198,7 +193,6 @@
     .toast{position:fixed;right:20px;bottom:20px;background:#e2f8e8;color:#123321;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:650;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:99}
     .toast.show{opacity:1;transform:translateY(0)}
 
-    /* Mục Theo dõi tuần */
     .weekly-grid{grid-template-columns:1.05fr 1.25fr}
     .week-days-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
     .day-chip{
@@ -219,7 +213,6 @@
     .week-task-title{font-size:13px;font-weight:650}
     .week-task-item.completed .week-task-title{text-decoration:line-through;color:var(--muted)}
 
-    /* ================= SƠ ĐỒ TƯ DUY CỘT + 2 NÚT CHỨC NĂNG ================= */
     .mindmap-toolbar{
       display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px
     }
@@ -268,7 +261,6 @@
     }
     .mm-del-mini:hover{background:#3a1d1c}
 
-    /* Khu vực Biểu đồ cột & Biểu đồ hình tròn */
     .analytics-panel{
       background:#0d1c15;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px
     }
@@ -302,7 +294,6 @@
     .dbar-day{font-size:10px;color:var(--muted);white-space:nowrap}
     .dbar-day.is-today{color:var(--yellow);font-weight:750}
 
-    /* Biểu đồ tròn Donut SVG */
     .pie-chart-wrap{
       display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center;
       background:#102219;border:1px solid #244030;border-radius:14px;padding:14px
@@ -372,7 +363,6 @@
       </div>
     </header>
 
-    <!-- CÁC CHỈ SỐ CẢM BIẾN -->
     <section class="grid metrics anim-section">
       <article class="card">
         <div class="metric-head">Nhiệt độ <span class="metric-icon">🌡️</span></div>
@@ -406,7 +396,6 @@
       </article>
     </section>
 
-    <!-- MỤC GIỚI THIỆU -->
     <section class="card anim-section" id="intro-section">
       <div class="panel-title">
         <div>
@@ -435,7 +424,6 @@
       </div>
     </section>
 
-    <!-- VƯỜN CÂY: CHỈ NHẬN CÂY 1 (P1) VÀ CÂY 2 (P2) -->
     <div class="section-head anim-section" id="plants">
       <div>
         <h2>Vườn cây của tôi (Cây 1 &amp; Cây 2)</h2>
@@ -444,7 +432,6 @@
     </div>
 
     <section class="grid plant-grid anim-section">
-      <!-- P1 -->
       <article class="card plant-card" data-plant="P1">
         <div class="plant-camera-frame" id="frame-P1">
           <div class="cam-badge-top">
@@ -483,7 +470,6 @@
         </div>
       </article>
 
-      <!-- P2 -->
       <article class="card plant-card" data-plant="P2">
         <div class="plant-camera-frame" id="frame-P2">
           <div class="cam-badge-top">
@@ -523,7 +509,6 @@
       </article>
     </section>
 
-    <!-- SƠ ĐỒ TƯ DUY CỘT: 2 NÚT CHỨC NĂNG (KIỂM CHỨNG SÂU & BIỂU ĐỒ CỘT / TRÒN CHU TRÌNH 7 NGÀY) -->
     <section class="card anim-section" id="env-mindmap">
       <div class="panel-title">
         <div>
@@ -533,13 +518,11 @@
         <span class="pill info" id="mindmapCountBadge">Chu trình 7 ngày</span>
       </div>
 
-      <!-- 2 NÚT CHÍNH CỦA PHẦN TƯ DUY CỘT -->
       <div class="mindmap-toolbar">
         <button class="mm-mode-btn active" id="btnDeepInspectMode" type="button">🔍 Kiểm chứng sâu (Lịch sử 2 cây)</button>
         <button class="mm-mode-btn chart-btn" id="btnToggleChartShapeMode" type="button">📊 Đổi sơ đồ: Biểu đồ Cột ⇄ Hình Tròn</button>
       </div>
 
-      <!-- CHẾ ĐỘ 1: KIỂM CHỨNG SÂU (XEM LỊCH SỬ 2 CÂY THEO 3 CỘT TƯ DUY) -->
       <div id="viewDeepInspectPanel">
         <div class="grid mindmap-grid">
           <div>
@@ -624,7 +607,6 @@
         </div>
       </div>
 
-      <!-- CHẾ ĐỘ 2: BIỂU ĐỒ CỘT & BIỂU ĐỒ HÌNH TRÒN CHU TRÌNH 7 NGÀY (TỰ XÓA NGÀY CŨ NHẤT KHI THÊM NGÀY MỚI) -->
       <div id="viewChartCyclePanel" style="display:none">
         <div class="analytics-panel">
           <div class="chart-controls-bar">
@@ -646,12 +628,10 @@
             </div>
           </div>
 
-          <!-- Khung vẽ Biểu đồ Cột -->
           <div id="barChartWrapper">
             <div class="daily-bar-stage" id="dailyBarStage"></div>
           </div>
 
-          <!-- Khung vẽ Biểu đồ Hình Tròn (Donut SVG) -->
           <div id="pieChartWrapper" style="display:none">
             <div class="pie-chart-wrap" id="pieChartStage"></div>
           </div>
@@ -666,7 +646,6 @@
       </div>
     </section>
 
-    <!-- THÔNG TIN KHÍ HẬU & HÌNH ẢNH -->
     <section class="card anim-section" id="climate-nt">
       <div class="panel-title">
         <div>
@@ -745,7 +724,6 @@
       </div>
     </section>
 
-    <!-- LCD I2C & ĐIỀU KHIỂN NỘI DUNG + NÚT ĐỔI 2 CÂY -->
     <section class="card anim-section" id="lcd-panel">
       <div class="panel-title">
         <div>
@@ -776,7 +754,6 @@
       </div>
     </section>
 
-    <!-- CAMERA & AI CHATBOX -->
     <section class="card anim-section" id="ai-chat">
       <div class="panel-title">
         <div>
@@ -812,7 +789,6 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       </div>
     </section>
 
-    <!-- TÍNH TOÁN DOANH THU - CHI PHÍ - LỢI NHUẬN & NOTE -->
     <section class="card anim-section" id="finance">
       <div class="panel-title">
         <div>
@@ -881,7 +857,6 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       </div>
     </section>
 
-    <!-- MỤC GHI CHÚ CÁ NHÂN -->
     <section class="card anim-section" id="personal-notes">
       <div class="panel-title">
         <div>
@@ -922,7 +897,6 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       </div>
     </section>
 
-    <!-- MỤC THEO DÕI TUẦN -->
     <section class="card anim-section" id="weekly-tracker">
       <div class="panel-title">
         <div>
@@ -973,7 +947,6 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       </div>
     </section>
 
-    <!-- KẾT NỐI CLOUD SUPABASE & GEMINI API (ĐỒNG BỘ TOÀN DIỆN MÁY TÍNH <-> ĐIỆN THOẠI) -->
     <section class="card anim-section" id="cloud-supabase">
       <div class="panel-title">
         <div>
@@ -997,14 +970,22 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
           <input type="text" id="sbBucketInput" value="farmcare-images">
         </label>
         <label>
-          Gemini API Key (cho AI &amp; Camera kiểm chứng)
-          <input type="password" id="geminiKeyInput" placeholder="AIza... (tự động đồng bộ sang điện thoại)">
+          Gemini / AI API Key (cho AI &amp; Camera kiểm chứng)
+          <input type="password" id="geminiKeyInput" placeholder="AIza... hoặc sk-... (tự động đồng bộ sang điện thoại)">
+        </label>
+        <label>
+          Chế độ AI &amp; Model (chạy song song)
+          <select id="parallelAiProviderSelect">
+            <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI / Tương thích OpenAI</option>
+          </select>
         </label>
       </div>
 
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button class="btn primary" id="btnConnectSupabase" type="button">☁️ Kết nối &amp; Tải dữ liệu Cloud</button>
         <button class="btn blue-btn" id="btnPushAllSupabase" type="button">⬆️ Đẩy toàn bộ dữ liệu &amp; ảnh lên Cloud</button>
+        <button class="btn primary" id="btnRunParallelAiSupa" type="button">⚡ Chạy song song AI + Supabase</button>
         <button class="btn warn-btn" id="btnCopyMobileSyncLink" type="button">📱 Sao chép Link đồng bộ nhanh cho Điện thoại</button>
         <button class="btn warn-btn" id="btnToggleLiveBridge" type="button">⚡ Cầu nối trực tiếp: BẬT</button>
         <button class="btn ghost" id="btnDisconnectSupabase" type="button">✕ Ngắt Cloud</button>
@@ -1019,7 +1000,6 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// ================= HỖ TRỢ NÉN ẢNH NHẸ & ĐỒNG BỘ ẢNH 2 CÂY GIỮA ĐIỆN THOẠI <-> PC =================
 function compressImageDataUrl(dataUrl, maxSide = 960, quality = 0.78) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -1077,7 +1057,6 @@ function openImageViewer(srcUrl, titleText = 'Xem ảnh') {
   overlay.style.display = 'flex';
 }
 
-// ================= GIỮ NGUYÊN UUID BLE NHƯ BẢN GỐC =================
 const SERVICE_UUID = '12345678-1234-1234-1234-1234567890ab';
 const WRITE_UUID   = '12345678-1234-1234-1234-1234567890ac';
 const NOTIFY_UUID  = '12345678-1234-1234-1234-1234567890ad';
@@ -1088,7 +1067,6 @@ let notifyChar = null;
 let bleBuffer = '';
 let toastTimer;
 
-// Trạng thái hệ thống (CHỈ 2 CÂY: P1 VÀ P2)
 const sys = {
   temp: 29.5,
   hum: 68,
@@ -1127,7 +1105,6 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 
-// ================= MỤC GIỚI THIỆU TỰ VIẾT =================
 const DEFAULT_INTRO = {
   title: 'Hệ thống Vườn Thông Minh FarmCare AI (2 Cây)',
   content: 'FarmCare là hệ thống giám sát và chăm sóc 2 khu vực cây trồng (Cây 1 & Cây 2) kết nối ESP32 qua Bluetooth Low Energy (BLE) và đồng bộ thời gian thực giữa Máy tính và Điện thoại.\n\nHệ thống theo dõi liên tục độ ẩm đất 2 cây, nhiệt độ – độ ẩm không khí, cường độ ánh sáng, chất lượng không khí MH/MQ và cảm biến mưa, quản lý chu trình nước 7 ngày xoay vòng tiết kiệm tài nguyên.'
@@ -1160,7 +1137,6 @@ document.getElementById('btnResetIntro').addEventListener('click', () => {
   notify('Đã khôi phục nội dung giới thiệu gợi ý');
 });
 
-// ================= WEB BLUETOOTH (HỖ TRỢ TỐT TRÊN CẢ ANDROID & PC) =================
 function setConnectionUI(connected) {
   const s = document.getElementById('connectionStatus');
   const btnConn = document.getElementById('connectBtn');
@@ -1182,6 +1158,14 @@ function setConnectionUI(connected) {
   }
 }
 
+function onBleDisconnected() {
+  writeChar = null;
+  notifyChar = null;
+  bleBuffer = '';
+  setConnectionUI(false);
+  notify('Đã ngắt kết nối ESP32');
+}
+
 async function connectBLE() {
   if (!navigator.bluetooth) {
     alert('Trình duyệt trên máy này chưa hỗ trợ Web Bluetooth trực tiếp. Nếu dùng iPhone hoặc trình duyệt không có BLE, bạn vẫn điều khiển và xem mọi dữ liệu đồng bộ qua Cloud Supabase!');
@@ -1189,7 +1173,8 @@ async function connectBLE() {
   }
   try {
     if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
-      bleDevice.gatt.disconnect();
+      try { bleDevice.gatt.disconnect(); } catch (e) {}
+      await new Promise(r => setTimeout(r, 250));
     }
     writeChar = null;
     notifyChar = null;
@@ -1201,10 +1186,8 @@ async function connectBLE() {
       optionalServices: [SERVICE_UUID]
     });
 
-    bleDevice.addEventListener('gattserverdisconnected', () => {
-      setConnectionUI(false);
-      notify('Đã ngắt kết nối ESP32');
-    });
+    bleDevice.removeEventListener('gattserverdisconnected', onBleDisconnected);
+    bleDevice.addEventListener('gattserverdisconnected', onBleDisconnected);
 
     const server = await bleDevice.gatt.connect();
     const service = await server.getPrimaryService(SERVICE_UUID);
@@ -1212,12 +1195,16 @@ async function connectBLE() {
     notifyChar = await service.getCharacteristic(NOTIFY_UUID);
 
     await notifyChar.startNotifications();
+    notifyChar.removeEventListener('characteristicvaluechanged', onBleNotify);
     notifyChar.addEventListener('characteristicvaluechanged', onBleNotify);
 
     setConnectionUI(true);
     notify('Kết nối thành công FarmCare_ESP32!');
     await sendCommand('GET');
   } catch (err) {
+    writeChar = null;
+    notifyChar = null;
+    setConnectionUI(false);
     notify('Lỗi kết nối: ' + err.message);
   }
 }
@@ -1265,7 +1252,6 @@ function parseBleLine(line) {
     updateTodayCycleFromLive();
   } else if (parts[0] === 'DATA' && parts.length >= 6) {
     const id = parts[1];
-    // Chỉ nhận Cây 1 (P1) và Cây 2 (P2), bỏ qua P3
     if (id === 'P1' || id === 'P2') {
       sys.plants[id].moist = parseInt(parts[2], 10) || 0;
       sys.plants[id].pump  = parts[4] === '1';
@@ -1279,7 +1265,7 @@ function parseBleLine(line) {
     sys.rain  = parts[3] === '1';
     sys.lcdMode = parseInt(parts[4], 10) || 0;
     const rawIdx = parseInt(parts[5], 10) || 1;
-    sys.plantConnIdx = (rawIdx === 2) ? 2 : 1; // Chỉ giới hạn Cây 1 và Cây 2
+    sys.plantConnIdx = (rawIdx === 2) ? 2 : 1;
     if (parts[6]) sys.airType = parts[6];
     renderEnv();
     renderLcdPreview();
@@ -1322,7 +1308,6 @@ function renderPlant(id) {
   }
 }
 
-// ================= LCD I2C ĐỒNG BỘ (CHỈ CÂY 1 & CÂY 2) =================
 function renderLcdPreview() {
   const l1 = document.getElementById('lcd-line-1');
   const l2 = document.getElementById('lcd-line-2');
@@ -1345,7 +1330,6 @@ function renderLcdPreview() {
   }
 }
 
-// ================= ĐỒNG BỘ ẢNH & TÊN 2 CÂY (CÂY 1 & CÂY 2) GIỮA ĐIỆN THOẠI VÀ MÁY TÍNH =================
 function applyPlantImageUI(id, url) {
   const imgView = document.getElementById('img-view-' + id);
   const placeholder = document.getElementById('placeholder-' + id);
@@ -1421,7 +1405,6 @@ function loadPlantsLocal() {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = async () => {
-      // Nén 2 phiên bản: bản hiển thị rõ (960px) và bản đồng bộ nhanh qua Database nếu Storage chưa bật (480px)
       const displayUrl = await compressImageDataUrl(reader.result, 960, 0.8);
       const syncThumbUrl = await compressImageDataUrl(reader.result, 480, 0.68);
 
@@ -1442,10 +1425,9 @@ function loadPlantsLocal() {
   });
 });
 
-// ================= SƠ ĐỒ TƯ DUY CỘT: 2 NÚT (KIỂM CHỨNG SÂU & BIỂU ĐỒ CỘT / TRÒN 7 NGÀY XOAY VÒNG) =================
-let mindmapActiveView = 'deep'; // 'deep' = Kiểm chứng sâu | 'chart' = Biểu đồ cột / hình tròn
-let chartShapeType = 'bar';     // 'bar' = Biểu đồ cột | 'pie' = Biểu đồ hình tròn
-let activeChartMetric = 'water'; // 'water' | 'moist' | 'temp' | 'avgWater'
+let mindmapActiveView = 'deep';
+let chartShapeType = 'bar';
+let activeChartMetric = 'water';
 
 const DEFAULT_MINDMAP_LOGS = [
   {
@@ -1472,7 +1454,6 @@ let mindmapLogs = JSON.parse(localStorage.getItem('farmcare_mindmap_v2') || 'nul
 if (!Array.isArray(mindmapLogs)) {
   mindmapLogs = DEFAULT_MINDMAP_LOGS.slice();
 } else {
-  // Lọc bỏ mọi bản ghi P3 cũ nếu có
   mindmapLogs = mindmapLogs.filter(x => x.plantCode !== 'P3');
 }
 
@@ -1480,7 +1461,6 @@ function saveMindmapLocal() {
   localStorage.setItem('farmcare_mindmap_v2', JSON.stringify(mindmapLogs));
 }
 
-// Chu trình trượt 7 ngày (đủ 7 ngày, thêm ngày mới sẽ xóa ngày cũ nhất)
 function formatShortDate(d) {
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
 }
@@ -1515,7 +1495,6 @@ if (!Array.isArray(cycle7Days) || cycle7Days.length !== 7) {
 }
 
 function saveCycle7Local() {
-  // Luôn giữ tối đa 7 ngày (cắt bỏ ngày cũ nhất ở đầu mảng nếu > 7)
   while (cycle7Days.length > 7) {
     cycle7Days.shift();
   }
@@ -1679,7 +1658,6 @@ document.getElementById('btnAddMindmapLog')?.addEventListener('click', async () 
     time: new Date().toLocaleString('vi-VN')
   });
 
-  // Cộng lượng nước vào ngày hôm nay trong chu trình 7 ngày
   if (cycle7Days.length && waterLiters > 0) {
     const todayRec = cycle7Days[cycle7Days.length - 1];
     if (plantCode === 'P1') todayRec.waterP1 = Number((todayRec.waterP1 + waterLiters).toFixed(2));
@@ -1712,7 +1690,6 @@ document.getElementById('btnClearAllMindmapLogs')?.addEventListener('click', asy
   await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
 });
 
-// Vẽ Biểu đồ Cột & Biểu đồ Hình Tròn cho chu trình 7 ngày
 function getMetricValueForDay(dayObj, metric, idx) {
   const totalDayWater = (Number(dayObj.waterP1) || 0) + (Number(dayObj.waterP2) || 0);
   if (metric === 'water') return Number(totalDayWater.toFixed(1));
@@ -1750,7 +1727,6 @@ function renderCycle7Chart() {
   const values = cycle7Days.map((d, idx) => getMetricValueForDay(d, activeChartMetric, idx));
   const maxVal = Math.max(...values, 1);
 
-  // Cập nhật các ô so sánh nhanh
   const todayVal = values[values.length - 1] ?? 0;
   const yestVal  = values[values.length - 2] ?? 0;
   const avg7     = values.length ? (values.reduce((a, b) => a + b, 0) / values.length) : 0;
@@ -1763,7 +1739,6 @@ function renderCycle7Chart() {
   document.getElementById('cmpAvg7Val').textContent = `${avg7.toFixed(1)} ${unit}`;
   document.getElementById('cmpSplitVal').textContent = `Cây 1: ${Math.round((sumP1 / sumBoth) * 100)}% · Cây 2: ${Math.round((sumP2 / sumBoth) * 100)}%`;
 
-  // 1. Vẽ biểu đồ cột
   const barWrap = document.getElementById('barChartWrapper');
   const pieWrap = document.getElementById('pieChartWrapper');
   if (chartShapeType === 'bar') {
@@ -1785,7 +1760,6 @@ function renderCycle7Chart() {
       `;
     }).join('');
   } else {
-    // 2. Vẽ biểu đồ hình tròn Donut SVG (7 ngày)
     barWrap.style.display = 'none';
     pieWrap.style.display = 'block';
     const pieStage = document.getElementById('pieChartStage');
@@ -1836,7 +1810,6 @@ function renderCycle7Chart() {
   }
 }
 
-// 2 Nút chính của Sơ đồ tư duy cột
 document.getElementById('btnDeepInspectMode')?.addEventListener('click', () => {
   mindmapActiveView = 'deep';
   document.getElementById('btnDeepInspectMode').classList.add('active');
@@ -1855,7 +1828,6 @@ document.getElementById('btnToggleChartShapeMode')?.addEventListener('click', ()
     document.getElementById('viewDeepInspectPanel').style.display = 'none';
     document.getElementById('viewChartCyclePanel').style.display = 'block';
   } else {
-    // Đang ở chế độ biểu đồ -> chuyển qua lại giữa Cột và Hình tròn
     chartShapeType = (chartShapeType === 'bar') ? 'pie' : 'bar';
   }
   btn.textContent = chartShapeType === 'bar'
@@ -1873,9 +1845,8 @@ document.querySelectorAll('#chartMetricPills .metric-tab').forEach(tab => {
   });
 });
 
-// Nút "Sang ngày mới": tự xóa 1 ngày cũ nhất (đầu mảng) và thêm 1 ngày mới (cuối mảng) -> luôn đúng 7 ngày
 document.getElementById('btnRollNextCycleDay')?.addEventListener('click', async () => {
-  const removedDay = cycle7Days.shift(); // Xóa 1 ngày cũ nhất
+  const removedDay = cycle7Days.shift();
   const lastDay = cycle7Days[cycle7Days.length - 1];
   const nextDate = new Date(lastDay?.dateKey || new Date().toISOString().slice(0, 10));
   nextDate.setDate(nextDate.getDate() + 1);
@@ -1904,7 +1875,6 @@ document.getElementById('btnSnapshotToday')?.addEventListener('click', async () 
   await syncKVToSupabase('cycle_7_days', cycle7Days);
 });
 
-// ================= AI CHATBOX + CHỤP ẢNH KIỂM CHỨNG =================
 function appendChat(role, text, photoDataUrl = null) {
   const box = document.getElementById('chatBox');
   const div = document.createElement('div');
@@ -1967,6 +1937,127 @@ function buildSmartLocalAdvice(question, hasPhoto = false) {
   return advice;
 }
 
+const PARALLEL_AI_CFG_KEY = 'farmcare_parallel_ai_cfg_v1';
+
+function getParallelAIConfig() {
+  const saved = JSON.parse(localStorage.getItem(PARALLEL_AI_CFG_KEY) || '{}');
+  const gemKey = (document.getElementById('geminiKeyInput')?.value || '').trim() || localStorage.getItem('farmcare_gemini_key_v1') || '';
+  return {
+    provider: saved.provider || 'gemini',
+    endpoint: saved.endpoint || 'https://generativelanguage.googleapis.com/v1beta/models',
+    model: saved.model || 'gemini-2.5-flash',
+    apiKey: saved.apiKey || gemKey
+  };
+}
+
+function saveParallelAIConfig(partial) {
+  const curr = getParallelAIConfig();
+  const next = { ...curr, ...partial };
+  localStorage.setItem(PARALLEL_AI_CFG_KEY, JSON.stringify(next));
+  if (next.apiKey) {
+    localStorage.setItem('farmcare_gemini_key_v1', next.apiKey);
+    const gInp = document.getElementById('geminiKeyInput');
+    if (gInp && document.activeElement !== gInp) gInp.value = next.apiKey;
+    updateGeminiDevStatus('idle');
+  }
+  return next;
+}
+
+async function callConfiguredAIParallel(promptText, extraPayload = {}, photoDataUrl = null) {
+  const cfg = getParallelAIConfig();
+  const key = (document.getElementById('geminiKeyInput')?.value || '').trim() || cfg.apiKey;
+  if (!key) {
+    throw new Error('Chưa cấu hình API Key AI');
+  }
+  const region = document.getElementById('regionInput')?.value.trim() || 'Khánh Hòa';
+  const fullPrompt = `Khu vực: ${region}. Cảm biến hiện tại: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất Cây 1(${sys.plants.P1.name||'Cây 1'}): ${sys.plants.P1.moist}%, Đất Cây 2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P2.moist}%. Dữ liệu: ${JSON.stringify(extraPayload)}. Yêu cầu: ${promptText}`;
+
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), 15000);
+  try {
+    if (cfg.provider === 'openai') {
+      const endpoint = (cfg.endpoint || 'https://api.openai.com/v1/chat/completions').replace(/\/$/, '');
+      const model = cfg.model || 'gpt-4o-mini';
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${key}`
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: 'Bạn là trợ lý FarmCare AI hỗ trợ chăm sóc vườn 2 cây tại Khánh Hòa, trả lời rõ ràng, ngắn gọn bằng tiếng Việt.' },
+            { role: 'user', content: fullPrompt }
+          ],
+          temperature: 0.25
+        })
+      });
+      if (!resp.ok) throw new Error('AI HTTP ' + resp.status);
+      const data = await resp.json();
+      const text = data?.choices?.[0]?.message?.content?.trim() || '';
+      if (!text) throw new Error('AI trả về rỗng');
+      return text;
+    } else {
+      const endpoint = (cfg.endpoint || 'https://generativelanguage.googleapis.com/v1beta/models').replace(/\/$/, '');
+      const model = cfg.model || 'gemini-2.5-flash';
+      const parts = [{ text: fullPrompt }];
+      if (photoDataUrl && typeof photoDataUrl === 'string' && photoDataUrl.startsWith('data:')) {
+        const base64 = photoDataUrl.split(',')[1];
+        const mime = photoDataUrl.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+        if (base64) parts.push({ inline_data: { mime_type: mime, data: base64 } });
+      }
+      const resp = await fetch(
+        `${endpoint}/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: 'Bạn là FarmCare AI thân thiện, chính xác, hỗ trợ chăm sóc vườn 2 cây tại Khánh Hòa, ưu tiên tiết kiệm nước tưới.' }]
+            },
+            contents: [{ parts }]
+          })
+        }
+      );
+      if (!resp.ok) throw new Error('Gemini HTTP ' + resp.status);
+      const data = await resp.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+      if (!text) throw new Error('Gemini trả về rỗng');
+      return text;
+    }
+  } finally {
+    clearTimeout(timerId);
+  }
+}
+
+async function runParallelAISupabase(promptText, extraPayload = {}, photoDataUrl = null) {
+  const aiPromise = callConfiguredAIParallel(promptText, extraPayload, photoDataUrl);
+  const supaPromise = sbClient
+    ? (async () => {
+        await syncKVToSupabase('live_telemetry_snapshot', {
+          updatedAt: new Date().toISOString(),
+          prompt: promptText,
+          temp: sys.temp,
+          hum: sys.hum,
+          lux: sys.lux,
+          mqPct: sys.mqPct,
+          rain: sys.rain,
+          plants: buildCompactPlantsSnapshot(),
+          extra: extraPayload
+        });
+        const { data, error } = await sbClient.from('farmcare_store').select('key, value');
+        if (error) throw error;
+        return data || [];
+      })()
+    : Promise.resolve({ skipped: true });
+
+  const [aiSettled, supaSettled] = await Promise.allSettled([aiPromise, supaPromise]);
+  return { aiSettled, supaSettled };
+}
+
 let isSendingChat = false;
 
 async function handleChatSend() {
@@ -2013,44 +2104,19 @@ async function handleChatSend() {
     chatBox.appendChild(pendingEl);
     chatBox.scrollTop = chatBox.scrollHeight;
 
-    const promptText = `Bạn là trợ lý FarmCare AI (hỗ trợ khu vực ${region}, Việt Nam). Dữ liệu cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất Cây 1(${sys.plants.P1.name||'Cây 1'}): ${sys.plants.P1.moist}%, Đất Cây 2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P2.moist}%. Câu hỏi: ${userMsg}. Hãy trả lời ngắn gọn, rõ ràng, thực tế.`;
-
-    const parts = [{ text: promptText }];
-    if (hasPhoto && typeof photoToSend === 'string' && photoToSend.startsWith('data:')) {
-      const base64 = photoToSend.split(',')[1];
-      const mime = photoToSend.match(/data:(.*?);/)?.[1] || 'image/jpeg';
-      if (base64) {
-        parts.push({ inline_data: { mime_type: mime, data: base64 } });
-      }
-    }
-
-    const controller = new AbortController();
-    const timerId = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: 'Bạn là FarmCare AI thân thiện, chính xác, hỗ trợ chăm sóc vườn 2 cây tại Khánh Hòa, ưu tiên tiết kiệm nước tưới.' }]
-            },
-            contents: [{ parts }]
-          })
-        }
-      );
-      clearTimeout(timerId);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      pendingEl.textContent = answer ? answer.trim() : buildSmartLocalAdvice(userMsg, hasPhoto);
-    } catch (err) {
-      clearTimeout(timerId);
+    const { aiSettled, supaSettled } = await runParallelAISupabase(
+      userMsg,
+      { hasPhoto, region },
+      hasPhoto ? photoToSend : null
+    );
+    if (aiSettled.status === 'fulfilled' && aiSettled.value) {
+      pendingEl.textContent = aiSettled.value;
+    } else {
       updateGeminiDevStatus('fallback');
       pendingEl.textContent = buildSmartLocalAdvice(userMsg, hasPhoto);
+    }
+    if (supaSettled.status === 'fulfilled' && Array.isArray(supaSettled.value)) {
+      logSb('Đã đồng bộ song song AI + Supabase lúc ' + new Date().toLocaleTimeString('vi-VN'));
     }
     chatBox.scrollTop = chatBox.scrollHeight;
   } finally {
@@ -2065,7 +2131,6 @@ document.getElementById('chatInput').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') handleChatSend();
 });
 
-// ================= TÍNH TOÁN DOANH THU - CHI PHÍ - LỢI NHUẬN & NOTE =================
 function getFinanceTotals() {
   const kg = parseFloat(document.getElementById('soldKg').value) || 0;
   const price = parseFloat(document.getElementById('pricePerKg').value) || 0;
@@ -2173,7 +2238,6 @@ document.getElementById('btnAiAnalyzeNotes').addEventListener('click', () => {
   appendChat('ai', `[AI Phân tích ${notesList.length} bản ghi NOTE]\n• Tổng doanh thu: ${fmtVnd(totalRev)}\n• Tổng chi phí: ${fmtVnd(totalCst)}\n• Tổng lợi nhuận: ${fmtVnd(totalPrf)}`);
 });
 
-// ================= MỤC GHI CHÚ CÁ NHÂN =================
 function renderPersonalNotes() {
   const container = document.getElementById('personalNotesList');
   if (!personalNotes.length) {
@@ -2226,7 +2290,6 @@ document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', a
   await syncKVToSupabase('personal_notes', personalNotes);
 });
 
-// ================= MỤC THEO DÕI TUẦN =================
 const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 const DEFAULT_WEEK_TASKS = [
   { id: 'w1', day: 'Thứ 2', title: 'Kiểm tra cảm biến DHT22, BH1750 & độ ẩm đất Cây 1 – Cây 2', note: 'Đối chiếu số liệu thực tế với LCD I2C', done: false },
@@ -2329,7 +2392,6 @@ document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async
   await syncKVToSupabase('weekly_tracker', weeklyTasks);
 });
 
-// ================= ĐỒNG BỘ TOÀN DIỆN ĐIỆN THOẠI <-> MÁY TÍNH QUA SUPABASE =================
 let sbClient = null;
 let liveBridgeEnabled = JSON.parse(localStorage.getItem('farmcare_live_bridge_v1') ?? 'true');
 let sbRealtimeChannel = null;
@@ -2386,7 +2448,6 @@ async function syncKVToSupabase(key, valueObj) {
   }
 }
 
-// Đồng bộ tên & hình ảnh 2 cây (hỗ trợ cả URL Storage lẫn ảnh nén DataURL để điện thoại luôn nhận được ảnh ngay cả khi chưa tạo Bucket)
 async function syncPlantMetaToSupabase(id) {
   const payload = {};
   ['P1', 'P2'].forEach(pid => {
@@ -2423,7 +2484,6 @@ async function uploadPlantImageToSupabase(id, file, fallbackThumbDataUrl) {
       return;
     }
   } catch (err) {
-    // Fallback: đồng bộ trực tiếp ảnh nén qua bảng farmcare_store để điện thoại vẫn thấy ảnh ngay lập tức
     logSb(`Chuyển sang đồng bộ ảnh trực tiếp qua Database cho ${id}...`);
     if (fallbackThumbDataUrl) {
       sys.plants[id].syncDataUrl = fallbackThumbDataUrl;
@@ -2673,6 +2733,7 @@ async function pullAllFromSupabase() {
       const gInp = document.getElementById('geminiKeyInput');
       if (gInp) gInp.value = map.gemini_api_key.apiKey.trim();
       localStorage.setItem('farmcare_gemini_key_v1', map.gemini_api_key.apiKey.trim());
+      saveParallelAIConfig({ apiKey: map.gemini_api_key.apiKey.trim() });
       updateGeminiDevStatus('idle');
     }
     if (map.plants_meta) {
@@ -2785,7 +2846,6 @@ async function initSupabaseConnection(autoPull = true) {
   }
 }
 
-// Nút sao chép Link đồng bộ nhanh cho Điện thoại (đính kèm URL + Key + GeminiKey trên URL Hash để điện thoại mở 1 chạm là đồng bộ hết)
 document.getElementById('btnCopyMobileSyncLink')?.addEventListener('click', async () => {
   const url = document.getElementById('sbUrlInput').value.trim();
   const key = document.getElementById('sbKeyInput').value.trim();
@@ -2806,7 +2866,6 @@ document.getElementById('btnCopyMobileSyncLink')?.addEventListener('click', asyn
   }
 });
 
-// ================= GẮN SỰ KIỆN ĐIỀU KHIỂN CHUNG =================
 document.getElementById('connectBtn').addEventListener('click', async () => {
   await connectBLE();
   if (isBleActuallyConnected()) {
@@ -2843,7 +2902,6 @@ document.getElementById('btnLcdAir').addEventListener('click', async () => {
   notify('LCD chuyển sang: Không khí xung quanh (MH/MQ)');
 });
 
-// Nút đổi cây trên LCD chỉ xoay vòng giữa Cây 1 và Cây 2
 document.getElementById('btnCyclePlantConn').addEventListener('click', async () => {
   const nextIdx = (sys.plantConnIdx === 1) ? 2 : 1;
   await dispatchControlOrCmd(`PLANT_CONN:${nextIdx}`, () => {
@@ -2916,7 +2974,6 @@ document.getElementById('btnDisconnectSupabase').addEventListener('click', () =>
   notify('Đã ngắt kết nối Supabase Cloud');
 });
 
-// ================= TRẠNG THÁI GEMINI API =================
 function updateGeminiDevStatus(mode) {
   const el = document.getElementById('geminiDevStatus');
   if (!el) return;
@@ -2953,11 +3010,11 @@ document.getElementById('geminiKeyInput')?.addEventListener('input', () => updat
 document.getElementById('geminiKeyInput')?.addEventListener('change', async (e) => {
   const val = e.target.value.trim();
   localStorage.setItem('farmcare_gemini_key_v1', val);
+  saveParallelAIConfig({ apiKey: val });
   updateGeminiDevStatus('idle');
   if (sbClient && val) await syncKVToSupabase('gemini_api_key', { apiKey: val });
 });
 
-// ================= ANIMATION ĐIỀU HƯỚNG =================
 function triggerSectionHighlight(el) {
   if (!el) return;
   el.classList.remove('section-highlight');
@@ -2984,7 +3041,6 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
   });
 });
 
-// ================= KHỞI TẠO BAN ĐẦU & TỰ ĐỌC LINK ĐỒNG BỘ ĐIỆN THOẠI =================
 const now = new Date();
 document.getElementById('noteDateLabel').value =
   `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
@@ -3000,13 +3056,47 @@ renderWeeklyTracker();
 renderMindmapLogs();
 updateLiveBridgeButtonUI();
 
+const savedParallelAi = getParallelAIConfig();
+const pProvSel = document.getElementById('parallelAiProviderSelect');
+if (pProvSel) {
+  pProvSel.value = savedParallelAi.provider || 'gemini';
+  pProvSel.addEventListener('change', (e) => {
+    const prov = e.target.value;
+    saveParallelAIConfig({
+      provider: prov,
+      endpoint: prov === 'openai' ? 'https://api.openai.com/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/models',
+      model: prov === 'openai' ? 'gpt-4o-mini' : 'gemini-2.5-flash'
+    });
+    notify('Đã đổi chế độ AI song song sang: ' + (prov === 'openai' ? 'OpenAI' : 'Gemini'));
+  });
+}
+
+document.getElementById('btnRunParallelAiSupa')?.addEventListener('click', async () => {
+  const keyVal = (document.getElementById('geminiKeyInput')?.value || '').trim();
+  if (keyVal) saveParallelAIConfig({ apiKey: keyVal });
+  notify('Đang chạy song song AI + Supabase...');
+  const { aiSettled, supaSettled } = await runParallelAISupabase('Tổng hợp nhanh trạng thái cảm biến 2 cây và đề xuất chăm sóc');
+  const aiMsg = aiSettled.status === 'fulfilled' ? aiSettled.value : buildSmartLocalAdvice('tổng hợp nhanh');
+  const chatSec = document.getElementById('ai-chat');
+  if (chatSec) {
+    chatSec.scrollIntoView({ behavior: 'smooth' });
+    triggerSectionHighlight(chatSec);
+  }
+  appendChat('ai', aiMsg);
+  if (supaSettled.status === 'fulfilled') {
+    logSb('Chạy song song thành công cả AI & Supabase!');
+    notify('Hoàn tất chạy song song AI + Supabase!');
+  } else {
+    notify('AI đã trả lời (kiểm tra lại kết nối Supabase nếu chưa cấu hình).');
+  }
+});
+
 const savedGeminiKey = localStorage.getItem('farmcare_gemini_key_v1') || '';
 if (savedGeminiKey && document.getElementById('geminiKeyInput')) {
   document.getElementById('geminiKeyInput').value = savedGeminiKey;
 }
 updateGeminiDevStatus('idle');
 
-// Kiểm tra nếu mở từ Link đồng bộ nhanh trên điện thoại (#sync=...)
 let bootSbCfg = JSON.parse(localStorage.getItem('farmcare_sb_cfg_v1') || 'null');
 if (location.hash && location.hash.startsWith('#sync=')) {
   try {
@@ -3017,6 +3107,7 @@ if (location.hash && location.hash.startsWith('#sync=')) {
       localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify(bootSbCfg));
       if (decoded.gKey) {
         localStorage.setItem('farmcare_gemini_key_v1', decoded.gKey);
+        saveParallelAIConfig({ apiKey: decoded.gKey });
         document.getElementById('geminiKeyInput').value = decoded.gKey;
         updateGeminiDevStatus('idle');
       }
