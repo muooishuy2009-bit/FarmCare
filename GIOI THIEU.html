@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo Cáo Kết Quả Thực Hiện Dự Án (Mục IIIa) — Trình Chiếu 3D</title>
+  <!-- Tailwind CSS via CDN for responsive layout and glassmorphic UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js via CDN for 3D scene, orbiting nodes, and smooth camera transitions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Inter for crisp Vietnamese legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #050814;
+      --panel-bg: rgba(10, 16, 34, 0.78);
+      --panel-border: rgba(148, 163, 184, 0.18);
+      --accent-sci: #22d3ee;
+      --accent-eng: #a855f7;
+      --accent-rule: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-deep);
+      color: #f1f5f9;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      user-select: none;
+    }
+
+    /* Fullscreen 3D Canvas */
+    #scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scene-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Glassmorphic UI Panels */
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-subtle {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Custom Scrollbar inside Inspector */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    /* Subtle pulse glow for active 3D label */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    /* Toast / notification banner (never using alert/confirm) */
+    #toast-banner {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D Three.js Canvas -->
+  <canvas id="scene-canvas" aria-label="Không gian trình chiếu 3D Báo cáo kết quả thực hiện dự án Mục IIIa"></canvas>
+
+  <!-- Floating 3D Node Screen-Space Labels Overlay -->
+  <div id="labels-layer" class="pointer-events-none fixed inset-0 z-10 overflow-hidden"></div>
+
+  <!-- Top Navigation & Controls Bar -->
+  <header class="fixed top-0 left-0 right-0 z-20 p-2.5 sm:p-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 pointer-events-auto">
+      <!-- Title Badge (Strictly compliant: no school name, student name, or logo) -->
+      <div class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between lg:justify-start gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Neutral geometric prism emblem (not a school/org logo) -->
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400/25 via-purple-500/25 to-amber-400/25 border border-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+              <line x1="12" y1="22" x2="12" y2="12" />
+              <polyline points="22 8.5 12 12 2 8.5" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+              Báo Cáo Kết Quả Dự Án • Mục IIIa
+            </div>
+            <h1 class="text-sm sm:text-base font-bold text-white truncate">
+              Hướng Dẫn Trực Quan 3D (Dự Án Cảm Biến &amp; Giám Sát Cây Trồng)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Mobile Inspector Toggle -->
+        <button
+          id="btn-toggle-inspector-mobile"
+          type="button"
+          class="lg:hidden glass-subtle px-3 py-1.5 rounded-xl text-xs font-semibold text-cyan-300 border border-cyan-400/30 active:scale-95 transition shrink-0"
+        >
+          Chi tiết
+        </button>
+      </div>
+
+      <!-- Chapter Switcher & Action Controls -->
+      <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+        <!-- 3 Main Section Buttons -->
+        <nav aria-label="Chọn phần báo cáo" class="glass-panel rounded-2xl p-1 flex items-center gap-1 flex-1 sm:flex-initial justify-between sm:justify-start">
+          <button
+            data-section="sci"
+            type="button"
+            class="sec-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span>I. Khoa học</span>
+          </button>
+          <button
+            data-section="eng"
+            type="button"
+            class="sec-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+            <span>II. Kỹ thuật</span>
+          </button>
+          <button
+            data-section="rules"
+            type="button"
+            class="sec-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>III. Quy định</span>
+          </button>
+        </nav>
+
+        <!-- Auto-Tour & Reset View Buttons -->
+        <div class="glass-panel rounded-2xl p-1 flex items-center gap-1.5">
+          <button
+            id="btn-autotour"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/25 transition flex items-center gap-1.5 cursor-pointer"
+            title="Bật/tắt chế độ tự động trình chiếu 3D qua các mục"
+          >
+            <svg id="autotour-icon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="autotour-label">Tự động trình chiếu 3D</span>
+          </button>
+
+          <button
+            id="btn-reset-view"
+            type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-200 border border-white/10 hover:bg-slate-700/80 transition flex items-center gap-1.5 cursor-pointer"
+            title="Đặt lại góc nhìn tổng quan 3D"
+          >
+            <svg class="w-3.5 h-3.5 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="hidden sm:inline">Đặt lại góc nhìn</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom Quick Stage Selector Dock (Desktop & Tablet) -->
+  <div class="fixed bottom-3 left-3 right-3 lg:right-[450px] z-20 pointer-events-none">
+    <div class="max-w-4xl mx-auto pointer-events-auto">
+      <div class="glass-panel rounded-2xl p-2 flex flex-col gap-2">
+        <div class="flex items-center justify-between px-2 text-[11px] text-slate-400">
+          <span id="dock-section-title" class="font-semibold text-slate-200"></span>
+          <span class="hidden sm:inline">Kéo chuột để xoay • Cuộn để thu phóng • Nhấp nút 3D hoặc thẻ bên dưới</span>
+        </div>
+        <div id="stage-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-1.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Detail Inspector Drawer -->
+  <aside
+    id="inspector-panel"
+    class="fixed top-24 lg:top-20 right-2.5 left-2.5 sm:left-auto sm:w-[420px] lg:w-[430px] bottom-24 lg:bottom-4 z-20 glass-panel rounded-3xl flex flex-col overflow-hidden transition-transform duration-300 translate-x-0"
+  >
+    <!-- Inspector Header -->
+    <div id="inspector-header" class="p-4 sm:p-5 border-b border-white/10 bg-gradient-to-r from-cyan-500/10 via-transparent to-purple-500/10">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div id="inspector-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase mb-1.5"></div>
+          <h2 id="inspector-title" class="text-base sm:text-lg font-bold text-white leading-snug"></h2>
+        </div>
+        <button
+          id="btn-close-inspector"
+          type="button"
+          class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition cursor-pointer"
+          aria-label="Thu gọn bảng chi tiết"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inspector Scrollable Content -->
+    <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4 flex-1">
+      <!-- 1. Official Requirement Block -->
+      <section class="glass-subtle rounded-2xl p-3.5 border border-white/10">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1.5 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          Yêu cầu theo quy định báo cáo (IIIa)
+        </div>
+        <p id="inspector-requirement" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed whitespace-pre-line"></p>
+      </section>
+
+      <!-- 2. Concrete Project Example (Plant Monitoring / Sensors / BLE / Prototype) -->
+      <section class="glass-subtle rounded-2xl p-3.5 border border-purple-400/20">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1.5 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+          Ví dụ minh họa dự án (Giám sát cây trồng &amp; Cảm biến / BLE)
+        </div>
+        <p id="inspector-example" class="text-xs sm:text-[13px] text-slate-200 leading-relaxed"></p>
+      </section>
+
+      <!-- 3. Section III Compliance Checklist Box -->
+      <section class="glass-subtle rounded-2xl p-3.5 border border-amber-400/25">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            Checklist tuân thủ quy định Mục III
+          </div>
+          <span id="compliance-score" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200"></span>
+        </div>
+        <ul id="compliance-list" class="space-y-1.5 text-xs text-slate-200"></ul>
+      </section>
+
+      <!-- 4. Local Image Slot System (No external links or QR codes) -->
+      <section class="glass-subtle rounded-2xl p-3.5 border border-emerald-400/25">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Khu vực thêm ảnh từ thiết bị của bạn
+          </div>
+          <span class="text-[10px] text-slate-400">Không link ngoài • Không QR</span>
+        </div>
+
+        <p class="text-[11px] text-slate-300 leading-relaxed mb-2.5">
+          Bạn có thể tải ảnh từ máy vào từng mục đang chọn, hoặc gán sẵn vào mảng <code class="px-1 py-0.5 rounded bg-slate-900 text-cyan-300">USER_IMAGES</code> trong mã nguồn theo lịch sử làm việc (nhớ ghi chú thích nguồn ảnh đầy đủ và không để lộ mặt người).
+        </p>
+
+        <!-- Image Preview & Caption Frame -->
+        <div id="image-slot-preview" class="rounded-xl bg-slate-950/70 border border-dashed border-slate-600/80 p-3 text-center">
+          <div id="image-empty-state" class="py-3 space-y-1">
+            <div class="text-xs font-medium text-slate-300">Chưa có ảnh nào được thêm cho mục này</div>
+            <div class="text-[11px] text-slate-400">Chọn tệp ảnh từ thiết bị hoặc nạp qua <code class="text-emerald-300">USER_IMAGES</code></div>
+          </div>
+
+          <div id="image-loaded-state" class="hidden space-y-2 text-left">
+            <img
+              id="slot-img-element"
+              alt="Ảnh minh họa do người dùng thêm vào mục báo cáo"
+              class="w-full max-h-44 object-contain rounded-lg bg-slate-900 border border-white/10"
+            />
+            <div class="flex flex-col gap-1.5">
+              <label for="slot-caption-input" class="text-[11px] font-semibold text-amber-300">
+                Chú thích / Nguồn ảnh (bắt buộc theo Mục III.5):
+              </label>
+              <input
+                id="slot-caption-input"
+                type="text"
+                class="w-full rounded-lg bg-slate-900/90 border border-white/15 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400"
+                placeholder='Ví dụ: Ảnh do học sinh tự chụp (không có mặt người)'
+              />
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button
+                  id="btn-save-caption"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 hover:bg-cyan-500/30 transition cursor-pointer"
+                >
+                  Lưu chú thích
+                </button>
+                <button
+                  id="btn-clear-image"
+                  type="button"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-200 border border-rose-400/30 hover:bg-rose-500/25 transition cursor-pointer"
+                >
+                  Xóa ảnh mục này
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Input Trigger -->
+        <div class="mt-2.5 flex items-center gap-2">
+          <label class="flex-1 cursor-pointer">
+            <input id="local-image-input" type="file" accept="image/*" class="hidden" />
+            <div class="w-full py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-semibold text-center transition">
+              + Chọn ảnh từ thiết bị cho mục này
+            </div>
+          </label>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-24 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 translate-y-4 glass-panel px-4 py-2.5 rounded-2xl border border-cyan-400/35 text-xs font-semibold text-white shadow-2xl"
+  ></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * KHU VỰC CẤU HÌNH ẢNH TỪ LỊCH SỬ LÀM VIỆC / LỆNH CỦA NGƯỜI DÙNG
+     * -------------------------------------------------------------------------
+     * Bạn có thể gán sẵn đường dẫn ảnh cục bộ hoặc Data/Blob hợp lệ theo key
+     * tương ứng với từng mục (ví dụ: 'sci-1', 'sci-2', 'eng-1', 'rules-1'...)
+     * và chú thích nguồn đầy đủ theo Quy định Mục III.5.
+     * Lưu ý: Không sử dụng liên kết ngoài (external URL) hoặc mã QR.
+     * =========================================================================
+     */
+    const USER_IMAGES = {
+      // Ví dụ cấu trúc:
+      // "sci-1": { src: "", caption: "Ảnh do học sinh tự chụp — Mô hình luống cây thử nghiệm" },
+      // "eng-2": { src: "", caption: "Sơ đồ khối hệ thống cảm biến & BLE do học sinh tự thiết kế" },
+    };
+
+    /**
+     * =========================================================================
+     * DỮ LIỆU 3 PHẦN BÁO CÁO KẾT QUẢ THỰC HIỆN DỰ ÁN (MỤC IIIa)
+     * =========================================================================
+     */
+    const REPORT_DATA = {
+      sci: {
+        id: "sci",
+        shortLabel: "Phần I",
+        title: "I. ĐỐI VỚI DỰ ÁN KHOA HỌC",
+        subtitle: "Nghiên cứu bản chất, thiết lập biến số, thu thập & phân tích dữ liệu thực nghiệm",
+        accentHex: 0x22d3ee,
+        accentCss: "cyan",
+        badgeClass: "bg-cyan-500/15 text-cyan-300 border border-cyan-400/30",
+        overviewPos: new THREE.Vector3(0, 6.5, 22),
+        stages: [
+          {
+            key: "sci-1",
+            index: "1",
+            shortName: "1. Câu hỏi NC",
+            title: "1. Câu hỏi nghiên cứu",
+            geometryType: "icosahedron",
+            pos3D: new THREE.Vector3(-9.5, 2.2, 2.0),
+            requirement:
+              "• Thuyết minh về sự đóng góp của dự án vào lĩnh vực nghiên cứu.\n• Xác định mục tiêu cụ thể và rõ ràng (đánh giá được bằng các phương pháp khoa học).",
+            example:
+              "Trong bối cảnh chăm sóc cây trồng quy mô nhỏ, việc tưới theo cảm tính dễ gây dư hoặc thiếu ẩm vùng rễ. Câu hỏi nghiên cứu: 'Mức độ biến thiên độ ẩm đất và nhiệt độ vi khí hậu tác động thế nào đến tốc độ ổn định ẩm độ vùng rễ khi áp dụng chu kỳ lấy mẫu dữ liệu cảm biến qua kết nối BLE?' Mục tiêu: xác định ngưỡng sai số đo lường và mối tương quan giữa tần suất giám sát với độ ổn định độ ẩm đất trong 14 ngày.",
+            checklist: [
+              { ok: true, text: "Nêu rõ đóng góp khoa học vào lĩnh vực giám sát vi khí hậu & cây trồng." },
+              { ok: true, text: "Mục tiêu đo lường được bằng số liệu và phép kiểm định khoa học." },
+              { ok: true, text: "Không ghi tên trường, tên học sinh hay logo trên trang trình bày." }
+            ]
+          },
+          {
+            key: "sci-2",
+            index: "2",
+            shortName: "2. Thiết kế & PP",
+            title: "2. Thiết kế và phương pháp nghiên cứu",
+            geometryType: "octahedron",
+            pos3D: new THREE.Vector3(-3.2, -1.8, -3.5),
+            requirement:
+              "• Thiết kế kế hoạch nghiên cứu theo mục tiêu.\n• Trình bày phương pháp thu thập số liệu (khảo sát, điều tra, thực hành, thí nghiệm…), trong đó thể hiện rõ các tham số, thông số, biến số phù hợp với mục tiêu nghiên cứu.",
+            example:
+              "Bố trí 2 lô cây đối chứng và thực nghiệm có cùng loại giá thể, ánh sáng và lượng nước ban đầu. Biến độc lập: chu kỳ đọc cảm biến & điều chỉnh tưới (15 phút vs 60 phút). Biến phụ thuộc: độ ẩm đất (% VWC), nhiệt độ không khí (°C), độ sai lệch số liệu truyền BLE (% packet loss). Biến kiểm soát: loại đất, thể tích chậu, vị trí đặt cảm biến.",
+            checklist: [
+              { ok: true, text: "Xác định rõ biến độc lập, biến phụ thuộc và biến kiểm soát." },
+              { ok: true, text: "Thông số thí nghiệm & đơn vị đo chuẩn xác, lặp lại nhiều lần." },
+              { ok: true, text: "Không chèn liên kết ngoài hay mã QR dẫn tới tài liệu/trang web." }
+            ]
+          },
+          {
+            key: "sci-3",
+            index: "3",
+            shortName: "3. Dữ liệu & Phân tích",
+            title: "3. Quá trình thực hiện: thu thập, phân tích và giải thích dữ liệu",
+            geometryType: "dodecahedron",
+            pos3D: new THREE.Vector3(3.6, 2.5, -2.5),
+            requirement:
+              "• Trình bày về quá trình thực hiện phương pháp thu thập số liệu (khảo sát, điều tra, thực hành, thí nghiệm…) theo kế hoạch nghiên cứu.\n• Kết quả thu được (dữ liệu, số liệu thu được qua khảo sát, điều tra, thực hành, thí nghiệm…).\n• Xử lý số liệu (tổng hợp, phân tích, thống kê…), giải thích, nhận định, đánh giá, kết luận (theo mục tiêu nghiên cứu).",
+            example:
+              "Ghi nhận chuỗi dữ liệu độ ẩm đất và nhiệt độ mỗi chu kỳ, xuất bảng thống kê trung bình, độ lệch chuẩn và biểu đồ biến thiên theo thời gian. So sánh độ dao động độ ẩm giữa hai nhóm thí nghiệm, giải thích nguyên nhân sai lệch khi khoảng cách truyền BLE tăng hoặc khi nhiệt độ môi trường tăng cao vào buổi trưa, từ đó đối chiếu trực tiếp với từng mục tiêu đã đặt ra.",
+            checklist: [
+              { ok: true, text: "Trình bày đầy đủ quy trình lấy mẫu, bảng số liệu và phân tích thống kê." },
+              { ok: true, text: "Giải thích nguyên nhân biến thiên có căn cứ thực nghiệm, không suy diễn cảm tính." },
+              { ok: true, text: "Mọi biểu đồ/đồ thị đều có chú thích nguồn phần mềm & người thực hiện." }
+            ]
+          },
+          {
+            key: "sci-4",
+            index: "4",
+            shortName: "4. Kết quả & Ứng dụng",
+            title: "4. Kết quả, kết luận và khả năng ứng dụng",
+            geometryType: "torusKnot",
+            pos3D: new THREE.Vector3(9.8, -1.2, 2.2),
+            requirement:
+              "• Trình bày giá trị đóng góp của dự án đối với học tập, đời sống hoặc khoa học, kèm theo hướng phát triển (nếu có).",
+            example:
+              "Khẳng định kết luận khoa học về ngưỡng độ ẩm tối ưu và độ tin cậy của chuỗi dữ liệu giám sát cây trồng. Giá trị học tập: rèn luyện tư duy thực nghiệm, xử lý dữ liệu định lượng; giá trị đời sống: hỗ trợ chăm sóc cây trồng tiết kiệm nước. Hướng phát triển: mở rộng thử nghiệm trên nhiều loại giá thể và thời điểm mùa vụ khác nhau.",
+            checklist: [
+              { ok: true, text: "Kết luận bám sát mục tiêu nghiên cứu ban đầu." },
+              { ok: true, text: "Nêu rõ giá trị đối với học tập, đời sống hoặc khoa học và hướng mở rộng." },
+              { ok: true, text: "Tổng báo cáo (bìa, phụ lục, tài liệu tham khảo) không vượt quá 15 trang A4." }
+            ]
+          }
+        ]
+      },
+
+      eng: {
+        id: "eng",
+        shortLabel: "Phần II",
+        title: "II. ĐỐI VỚI DỰ ÁN KỸ THUẬT",
+        subtitle: "Xác định bài toán thực tế, thiết kế giải pháp/nguyên mẫu, chế tạo, kiểm nghiệm & hoàn thiện",
+        accentHex: 0xa855f7,
+        accentCss: "purple",
+        badgeClass: "bg-purple-500/15 text-purple-300 border border-purple-400/30",
+        overviewPos: new THREE.Vector3(0, 6.8, 22),
+        stages: [
+          {
+            key: "eng-1",
+            index: "1",
+            shortName: "1. Vấn đề & Tiêu chí",
+            title: "1. Vấn đề nghiên cứu hoặc cần giải quyết",
+            geometryType: "octahedron",
+            pos3D: new THREE.Vector3(-9.6, 2.0, 1.8),
+            requirement:
+              "• Mô tả đòi hỏi của thực tế và xác định vấn đề cần giải quyết (lý giải được sự cấp thiết của vấn đề cần giải quyết).\n• Xác định các tiêu chí cho giải pháp giải quyết vấn đề.",
+            example:
+              "Người chăm sóc cây thường khó theo dõi liên tục độ ẩm đất và điều kiện môi trường quanh chậu/luống mà không cần dây dẫn rườm rà. Sự cấp thiết: giảm nguy cơ úng hoặc héo cây và tiết kiệm thời gian kiểm tra. Tiêu chí giải pháp: đo ổn định độ ẩm & nhiệt độ, truyền dữ liệu BLE tin cậy trong phạm vi phòng/vườn nhỏ, tiêu thụ điện năng thấp, vỏ bảo vệ an toàn khi có hơi ẩm.",
+            checklist: [
+              { ok: true, text: "Làm rõ tính cấp thiết của vấn đề từ nhu cầu thực tế." },
+              { ok: true, text: "Thiết lập bộ tiêu chí đánh giá cụ thể, có thể đo kiểm được." },
+              { ok: true, text: "Không chèn logo đơn vị, tên trường hoặc tên học sinh." }
+            ]
+          },
+          {
+            key: "eng-2",
+            index: "2",
+            shortName: "2. Giải pháp & Thiết kế",
+            title: "2. Thiết kế và phương pháp nghiên cứu",
+            geometryType: "icosahedron",
+            pos3D: new THREE.Vector3(-3.2, -2.0, -3.2),
+            requirement:
+              "• Trình bày về quá trình nghiên cứu để xác định giải pháp giải quyết vấn đề theo các tiêu chí đã xác định (thể hiện việc tìm tòi các giải pháp khác nhau để phân tích và lựa chọn giải pháp khả thi).\n• Từ đó thiết kế mô hình/nguyên mẫu (bản thiết kế của sản phẩm, thiết bị sẽ chế tạo; quy trình công nghệ) thể hiện giải pháp giải quyết vấn đề.",
+            example:
+              "So sánh các phương án truyền dữ liệu (Wi-Fi liên tục vs BLE tiết kiệm năng lượng) và phương án cảm biến/cơ cấu chấp hành dựa trên ma trận tiêu chí (mức tiêu thụ điện, độ ổn định tín hiệu, chi phí, độ bền ẩm). Lựa chọn kiến trúc vi điều khiển tích hợp BLE, cảm biến độ ẩm đất/nhiệt độ, bộ điều khiển bơm/cảnh báo và giao diện theo dõi; vẽ sơ đồ khối, sơ đồ nguyên lý/kết cấu và quy trình lắp ráp - kiểm thử.",
+            checklist: [
+              { ok: true, text: "Có phân tích, so sánh nhiều giải pháp trước khi chọn phương án khả thi." },
+              { ok: true, text: "Có bản thiết kế mô hình/nguyên mẫu và quy trình công nghệ rõ ràng." },
+              { ok: true, text: "Không gắn link ngoài hoặc mã QR trên sơ đồ/bản vẽ." }
+            ]
+          },
+          {
+            key: "eng-3",
+            index: "3",
+            shortName: "3. Chế tạo & Kiểm tra",
+            title: "3. Thực hiện, chế tạo và kiểm tra",
+            geometryType: "dodecahedron",
+            pos3D: new THREE.Vector3(3.6, 2.4, -2.4),
+            requirement:
+              "• Trình bày quá trình chế tạo (sản phẩm, thiết bị), thực hiện quy trình công nghệ và kiểm tra (trong nhiều điều kiện/thử nghiệm) chứng minh được sự khả thi, hiệu quả của giải pháp giải quyết vấn đề.\n• Việc hoàn thiện sản phẩm, thiết bị, quy trình công nghệ trong quá trình chế tạo và kiểm tra (thử nghiệm).",
+            example:
+              "Lắp ráp mạch cảm biến, bộ xử lý BLE, mô-đun điều khiển và hộp bảo vệ chống ẩm. Kiểm tra qua nhiều kịch bản: đất khô/ẩm khác nhau, khoảng cách và vật cản thay đổi, vận hành liên tục nhiều giờ. Ghi nhận lỗi (nhiễu tín hiệu, sai số hiệu chuẩn, tụ đọng ẩm) và cải tiến: hiệu chuẩn lại đường đặc tuyến cảm biến, bổ sung lọc nhiễu phần mềm và kín hóa khe nối dây.",
+            checklist: [
+              { ok: true, text: "Mô tả rõ quá trình chế tạo & kiểm tra trong nhiều điều kiện thử nghiệm." },
+              { ok: true, text: "Thể hiện chu trình hoàn thiện thiết bị/quy trình sau thử nghiệm." },
+              { ok: true, text: "Ảnh thiết bị thử nghiệm không có mặt người hoặc không rõ mặt người." }
+            ]
+          },
+          {
+            key: "eng-4",
+            index: "4",
+            shortName: "4. Giá trị & Phát triển",
+            title: "4. Kết quả, kết luận và khả năng ứng dụng",
+            geometryType: "torus",
+            pos3D: new THREE.Vector3(9.8, -1.4, 2.0),
+            requirement:
+              "• Trình bày giá trị đóng góp của dự án đối với học tập, đời sống hoặc khoa học, kèm theo hướng phát triển (nếu có).",
+            example:
+              "Đánh giá mức độ đáp ứng bộ tiêu chí kỹ thuật của nguyên mẫu hoàn thiện. Nêu đóng góp trong học tập (kết nối kiến thức điện tử, lập trình nhúng, truyền thông và phân tích dữ liệu), đời sống (hỗ trợ giám sát chăm sóc cây gọn nhẹ) và hướng phát triển (tối ưu năng lượng, mở rộng cảm biến môi trường và đánh giá độ bền lâu dài).",
+            checklist: [
+              { ok: true, text: "Đối chiếu kết quả nguyên mẫu với toàn bộ tiêu chí ban đầu." },
+              { ok: true, text: "Nêu giá trị đối với học tập, đời sống hoặc khoa học và hướng phát triển." },
+              { ok: true, text: "Tuân thủ chuẩn trình bày A4, Times New Roman cỡ 13, tối đa 15 trang." }
+            ]
+          }
+        ]
+      },
+
+      rules: {
+        id: "rules",
+        shortLabel: "Phần III",
+        title: "III. CÁC QUY ĐỊNH KHÁC",
+        subtitle: "5 quy định bắt buộc về ẩn danh, hình ảnh, định dạng trang, cấm link/QR và trích dẫn nguồn",
+        accentHex: 0xf59e0b,
+        accentCss: "amber",
+        badgeClass: "bg-amber-500/15 text-amber-300 border border-amber-400/30",
+        overviewPos: new THREE.Vector3(0, 7.2, 23),
+        stages: [
+          {
+            key: "rules-1",
+            index: "1",
+            shortName: "1. Ẩn danh & Không logo",
+            title: "1. Không ghi tên trường, đơn vị, học sinh hoặc logo",
+            geometryType: "octahedron",
+            pos3D: new THREE.Vector3(-10.2, 2.2, 1.5),
+            requirement:
+              "• KHÔNG ghi tên cơ sở giáo dục phổ thông nơi học sinh dự thi đang học, đơn vị dự thi, tên học sinh hoặc chèn biểu trưng hay logo.",
+            example:
+              "Trong toàn bộ bản báo cáo, tiêu đề trang, phần đầu/chân trang (header/footer), sơ đồ, biểu đồ và ảnh chụp mô hình: tuyệt đối không xuất hiện tên trường THPT/THCS, tên câu lạc bộ/đơn vị dự thi, họ tên học sinh thực hiện hay bất kỳ biểu trưng/logo nào.",
+            checklist: [
+              { ok: true, text: "Không có tên trường học hay cơ sở giáo dục phổ thông." },
+              { ok: true, text: "Không có tên đơn vị dự thi hoặc tên học sinh." },
+              { ok: true, text: "Không có biểu trưng (emblem) hoặc logo." }
+            ]
+          },
+          {
+            key: "rules-2",
+            index: "2",
+            shortName: "2. Ảnh không rõ mặt người",
+            title: "2. Ảnh chụp không có mặt người hoặc không rõ mặt người",
+            geometryType: "icosahedron",
+            pos3D: new THREE.Vector3(-5.0, -2.2, -2.5),
+            requirement:
+              "• Ảnh chụp KHÔNG được có mặt người hoặc rõ mặt người.",
+            example:
+              "Khi chụp ảnh lắp ráp mạch cảm biến, bộ điều khiển BLE hoặc chậu cây thử nghiệm: ưu tiên chụp cận cảnh thiết bị/mô hình/không gian thử nghiệm không có người; nếu có người thao tác thì tuyệt đối không để lộ khuôn mặt hoặc không rõ mặt người.",
+            checklist: [
+              { ok: true, text: "Ảnh mô hình/thiết bị/cây trồng không có mặt người." },
+              { ok: true, text: "Không có ảnh chân dung hoặc ảnh để lộ rõ mặt người." },
+              { ok: true, text: "Kiểm tra kỹ từng ảnh trước khi đưa vào báo cáo." }
+            ]
+          },
+          {
+            key: "rules-3",
+            index: "3",
+            shortName: "3. Định dạng ≤15 trang A4",
+            title: "3. Tối đa 15 trang A4, căn lề, giãn dòng & phông chữ chuẩn",
+            geometryType: "dodecahedron",
+            pos3D: new THREE.Vector3(0.2, 2.5, -3.5),
+            requirement:
+              "• KHÔNG quá 15 trang kể cả bìa, phụ lục, tài liệu tham khảo.\n• Khổ A4.\n• Lề trái 3cm, lề phải 2cm, lề trên 2cm, lề dưới 2cm.\n• Cách dòng đơn (single), cách đoạn 3pts.\n• Kiểu chữ Times New Roman, cỡ chữ 13.",
+            example:
+              "Thiết lập Page Setup khổ A4 với lề Left = 3 cm, Right = 2 cm, Top = 2 cm, Bottom = 2 cm; Line spacing = Single, Paragraph spacing after/before = 3 pt; font Times New Roman size 13. Đếm tổng số trang tính cả trang bìa, mục lục/phụ lục (nếu có) và tài liệu tham khảo để đảm bảo ≤ 15 trang.",
+            checklist: [
+              { ok: true, text: "Tổng số trang ≤ 15 trang A4 (tính cả bìa, phụ lục, tài liệu tham khảo)." },
+              { ok: true, text: "Lề trái 3cm; lề phải 2cm; lề trên 2cm; lề dưới 2cm." },
+              { ok: true, text: "Cách dòng đơn (single), cách đoạn 3pts, Times New Roman cỡ 13." }
+            ]
+          },
+          {
+            key: "rules-4",
+            index: "4",
+            shortName: "4. Cấm link & mã QR",
+            title: "4. Nghiêm cấm tất cả các loại đường dẫn (link) hoặc mã QR ra ngoài",
+            geometryType: "torus",
+            pos3D: new THREE.Vector3(5.4, -2.0, 1.8),
+            requirement:
+              "• KHÔNG chèn link/mã QR: Nghiêm cấm tất cả các loại đường dẫn hoặc mã QR dẫn ra ngoài.",
+            example:
+              "Không chèn đường dẫn URL (http/https), liên kết nhúng, mã QR dẫn tới video, kho mã nguồn, bảng dữ liệu trực tuyến hay trang web bên ngoài ở bất kỳ vị trí nào trong báo cáo.",
+            checklist: [
+              { ok: true, text: "Không chứa đường dẫn URL/hyperlink dẫn ra ngoài." },
+              { ok: true, text: "Không chứa mã QR dưới mọi hình thức." },
+              { ok: true, text: "Tài liệu tham khảo trình bày dạng văn bản thuần túy, không chèn link." }
+            ]
+          },
+          {
+            key: "rules-5",
+            index: "5",
+            shortName: "5. Trích dẫn nguồn đầy đủ",
+            title: "5. Trích dẫn đầy đủ mọi biểu đồ, đồ họa, đồ thị, ảnh chụp",
+            geometryType: "torusKnot",
+            pos3D: new THREE.Vector3(10.3, 1.8, -1.5),
+            requirement:
+              "• Trích dẫn đầy đủ: Tất cả các biểu đồ, đồ họa, đồ thị, ảnh chụp, do tự làm hay lấy từ nguồn khác đều phải có chú thích/nguồn rõ ràng ở dưới để người quan tâm có thể truy cập/tìm nguồn được.\n• Ví dụ ảnh tự chụp: 'Ảnh do học sinh tự chụp'.\n• Ví dụ đồ thị phần mềm: 'Đồ thị được tạo bởi phần mềm Microsoft Excel và do học sinh tự thực hiện'.",
+            example:
+              "Dưới mỗi ảnh mô hình cảm biến/cây trồng tự chụp ghi: 'Ảnh do học sinh tự chụp'. Dưới mỗi đồ thị biến thiên nhiệt độ/độ ẩm/tín hiệu BLE vẽ từ dữ liệu thực nghiệm ghi: 'Đồ thị được tạo bởi phần mềm Microsoft Excel và do học sinh tự thực hiện'. Nếu dùng nguồn tham khảo khác, ghi rõ thông tin nguồn để người đọc tra cứu được.",
+            checklist: [
+              { ok: true, text: "Mọi biểu đồ, đồ họa, đồ thị, ảnh chụp đều có chú thích/nguồn ở dưới." },
+              { ok: true, text: "Ảnh tự chụp ghi rõ 'Ảnh do học sinh tự chụp' (và không lộ mặt người)." },
+              { ok: true, text: "Đồ thị phần mềm ghi rõ công cụ tạo và do học sinh tự thực hiện." }
+            ]
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * TRẠNG THÁI ỨNG DỤNG & BỘ LƯU ẢNH CỤC BỘ THEO TỪNG MỤC
+     * =========================================================================
+     */
+    const state = {
+      activeSection: "sci",       // 'sci' | 'eng' | 'rules'
+      activeStageIndex: 0,      // index inside activeSection.stages
+      autoTour: false,          // auto-cycle through stages smoothly
+      autoTourTimer: 0,
+      userImages: { ...USER_IMAGES } // key -> { src, caption, objectUrl }
+    };
+
+    // DOM references
+    const canvas = document.getElementById("scene-canvas");
+    const labelsLayer = document.getElementById("labels-layer");
+    const stageTabsEl = document.getElementById("stage-tabs");
+    const dockSectionTitleEl = document.getElementById("dock-section-title");
+    const inspectorPanel = document.getElementById("inspector-panel");
+    const inspectorBadge = document.getElementById("inspector-badge");
+    const inspectorTitle = document.getElementById("inspector-title");
+    const inspectorRequirement = document.getElementById("inspector-requirement");
+    const inspectorExample = document.getElementById("inspector-example");
+    const complianceList = document.getElementById("compliance-list");
+    const complianceScore = document.getElementById("compliance-score");
+    const toastBanner = document.getElementById("toast-banner");
+
+    // Image slot DOM references
+    const localImageInput = document.getElementById("local-image-input");
+    const imageEmptyState = document.getElementById("image-empty-state");
+    const imageLoadedState = document.getElementById("image-loaded-state");
+    const slotImgElement = document.getElementById("slot-img-element");
+    const slotCaptionInput = document.getElementById("slot-caption-input");
+    const btnSaveCaption = document.getElementById("btn-save-caption");
+    const btnClearImage = document.getElementById("btn-clear-image");
+
+    let toastTimeout = null;
+    function showToast(message) {
+      toastBanner.textContent = message;
+      toastBanner.classList.remove("opacity-0", "translate-y-4");
+      toastBanner.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.remove("opacity-100", "translate-y-0");
+        toastBanner.classList.add("opacity-0", "translate-y-4");
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * KHỞI TẠO CẢNH 3D THREE.JS
+     * =========================================================================
+     */
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x050814, 0.018);
+
+    const camera = new THREE.PerspectiveCamera(
+      50,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      200
+    );
+    camera.position.set(0, 6.5, 22);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas: canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance"
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    // Lighting setup
+    const ambientLight = new THREE.AmbientLight(0xcbd5e1, 0.75);
+    scene.add(ambientLight);
+
+    const mainDirLight = new THREE.DirectionalLight(0xffffff, 1.15);
+    mainDirLight.position.set(14, 22, 18);
+    scene.add(mainDirLight);
+
+    const cyanPointLight = new THREE.PointLight(0x22d3ee, 2.2, 45);
+    cyanPointLight.position.set(-10, 6, 8);
+    scene.add(cyanPointLight);
+
+    const purplePointLight = new THREE.PointLight(0xa855f7, 2.0, 45);
+    purplePointLight.position.set(10, 5, -6);
+    scene.add(purplePointLight);
+
+    // Subtle reference grid & starfield particles
+    const gridHelper = new THREE.GridHelper(48, 32, 0x1e293b, 0x0f172a);
+    gridHelper.position.y = -6.5;
+    scene.add(gridHelper);
+
+    const particleCount = 700;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      particlePositions[i * 3] = (Math.random() - 0.5) * 90;
+      particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 55;
+      particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 90;
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0x94a3b8,
+      size: 0.16,
+      transparent: true,
+      opacity: 0.65
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // Central Architectural Core & Orbiting Rings (representing Mục IIIa hub)
+    const coreGroup = new THREE.Group();
+    scene.add(coreGroup);
+
+    const innerCoreGeo = new THREE.IcosahedronGeometry(2.1, 1);
+    const innerCoreMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      emissive: 0x22d3ee,
+      emissiveIntensity: 0.35,
+      roughness: 0.25,
+      metalness: 0.8,
+      wireframe: false
+    });
+    const innerCoreMesh = new THREE.Mesh(innerCoreGeo, innerCoreMat);
+    coreGroup.add(innerCoreMesh);
+
+    const wireShellGeo = new THREE.IcosahedronGeometry(2.65, 1);
+    const wireShellMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.28
+    });
+    const wireShellMesh = new THREE.Mesh(wireShellGeo, wireShellMat);
+    coreGroup.add(wireShellMesh);
+
+    const ring1 = new THREE.Mesh(
+      new THREE.TorusGeometry(4.4, 0.035, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.32 })
+    );
+    ring1.rotation.x = Math.PI / 2.4;
+    coreGroup.add(ring1);
+
+    const ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(6.2, 0.03, 16, 120),
+      new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.25 })
+    );
+    ring2.rotation.y = Math.PI / 3;
+    coreGroup.add(ring2);
+
+    // Stage 3D Nodes Container
+    const nodesGroup = new THREE.Group();
+    scene.add(nodesGroup);
+
+    let stageMeshes = []; // { mesh, ring, line, stageIndex, basePos, labelEl }
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+
+    function createStageGeometry(type) {
+      switch (type) {
+        case "octahedron":
+          return new THREE.OctahedronGeometry(1.05, 0);
+        case "dodecahedron":
+          return new THREE.DodecahedronGeometry(1.05, 0);
+        case "torus":
+          return new THREE.TorusGeometry(0.85, 0.32, 18, 42);
+        case "torusKnot":
+          return new THREE.TorusKnotGeometry(0.72, 0.24, 72, 12);
+        case "icosahedron":
+        default:
+          return new THREE.IcosahedronGeometry(1.08, 0);
+      }
+    }
+
+    /**
+     * Xây dựng lại cụm nút 3D cho phần đang chọn (sci / eng / rules)
+     */
+    function rebuildStageNodesForSection(sectionKey) {
+      // Clear old 3D objects
+      while (nodesGroup.children.length > 0) {
+        nodesGroup.remove(nodesGroup.children[0]);
+      }
+      labelsLayer.innerHTML = "";
+      stageMeshes = [];
+
+      const section = REPORT_DATA[sectionKey];
+      const accent = section.accentHex;
+
+      // Update core & ring accent colors smoothly
+      innerCoreMat.emissive.setHex(accent);
+      wireShellMat.color.setHex(accent);
+      ring1.material.color.setHex(accent);
+
+      section.stages.forEach((stage, idx) => {
+        const isSelected = idx === state.activeStageIndex;
+
+        // Node mesh
+        const geo = createStageGeometry(stage.geometryType);
+        const mat = new THREE.MeshStandardMaterial({
+          color: isSelected ? accent : 0x1e293b,
+          emissive: accent,
+          emissiveIntensity: isSelected ? 0.65 : 0.18,
+          roughness: 0.25,
+          metalness: 0.72
+        });
+
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.copy(stage.pos3D);
+        mesh.userData = { stageIndex: idx };
+        nodesGroup.add(mesh);
+
+        // Orbiting halo ring around node
+        const haloRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.55, 0.025, 12, 64),
+          new THREE.MeshBasicMaterial({
+            color: accent,
+            transparent: true,
+            opacity: isSelected ? 0.85 : 0.28
+          })
+        );
+        haloRing.position.copy(stage.pos3D);
+        haloRing.rotation.x = Math.PI / 2.8;
+        nodesGroup.add(haloRing);
+
+        // Connecting energy line from central core to stage node
+        const linePoints = [new THREE.Vector3(0, 0, 0), stage.pos3D.clone()];
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
+        const lineMat = new THREE.LineBasicMaterial({
+          color: accent,
+          transparent: true,
+          opacity: isSelected ? 0.65 : 0.18
+        });
+        const line = new THREE.Line(lineGeo, lineMat);
+        nodesGroup.add(line);
+
+        // Screen-space interactive label badge
+        const labelEl = document.createElement("button");
+        labelEl.type = "button";
+        labelEl.className =
+          "pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shadow-lg";
+        labelEl.innerHTML = `<span class="w-4 h-4 rounded-full bg-black/35 flex items-center justify-center text-[10px]">${stage.index}</span><span>${stage.shortName.replace(/^\d+\.\s*/, "")}</span>`;
+        labelEl.addEventListener("click", () => {
+          selectStage(idx, true);
+        });
+        labelsLayer.appendChild(labelEl);
+
+        stageMeshes.push({
+          mesh,
+          haloRing,
+          line,
+          stageIndex: idx,
+          basePos: stage.pos3D.clone(),
+          labelEl
+        });
+      });
+
+      updateNodeVisualSelection();
+    }
+
+    function updateNodeVisualSelection() {
+      const section = REPORT_DATA[state.activeSection];
+      const accent = section.accentHex;
+
+      stageMeshes.forEach((item, idx) => {
+        const active = idx === state.activeStageIndex;
+        const targetScale = active ? 1.32 : 0.96;
+        item.mesh.scale.setScalar(targetScale);
+        item.mesh.material.color.setHex(active ? accent : 0x1e293b);
+        item.mesh.material.emissiveIntensity = active ? 0.72 : 0.16;
+        item.haloRing.scale.setScalar(active ? 1.25 : 0.95);
+        item.haloRing.material.opacity = active ? 0.9 : 0.22;
+        item.line.material.opacity = active ? 0.7 : 0.14;
+
+        if (active) {
+          item.labelEl.className =
+            "pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-white text-slate-950 ring-2 ring-cyan-300/80 scale-105 shadow-xl";
+        } else {
+          item.labelEl.className =
+            "pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 whitespace-nowrap glass-panel text-slate-200 hover:text-white hover:border-white/40";
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * ĐIỀU KHIỂN CAMERA MƯỢT MÀ (ORBIT DRAG + ZOOM + FOCUS LERP)
+     * =========================================================================
+     */
+    const camRig = {
+      targetPos: new THREE.Vector3(0, 6.5, 22),
+      lookAtCurrent: new THREE.Vector3(0, 0.5, 0),
+      lookAtTarget: new THREE.Vector3(0, 0.5, 0),
+      orbitYaw: 0,
+      orbitPitch: 0.25,
+      radius: 21,
+      isDragging: false,
+      prevX: 0,
+      prevY: 0,
+      dragMoved: false
+    };
+
+    function focusCameraOnStage(stageIndex, resetOrbit = false) {
+      const section = REPORT_DATA[state.activeSection];
+      const stage = section.stages[stageIndex];
+      if (!stage) return;
+
+      if (resetOrbit) {
+        camRig.orbitYaw = 0;
+        camRig.orbitPitch = 0.24;
+        camRig.radius = 16.5;
+      }
+
+      camRig.lookAtTarget.copy(stage.pos3D).multiplyScalar(0.55);
+      camRig.targetPos.set(
+        stage.pos3D.x * 0.45 + Math.sin(camRig.orbitYaw) * camRig.radius,
+        Math.max(2.2, stage.pos3D.y * 0.45 + camRig.orbitPitch * 11),
+        Math.cos(camRig.orbitYaw) * camRig.radius
+      );
+    }
+
+    function resetOverallView() {
+      state.autoTour = false;
+      updateAutoTourButton();
+      const section = REPORT_DATA[state.activeSection];
+      camRig.orbitYaw = 0;
+      camRig.orbitPitch = 0.28;
+      camRig.radius = 22.5;
+      camRig.lookAtTarget.set(0, 0.4, 0);
+      camRig.targetPos.copy(section.overviewPos);
+      showToast("Đã đặt lại góc nhìn 3D tổng quan");
+    }
+
+    // Pointer / Touch Orbit & Click Selection on Canvas
+    canvas.addEventListener("pointerdown", (e) => {
+      camRig.isDragging = true;
+      camRig.dragMoved = false;
+      camRig.prevX = e.clientX;
+      camRig.prevY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!camRig.isDragging) return;
+      const dx = e.clientX - camRig.prevX;
+      const dy = e.clientY - camRig.prevY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        camRig.dragMoved = true;
+      }
+      camRig.prevX = e.clientX;
+      camRig.prevY = e.clientY;
+
+      camRig.orbitYaw -= dx * 0.0065;
+      camRig.orbitPitch = Math.max(-0.35, Math.min(0.95, camRig.orbitPitch + dy * 0.0055));
+
+      camRig.targetPos.set(
+        camRig.lookAtTarget.x + Math.sin(camRig.orbitYaw) * Math.cos(camRig.orbitPitch) * camRig.radius,
+        camRig.lookAtTarget.y + Math.sin(camRig.orbitPitch) * camRig.radius,
+        camRig.lookAtTarget.z + Math.cos(camRig.orbitYaw) * Math.cos(camRig.orbitPitch) * camRig.radius
+      );
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      const wasClick = camRig.isDragging && !camRig.dragMoved;
+      camRig.isDragging = false;
+
+      if (wasClick) {
+        const rect = canvas.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(pointerNDC, camera);
+        const targets = stageMeshes.map((item) => item.mesh);
+        const hits = raycaster.intersectObjects(targets, false);
+        if (hits.length > 0) {
+          const hitIdx = hits[0].object.userData.stageIndex;
+          if (typeof hitIdx === "number") {
+            selectStage(hitIdx, true);
+          }
+        }
+      }
+    });
+
+    canvas.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        camRig.radius = Math.max(9.5, Math.min(34, camRig.radius + e.deltaY * 0.012));
+        camRig.targetPos.set(
+          camRig.lookAtTarget.x + Math.sin(camRig.orbitYaw) * Math.cos(camRig.orbitPitch) * camRig.radius,
+          camRig.lookAtTarget.y + Math.sin(camRig.orbitPitch) * camRig.radius,
+          camRig.lookAtTarget.z + Math.cos(camRig.orbitYaw) * Math.cos(camRig.orbitPitch) * camRig.radius
+        );
+      },
+      { passive: false }
+    );
+
+    /**
+     * =========================================================================
+     * CẬP NHẬT GIAO DIỆN CHI TIẾT, DOCK MỤC CON & KHU VỰC ẢNH CỤC BỘ
+     * =========================================================================
+     */
+    function renderSectionNavStyles() {
+      document.querySelectorAll(".sec-btn").forEach((btn) => {
+        const sec = btn.dataset.section;
+        const active = sec === state.activeSection;
+        btn.className =
+          "sec-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 cursor-pointer " +
+          (active
+            ? "bg-white text-slate-950 shadow-md"
+            : "text-slate-300 hover:text-white hover:bg-white/5");
+      });
+    }
+
+    function renderStageTabs() {
+      const section = REPORT_DATA[state.activeSection];
+      dockSectionTitleEl.textContent = `${section.title} — ${section.subtitle}`;
+      stageTabsEl.innerHTML = "";
+
+      section.stages.forEach((stage, idx) => {
+        const active = idx === state.activeStageIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "px-2.5 py-2 rounded-xl text-xs font-semibold transition truncate cursor-pointer text-left " +
+          (active
+            ? "bg-cyan-400/20 text-cyan-200 border border-cyan-300/50 shadow-inner"
+            : "bg-slate-900/65 text-slate-300 border border-white/10 hover:bg-slate-800/80 hover:text-white");
+        btn.textContent = stage.shortName;
+        btn.addEventListener("click", () => selectStage(idx, true));
+        stageTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderInspector() {
+      const section = REPORT_DATA[state.activeSection];
+      const stage = section.stages[state.activeStageIndex];
+      if (!section || !stage) return;
+
+      inspectorBadge.className =
+        "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase mb-1.5 " +
+        section.badgeClass;
+      inspectorBadge.textContent = `${section.shortLabel} • Mục ${stage.index}`;
+
+      inspectorTitle.textContent = stage.title;
+      inspectorRequirement.textContent = stage.requirement;
+      inspectorExample.textContent = stage.example;
+
+      // Compliance checklist
+      complianceList.innerHTML = "";
+      stage.checklist.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "flex items-start gap-2";
+        li.innerHTML = `
+          <span class="mt-0.5 w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+          <span class="leading-snug text-slate-200">${item.text}</span>
+        `;
+        complianceList.appendChild(li);
+      });
+      complianceScore.textContent = `${stage.checklist.length}/${stage.checklist.length} đạt chuẩn`;
+
+      // Render local image slot for current stage
+      renderImageSlot(stage.key);
+    }
+
+    function renderImageSlot(stageKey) {
+      const entry = state.userImages[stageKey];
+      if (entry && entry.src) {
+        imageEmptyState.classList.add("hidden");
+        imageLoadedState.classList.remove("hidden");
+        slotImgElement.src = entry.src;
+        slotCaptionInput.value = entry.caption || "Ảnh do học sinh tự chụp";
+      } else {
+        imageLoadedState.classList.add("hidden");
+        imageEmptyState.classList.remove("hidden");
+        slotImgElement.removeAttribute("src");
+        slotCaptionInput.value = "";
+      }
+    }
+
+    // Handle local file upload via URL.createObjectURL (zero external network links)
+    localImageInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const section = REPORT_DATA[state.activeSection];
+      const stage = section.stages[state.activeStageIndex];
+      const prev = state.userImages[stage.key];
+      if (prev && prev.objectUrl) {
+        URL.revokeObjectURL(prev.objectUrl);
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      state.userImages[stage.key] = {
+        src: objectUrl,
+        objectUrl: objectUrl,
+        caption: (prev && prev.caption) || "Ảnh do học sinh tự chụp (kiểm tra không lộ mặt người)"
+      };
+
+      renderImageSlot(stage.key);
+      showToast(`Đã thêm ảnh vào "${stage.shortName}". Nhớ ghi chú thích nguồn đầy đủ.`);
+      localImageInput.value = "";
+    });
+
+    btnSaveCaption.addEventListener("click", () => {
+      const section = REPORT_DATA[state.activeSection];
+      const stage = section.stages[state.activeStageIndex];
+      const current = state.userImages[stage.key];
+      if (!current) return;
+      current.caption = slotCaptionInput.value.trim() || "Ảnh do học sinh tự chụp";
+      showToast("Đã lưu chú thích / nguồn ảnh cho mục này");
+    });
+
+    btnClearImage.addEventListener("click", () => {
+      const section = REPORT_DATA[state.activeSection];
+      const stage = section.stages[state.activeStageIndex];
+      const current = state.userImages[stage.key];
+      if (current && current.objectUrl) {
+        URL.revokeObjectURL(current.objectUrl);
+      }
+      delete state.userImages[stage.key];
+      renderImageSlot(stage.key);
+      showToast("Đã xóa ảnh khỏi mục hiện tại");
+    });
+
+    function selectSection(sectionKey, focusFirst = true) {
+      if (!REPORT_DATA[sectionKey]) return;
+      state.activeSection = sectionKey;
+      state.activeStageIndex = 0;
+
+      renderSectionNavStyles();
+      rebuildStageNodesForSection(sectionKey);
+      renderStageTabs();
+      renderInspector();
+
+      if (focusFirst) {
+        focusCameraOnStage(0, false);
+      }
+    }
+
+    function selectStage(stageIndex, shouldFocusCamera = true) {
+      const section = REPORT_DATA[state.activeSection];
+      if (!section || stageIndex < 0 || stageIndex >= section.stages.length) return;
+      state.activeStageIndex = stageIndex;
+
+      renderStageTabs();
+      renderInspector();
+      updateNodeVisualSelection();
+
+      if (shouldFocusCamera) {
+        focusCameraOnStage(stageIndex, false);
+      }
+    }
+
+    // Top bar events
+    document.querySelectorAll(".sec-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectSection(btn.dataset.section, true);
+      });
+    });
+
+    function updateAutoTourButton() {
+      const label = document.getElementById("autotour-label");
+      const icon = document.getElementById("autotour-icon");
+      if (state.autoTour) {
+        label.textContent = "Đang trình chiếu 3D";
+        icon.innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+      } else {
+        label.textContent = "Tự động trình chiếu 3D";
+        icon.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
+      }
+    }
+
+    document.getElementById("btn-autotour").addEventListener("click", () => {
+      state.autoTour = !state.autoTour;
+      state.autoTourTimer = 0;
+      updateAutoTourButton();
+      showToast(state.autoTour ? "Đã bật chế độ tự động trình chiếu 3D" : "Đã dừng tự động trình chiếu 3D");
+    });
+
+    document.getElementById("btn-reset-view").addEventListener("click", resetOverallView);
+
+    // Mobile drawer toggle
+    const btnToggleMobile = document.getElementById("btn-toggle-inspector-mobile");
+    const btnCloseInspector = document.getElementById("btn-close-inspector");
+
+    btnToggleMobile.addEventListener("click", () => {
+      inspectorPanel.classList.toggle("hidden");
+    });
+    btnCloseInspector.addEventListener("click", () => {
+      inspectorPanel.classList.add("hidden");
+    });
+
+    // Responsive canvas & camera resize
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    });
+
+    /**
+     * =========================================================================
+     * VÒNG LẶP HOẠT HÌNH 3D (ANIMATION LOOP)
+     * =========================================================================
+     */
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const delta = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      // Rotate central architectural core & rings
+      innerCoreMesh.rotation.y += delta * 0.35;
+      innerCoreMesh.rotation.x += delta * 0.15;
+      wireShellMesh.rotation.y -= delta * 0.22;
+      ring1.rotation.z += delta * 0.18;
+      ring2.rotation.x += delta * 0.14;
+      particles.rotation.y = elapsed * 0.015;
+
+      // Float & rotate each stage 3D node + update screen-space label positions
+      const widthHalf = window.innerWidth / 2;
+      const heightHalf = window.innerHeight / 2;
+
+      stageMeshes.forEach((item, idx) => {
+        const floatY = item.basePos.y + Math.sin(elapsed * 1.6 + idx * 1.1) * 0.32;
+        item.mesh.position.y = floatY;
+        item.haloRing.position.y = floatY;
+
+        item.mesh.rotation.y += delta * 0.65;
+        item.mesh.rotation.x += delta * 0.35;
+        item.haloRing.rotation.z -= delta * 0.45;
+
+        // Update connecting line tip
+        const posAttr = item.line.geometry.attributes.position;
+        posAttr.setXYZ(1, item.basePos.x, floatY, item.basePos.z);
+        posAttr.needsUpdate = true;
+
+        // Project 3D position to 2D overlay coordinates
+        const projected = new THREE.Vector3(item.basePos.x, floatY + 1.55, item.basePos.z);
+        projected.project(camera);
+
+        const isBehind = projected.z > 1;
+        const sx = projected.x * widthHalf + widthHalf;
+        const sy = -(projected.y * heightHalf) + heightHalf;
+
+        if (isBehind) {
+          item.labelEl.style.opacity = "0";
+          item.labelEl.style.pointerEvents = "none";
+        } else {
+          item.labelEl.style.opacity = "1";
+          item.labelEl.style.pointerEvents = "auto";
+          item.labelEl.style.left = `${sx}px`;
+          item.labelEl.style.top = `${sy}px`;
+        }
+      });
+
+      // Auto-tour progression across stages & sections
+      if (state.autoTour) {
+        state.autoTourTimer += delta;
+        if (state.autoTourTimer >= 4.2) {
+          state.autoTourTimer = 0;
+          const section = REPORT_DATA[state.activeSection];
+          if (state.activeStageIndex + 1 < section.stages.length) {
+            selectStage(state.activeStageIndex + 1, true);
+          } else {
+            const order = ["sci", "eng", "rules"];
+            const nextSec = order[(order.indexOf(state.activeSection) + 1) % order.length];
+            selectSection(nextSec, true);
+          }
+        }
+      }
+
+      // Smooth camera interpolation
+      camera.position.lerp(camRig.targetPos, Math.min(1, delta * 3.8));
+      camRig.lookAtCurrent.lerp(camRig.lookAtTarget, Math.min(1, delta * 4.5));
+      camera.lookAt(camRig.lookAtCurrent);
+
+      renderer.render(scene, camera);
+    }
+
+    // Initialize application on window load
+    window.addEventListener("load", () => {
+      selectSection("sci", true);
+      animate();
+    });
+  </script>
+</body>
+</html>
