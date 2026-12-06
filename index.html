@@ -1207,10 +1207,12 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       </div>
 
       <input type="file" id="verifyCameraInput" accept="image/*" capture="environment" style="display:none">
+      <input type="file" id="verifyGalleryInput" accept="image/*" style="display:none">
 
       <div class="chat-bar">
         <input type="text" id="chatInput" placeholder="Hỏi AI về cách chăm cây ở Ninh Thuận, độ ẩm đất, mưa, khí MH/MQ...">
         <button class="btn warn-btn" id="btnTakeVerifyPhoto" type="button">📷 Chụp ảnh kiểm chứng</button>
+        <button class="btn blue-btn" id="btnUploadVerifyGallery" type="button">🖼️ Tải từ thư viện</button>
         <button class="btn primary" id="btnSendChat" type="button">➤ Gửi</button>
       </div>
     </section>
@@ -1923,12 +1925,7 @@ function appendChat(role, text, photoDataUrl = null) {
   box.scrollTop = box.scrollHeight;
 }
 
-document.getElementById('btnTakeVerifyPhoto').addEventListener('click', () => {
-  document.getElementById('verifyCameraInput').click();
-});
-
-document.getElementById('verifyCameraInput').addEventListener('change', (e) => {
-  const file = e.target.files[0];
+async function attachVerifyImageFile(file, sourceLabel = 'ảnh kiểm chứng') {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = async () => {
@@ -1938,9 +1935,27 @@ document.getElementById('verifyCameraInput').addEventListener('change', (e) => {
     img.style.cursor = 'zoom-in';
     img.onclick = () => openImageViewer(attachedVerifyDataUrl, 'Ảnh xem trước kiểm chứng');
     document.getElementById('verifyPhotoPreviewWrap').style.display = 'block';
-    notify('Đã đính kèm ảnh kiểm chứng — bấm Gửi để AI phân tích');
+    notify(`Đã đính kèm ${sourceLabel} — bấm Gửi để AI phân tích`);
   };
   reader.readAsDataURL(file);
+}
+
+document.getElementById('btnTakeVerifyPhoto').addEventListener('click', () => {
+  document.getElementById('verifyCameraInput').click();
+});
+
+document.getElementById('btnUploadVerifyGallery').addEventListener('click', () => {
+  document.getElementById('verifyGalleryInput').click();
+});
+
+document.getElementById('verifyCameraInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) attachVerifyImageFile(file, 'ảnh chụp kiểm chứng');
+});
+
+document.getElementById('verifyGalleryInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) attachVerifyImageFile(file, 'ảnh từ thư viện');
 });
 
 function buildSmartLocalAdvice(question, hasPhoto = false) {
@@ -2006,6 +2021,8 @@ async function handleChatSend() {
   document.getElementById('verifyPhotoPreviewWrap').style.display = 'none';
   const camInp = document.getElementById('verifyCameraInput');
   if (camInp) camInp.value = '';
+  const galInp = document.getElementById('verifyGalleryInput');
+  if (galInp) galInp.value = '';
 
   try {
     if (!apiKey) {
