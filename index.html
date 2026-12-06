@@ -964,19 +964,19 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
         <label>
           Supabase Project URL
-          <input type="text" id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co">
+          <input type="text" id="sbUrlInput" value="https://alytgkcwktcxeedoozqt.supabase.co" placeholder="https://xxxxxxxxxxxx.supabase.co">
         </label>
         <label>
           Supabase Anon Public Key
-          <input type="password" id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
+          <input type="password" id="sbKeyInput" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFseXRna2N3a3RjeGVlZG9venF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjMyMTgsImV4cCI6MjExMTY5OTIxOH0.HEEF8kn4eVn1XVWgLVLRQQAfndgPD-m3SS_MIsi2f1k" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...">
         </label>
         <label>
           Tên Storage Bucket lưu ảnh cây
-          <input type="text" id="sbBucketInput" value="farmcare-images">
+          <input type="text" id="sbBucketInput" value="GEMINI">
         </label>
         <label>
           Gemini API Key (cho AI &amp; Camera kiểm chứng)
-          <input type="password" id="geminiKeyInput" placeholder="AIza... (để trống sẽ dùng bộ phân tích khí hậu có sẵn)">
+          <input type="password" id="geminiKeyInput" value="AQ.Ab8RN6IU3MEr6forywlVb4eZl4HasEXsyHqI_U2L1JtTZ0rQXg" placeholder="Nhập Gemini API Key...">
         </label>
       </div>
 
@@ -2110,18 +2110,33 @@ renderMindmapLogs();
 
 
 
+// ================= CẤU HÌNH MẶC ĐỊNH TỰ ĐỘNG DÁN SẴN =================
+const DEFAULT_SB_URL = 'https://alytgkcwktcxeedoozqt.supabase.co';
+const DEFAULT_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFseXRna2N3a3RjeGVlZG9venF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjMyMTgsImV4cCI6MjExMTY5OTIxOH0.HEEF8kn4eVn1XVWgLVLRQQAfndgPD-m3SS_MIsi2f1k';
+const DEFAULT_SB_BUCKET = 'GEMINI';
+const DEFAULT_GEMINI_KEY = 'AQ.Ab8RN6IU3MEr6forywlVb4eZl4HasEXsyHqI_U2L1JtTZ0rQXg';
+
 // ================= TÍCH HỢP CLOUD SUPABASE (DATABASE + STORAGE + AI CONTEXT) =================
 let sbClient = null;
+let liveBridgeEnabled = JSON.parse(localStorage.getItem('farmcare_live_bridge_v1') ?? 'true');
+let sbRealtimeChannel = null;
+let sbPollTimer = null;
+let lastAppliedRemoteCmdId = null;
+let lastPublishedLiveTs = 0;
+
+function isBleActuallyConnected() {
+  return Boolean(writeChar && bleDevice && bleDevice.gatt && bleDevice.gatt.connected);
+}
 
 function setCloudUI(connected, labelText) {
   const statusBadge = document.getElementById('cloudStatus');
   const pill = document.getElementById('cloudPill');
   if (connected) {
-    statusBadge.textContent = labelText || 'Cloud: Supabase Đã kết nối';
+    statusBadge.textContent = labelText || 'Cloud: Song song Online';
     statusBadge.style.borderColor = '#367c50';
     statusBadge.style.background = '#173b28';
     statusBadge.style.color = '#9be6a8';
-    pill.textContent = 'Trực tuyến · Supabase';
+    pill.textContent = 'Trực tuyến · Đồng bộ song song';
     pill.className = 'pill';
   } else {
     statusBadge.textContent = labelText || 'Cloud: Cục bộ';
@@ -2136,6 +2151,13 @@ function setCloudUI(connected, labelText) {
 function logSb(msg) {
   const el = document.getElementById('sbSyncLog');
   if (el) el.textContent = `[${new Date().toLocaleTimeString('vi-VN')}] ${msg}`;
+}
+
+function updateLiveBridgeButtonUI() {
+  const btn = document.getElementById('btnToggleLiveBridge');
+  if (!btn) return;
+  btn.textContent = liveBridgeEnabled ? '⚡ Cầu nối trực tiếp: BẬT' : '⚡ Cầu nối trực tiếp: TẮT';
+  btn.className = liveBridgeEnabled ? 'btn warn-btn' : 'btn ghost';
 }
 
 function applyPlantImageUI(id, url) {
@@ -2161,9 +2183,7 @@ function savePlantsLocal() {
   };
   try {
     localStorage.setItem('farmcare_plants_meta_v1', JSON.stringify(payload));
-  } catch (e) {
-    // Bỏ qua nếu ảnh cục bộ vượt giới hạn localStorage, vẫn đồng bộ lên Supabase Storage
-  }
+  } catch (e) {}
 }
 
 function loadPlantsLocal() {
@@ -2203,11 +2223,12 @@ async function syncPlantMetaToSupabase(id) {
     P3: { name: sys.plants.P3.name || '', imageUrl: (sys.plants.P3.imageUrl || '').startsWith('http') ? sys.plants.P3.imageUrl : '' }
   };
   await syncKVToSupabase('plants_meta', payload);
+  await publishLiveSystemState(true);
 }
 
 async function uploadPlantImageToSupabase(id, file) {
   if (!sbClient) return;
-  const bucket = document.getElementById('sbBucketInput').value.trim() || 'farmcare-images';
+  const bucket = document.getElementById('sbBucketInput').value.trim() || DEFAULT_SB_BUCKET;
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const filePath = `plants/${id.toLowerCase()}_${Date.now()}.${ext}`;
   try {
@@ -2223,189 +2244,12 @@ async function uploadPlantImageToSupabase(id, file) {
       applyPlantImageUI(id, pubData.publicUrl);
       savePlantsLocal();
       await syncPlantMetaToSupabase(id);
-      notify(`Đã lưu ảnh ${id} lên Cloud Supabase!`);
+      notify(`Đã lưu ảnh ${id} lên Cloud Supabase (Bucket: ${bucket})!`);
     }
   } catch (err) {
     logSb(`Lỗi tải ảnh ${id}: ${err.message}`);
     notify(`Lỗi tải ảnh lên Supabase: ${err.message}`);
   }
-}
-
-async function pullAllFromSupabase() {
-  if (!sbClient) return;
-  try {
-    logSb('Đang tải dữ liệu từ Supabase Cloud...');
-    const { data, error } = await sbClient.from('farmcare_store').select('key, value');
-    if (error) throw error;
-
-    const map = {};
-    (data || []).forEach(row => { map[row.key] = row.value; });
-
-    if (map.intro) {
-      localStorage.setItem('farmcare_intro_v1', JSON.stringify(map.intro));
-      loadIntro();
-    }
-    if (Array.isArray(map.finance_notes)) {
-      notesList = map.finance_notes;
-      localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
-      renderNotes();
-    }
-    if (Array.isArray(map.personal_notes)) {
-      personalNotes = map.personal_notes;
-      localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
-      renderPersonalNotes();
-    }
-    if (Array.isArray(map.env_mindmap_logs)) {
-      mindmapLogs = map.env_mindmap_logs;
-      saveMindmapLocal();
-      renderMindmapLogs();
-    }
-    if (Array.isArray(map.weekly_tracker)) {
-      weeklyTasks = map.weekly_tracker;
-      saveWeeklyLocal();
-      renderWeeklyTracker();
-    }
-    if (map.gemini_api_key && typeof map.gemini_api_key.apiKey === 'string') {
-      const gInp = document.getElementById('geminiKeyInput');
-      if (gInp && map.gemini_api_key.apiKey.trim()) {
-        gInp.value = map.gemini_api_key.apiKey.trim();
-        localStorage.setItem('farmcare_gemini_key_v1', gInp.value);
-        updateGeminiDevStatus('idle');
-      }
-    }
-    if (map.plants_meta) {
-      ['P1', 'P2', 'P3'].forEach((id, idx) => {
-        if (map.plants_meta[id]) {
-          sys.plants[id].name = map.plants_meta[id].name || '';
-          if (map.plants_meta[id].imageUrl) {
-            sys.plants[id].imageUrl = map.plants_meta[id].imageUrl;
-            applyPlantImageUI(id, sys.plants[id].imageUrl);
-          }
-          const nameInp = document.getElementById('crop-name-' + id);
-          const titleEl = document.getElementById('title-' + id);
-          if (nameInp) nameInp.value = sys.plants[id].name;
-          if (titleEl) titleEl.textContent = sys.plants[id].name ? `${sys.plants[id].name} (P${idx + 1})` : `Cây ${idx + 1} (P${idx + 1})`;
-        }
-      });
-      savePlantsLocal();
-      renderLcdPreview();
-    }
-    logSb('Đồng bộ hoàn tất từ Supabase Cloud!');
-    notify('Đã tải dữ liệu mới nhất từ Supabase Cloud!');
-  } catch (err) {
-    logSb(`Lỗi tải dữ liệu Cloud: ${err.message}`);
-    notify(`Lỗi đọc Supabase: ${err.message}`);
-  }
-}
-
-async function initSupabaseConnection(autoPull = true) {
-  const url = document.getElementById('sbUrlInput').value.trim();
-  const key = document.getElementById('sbKeyInput').value.trim();
-  const bucket = document.getElementById('sbBucketInput').value.trim() || 'farmcare-images';
-
-  if (!url || !key) {
-    notify('Hãy nhập đủ Supabase Project URL và Anon Public Key.');
-    return false;
-  }
-  if (!window.supabase?.createClient) {
-    notify('Chưa tải được thư viện Supabase SDK, kiểm tra kết nối mạng.');
-    return false;
-  }
-  try {
-    sbClient = window.supabase.createClient(url, key);
-    localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify({ url, key, bucket }));
-    setCloudUI(true);
-    if (autoPull) await pullAllFromSupabase();
-    return true;
-  } catch (err) {
-    setCloudUI(false);
-    logSb('Lỗi khởi tạo Supabase: ' + err.message);
-    return false;
-  }
-}
-
-document.getElementById('btnConnectSupabase').addEventListener('click', () => initSupabaseConnection(true));
-
-document.getElementById('btnPushAllSupabase').addEventListener('click', async () => {
-  if (!sbClient) {
-    const ok = await initSupabaseConnection(false);
-    if (!ok) return;
-  }
-  const introObj = JSON.parse(localStorage.getItem('farmcare_intro_v1') || 'null') || DEFAULT_INTRO;
-  await syncKVToSupabase('intro', introObj);
-  await syncKVToSupabase('finance_notes', notesList);
-  const gKey = (document.getElementById('geminiKeyInput')?.value || '').trim();
-  if (gKey) await syncKVToSupabase('gemini_api_key', { apiKey: gKey });
-  await syncKVToSupabase('personal_notes', personalNotes);
-  await syncPlantMetaToSupabase('P1');
-  notify('Đã đẩy toàn bộ dữ liệu lên Supabase Cloud!');
-});
-
-document.getElementById('btnDisconnectSupabase').addEventListener('click', () => {
-  sbClient = null;
-  localStorage.removeItem('farmcare_sb_cfg_v1');
-  setCloudUI(false);
-  logSb('Đã ngắt kết nối Supabase Cloud (dữ liệu chuyển về lưu cục bộ trên trình duyệt).');
-  notify('Đã ngắt kết nối Supabase Cloud');
-});
-
-
-document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', async () => {
-  if (!personalNotes.length) {
-    notify('Không có ghi chú cá nhân nào để xóa.');
-    return;
-  }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ ghi chú cá nhân không?')) return;
-  personalNotes = [];
-  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
-  renderPersonalNotes();
-  notify('Đã xóa tất cả ghi chú cá nhân!');
-  await syncKVToSupabase('personal_notes', personalNotes);
-});
-
-document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
-  if (!weeklyTasks.length) {
-    notify('Không có đầu việc nào trong tuần để xóa.');
-    return;
-  }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ đầu việc trong mục Theo dõi tuần không?')) return;
-  weeklyTasks = [];
-  saveWeeklyLocal();
-  renderWeeklyTracker();
-  notify('Đã xóa tất cả đầu việc trong tuần!');
-  await syncKVToSupabase('weekly_tracker', weeklyTasks);
-});
-
-document.getElementById('btnClearAllMindmapLogs')?.addEventListener('click', async () => {
-  if (!mindmapLogs.length) {
-    notify('Không có nhánh nào trong sơ đồ cột để xóa.');
-    return;
-  }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ nhánh trong sơ đồ tư duy cột không?')) return;
-  mindmapLogs = [];
-  saveMindmapLocal();
-  renderMindmapLogs();
-  notify('Đã xóa tất cả nhánh trong sơ đồ cột!');
-  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
-});
-
-
-// ================= CẦU NỐI ĐỒNG BỘ SONG SONG MÁY TÍNH <-> ĐIỆN THOẠI QUA SUPABASE =================
-let liveBridgeEnabled = JSON.parse(localStorage.getItem('farmcare_live_bridge_v1') ?? 'true');
-let sbRealtimeChannel = null;
-let sbPollTimer = null;
-let lastAppliedRemoteCmdId = null;
-let lastPublishedLiveTs = 0;
-
-function isBleActuallyConnected() {
-  return Boolean(writeChar && bleDevice && bleDevice.gatt && bleDevice.gatt.connected);
-}
-
-function updateLiveBridgeButtonUI() {
-  const btn = document.getElementById('btnToggleLiveBridge');
-  if (!btn) return;
-  btn.textContent = liveBridgeEnabled ? '⚡ Cầu nối trực tiếp: BẬT' : '⚡ Cầu nối trực tiếp: TẮT';
-  btn.className = liveBridgeEnabled ? 'btn warn-btn' : 'btn ghost';
 }
 
 function buildCompactPlantsSnapshot() {
@@ -2427,7 +2271,7 @@ function buildCompactPlantsSnapshot() {
 async function publishLiveSystemState(force = false) {
   if (!sbClient || !liveBridgeEnabled) return;
   const nowTs = Date.now();
-  if (!force && nowTs - lastPublishedLiveTs < 650) return;
+  if (!force && nowTs - lastPublishedLiveTs < 500) return;
   lastPublishedLiveTs = nowTs;
 
   const payload = {
@@ -2449,9 +2293,7 @@ async function publishLiveSystemState(force = false) {
     await sbClient
       .from('farmcare_store')
       .upsert({ key: 'live_system_state', value: payload, updated_at: new Date().toISOString() }, { onConflict: 'key' });
-  } catch (e) {
-    // Im lặng tránh làm nghẽn luồng chính
-  }
+  } catch (e) {}
 }
 
 function applyRemoteSystemState(val) {
@@ -2498,11 +2340,17 @@ function applyRemoteSystemState(val) {
 
   const connStatus = document.getElementById('connectionStatus');
   if (!isBleActuallyConnected() && connStatus) {
-    if (val.hostHasBle) {
+    const isFresh = (Date.now() - (val.updatedAt || 0)) < 15000;
+    if (val.hostHasBle && isFresh) {
       connStatus.textContent = 'Đồng bộ ESP32 qua Máy tính';
       connStatus.style.borderColor = '#2d637d';
       connStatus.style.background = '#162d3a';
       connStatus.style.color = '#93d5f5';
+    } else if (val.hostHasBle) {
+      connStatus.textContent = 'Đang chờ nhịp ESP32 từ Máy tính';
+      connStatus.style.borderColor = '#695632';
+      connStatus.style.background = '#302918';
+      connStatus.style.color = '#f4d58a';
     } else {
       connStatus.textContent = 'Chưa kết nối ESP32';
       connStatus.style.borderColor = '#695632';
@@ -2512,7 +2360,7 @@ function applyRemoteSystemState(val) {
   }
 }
 
-async function dispatchControlOrCmd(cmd, localUpdater) {
+async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
   if (typeof localUpdater === 'function') localUpdater();
 
   if (isBleActuallyConnected()) {
@@ -2521,7 +2369,7 @@ async function dispatchControlOrCmd(cmd, localUpdater) {
     return;
   }
 
-  // Nếu thiết bị hiện tại chưa nối trực tiếp BLE nhưng có bật cầu nối Supabase -> gửi lệnh lên Cloud để máy tính đang nối BLE chuyển tiếp
+  // Khi điện thoại (hoặc tab không cắm BLE) bấm nút -> gửi lệnh lên Supabase để máy tính đang nối BLE chuyển xuống ESP32
   if (sbClient && liveBridgeEnabled) {
     const cmdObj = {
       id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2533,7 +2381,7 @@ async function dispatchControlOrCmd(cmd, localUpdater) {
         .from('farmcare_store')
         .upsert({ key: 'remote_ble_cmd', value: cmdObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
       await publishLiveSystemState(true);
-      notify(`Đã gửi lệnh "${cmd}" qua Cloud tới thiết bị đang kết nối ESP32`);
+      notify(`Đã gửi lệnh "${cmd}" sang Máy tính để điều khiển ESP32`);
     } catch (e) {
       notify('Lỗi gửi lệnh qua Cloud: ' + e.message);
     }
@@ -2542,10 +2390,10 @@ async function dispatchControlOrCmd(cmd, localUpdater) {
 
 async function handleIncomingRemoteCmd(cmdObj) {
   if (!cmdObj || !cmdObj.id || cmdObj.id === lastAppliedRemoteCmdId) return;
-  if (Date.now() - (cmdObj.sentAt || 0) > 25000) return;
+  if (Date.now() - (cmdObj.sentAt || 0) > 30000) return;
   lastAppliedRemoteCmdId = cmdObj.id;
 
-  // Chỉ máy tính (hoặc thiết bị đang cắm BLE vào ESP32) mới đẩy lệnh xuống phần cứng ESP32
+  // Chỉ thiết bị đang kết nối trực tiếp Bluetooth với ESP32 mới thực thi lệnh xuống mạch
   if (!isBleActuallyConnected()) return;
 
   const rawCmd = String(cmdObj.cmd || '').trim();
@@ -2554,24 +2402,13 @@ async function handleIncomingRemoteCmd(cmdObj) {
   const parts = rawCmd.split(':');
   if (parts[0] === 'MODE' && parts.length === 3) {
     const [, id, mode] = parts;
-    if (sys.plants[id]) {
-      sys.plants[id].mode = mode;
-      renderPlant(id);
-    }
+    if (sys.plants[id]) { sys.plants[id].mode = mode; renderPlant(id); }
   } else if (parts[0] === 'PUMP' && parts.length === 3) {
     const [, id, state] = parts;
-    if (sys.plants[id]) {
-      sys.plants[id].mode = 'MANUAL';
-      sys.plants[id].pump = state === 'ON';
-      renderPlant(id);
-    }
+    if (sys.plants[id]) { sys.plants[id].mode = 'MANUAL'; sys.plants[id].pump = state === 'ON'; renderPlant(id); }
   } else if (parts[0] === 'LIGHT' && parts.length === 3) {
     const [, id, state] = parts;
-    if (sys.plants[id]) {
-      sys.plants[id].mode = 'MANUAL';
-      sys.plants[id].light = state === 'ON';
-      renderPlant(id);
-    }
+    if (sys.plants[id]) { sys.plants[id].mode = 'MANUAL'; sys.plants[id].light = state === 'ON'; renderPlant(id); }
   } else if (parts[0] === 'AIR_TYPE' && parts.length === 2) {
     sys.airType = parts[1];
     const airSel = document.getElementById('airMeasureSelect');
@@ -2589,7 +2426,78 @@ async function handleIncomingRemoteCmd(cmdObj) {
 
   await sendCommand(rawCmd);
   await publishLiveSystemState(true);
-  notify(`Máy tính đã chuyển lệnh từ thiết bị khác tới ESP32: ${rawCmd}`);
+  notify(`Đã nhận lệnh từ điện thoại & gửi ESP32: ${rawCmd}`);
+}
+
+function applyStoreRowsToUI(rows) {
+  const map = {};
+  (rows || []).forEach(row => { map[row.key] = row.value; });
+
+  if (map.intro) {
+    localStorage.setItem('farmcare_intro_v1', JSON.stringify(map.intro));
+    loadIntro();
+  }
+  if (Array.isArray(map.finance_notes)) {
+    notesList = map.finance_notes;
+    localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+    renderNotes();
+  }
+  if (Array.isArray(map.personal_notes)) {
+    personalNotes = map.personal_notes;
+    localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+    renderPersonalNotes();
+  }
+  if (Array.isArray(map.env_mindmap_logs)) {
+    mindmapLogs = map.env_mindmap_logs;
+    saveMindmapLocal();
+    renderMindmapLogs();
+  }
+  if (Array.isArray(map.weekly_tracker)) {
+    weeklyTasks = map.weekly_tracker;
+    saveWeeklyLocal();
+    renderWeeklyTracker();
+  }
+  if (map.gemini_api_key && typeof map.gemini_api_key.apiKey === 'string' && map.gemini_api_key.apiKey.trim()) {
+    const gInp = document.getElementById('geminiKeyInput');
+    if (gInp) {
+      gInp.value = map.gemini_api_key.apiKey.trim();
+      localStorage.setItem('farmcare_gemini_key_v1', gInp.value);
+      updateGeminiDevStatus('idle');
+    }
+  }
+  if (map.plants_meta) {
+    ['P1', 'P2', 'P3'].forEach((id, idx) => {
+      if (map.plants_meta[id]) {
+        sys.plants[id].name = map.plants_meta[id].name || '';
+        if (map.plants_meta[id].imageUrl) {
+          sys.plants[id].imageUrl = map.plants_meta[id].imageUrl;
+          applyPlantImageUI(id, sys.plants[id].imageUrl);
+        }
+        const nameInp = document.getElementById('crop-name-' + id);
+        const titleEl = document.getElementById('title-' + id);
+        if (nameInp && document.activeElement !== nameInp) nameInp.value = sys.plants[id].name;
+        if (titleEl) titleEl.textContent = sys.plants[id].name ? `${sys.plants[id].name} (P${idx + 1})` : `Cây ${idx + 1} (P${idx + 1})`;
+      }
+    });
+    savePlantsLocal();
+    renderLcdPreview();
+  }
+  if (map.live_system_state && !isBleActuallyConnected()) {
+    applyRemoteSystemState(map.live_system_state);
+  }
+}
+
+async function pullAllFromSupabase() {
+  if (!sbClient) return;
+  try {
+    logSb('Đang tải dữ liệu đồng bộ từ Supabase Cloud...');
+    const { data, error } = await sbClient.from('farmcare_store').select('key, value');
+    if (error) throw error;
+    applyStoreRowsToUI(data);
+    logSb('Đồng bộ song song hoàn tất từ Supabase Cloud!');
+  } catch (err) {
+    logSb(`Lỗi tải dữ liệu Cloud: ${err.message}`);
+  }
 }
 
 async function pollLiveBridgeOnce() {
@@ -2598,7 +2506,7 @@ async function pollLiveBridgeOnce() {
     const { data, error } = await sbClient
       .from('farmcare_store')
       .select('key, value')
-      .in('key', ['live_system_state', 'remote_ble_cmd']);
+      .in('key', ['live_system_state', 'remote_ble_cmd', 'plants_meta', 'finance_notes', 'personal_notes', 'weekly_tracker', 'env_mindmap_logs']);
     if (error || !data) return;
 
     const map = {};
@@ -2610,9 +2518,27 @@ async function pollLiveBridgeOnce() {
     if (map.live_system_state && !isBleActuallyConnected()) {
       applyRemoteSystemState(map.live_system_state);
     }
-  } catch (e) {
-    // Bỏ qua lỗi mạng tạm thời
-  }
+    if (Array.isArray(map.finance_notes) && JSON.stringify(map.finance_notes) !== JSON.stringify(notesList)) {
+      notesList = map.finance_notes;
+      localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
+      renderNotes();
+    }
+    if (Array.isArray(map.personal_notes) && JSON.stringify(map.personal_notes) !== JSON.stringify(personalNotes)) {
+      personalNotes = map.personal_notes;
+      localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+      renderPersonalNotes();
+    }
+    if (Array.isArray(map.weekly_tracker) && JSON.stringify(map.weekly_tracker) !== JSON.stringify(weeklyTasks)) {
+      weeklyTasks = map.weekly_tracker;
+      saveWeeklyLocal();
+      renderWeeklyTracker();
+    }
+    if (Array.isArray(map.env_mindmap_logs) && JSON.stringify(map.env_mindmap_logs) !== JSON.stringify(mindmapLogs)) {
+      mindmapLogs = map.env_mindmap_logs;
+      saveMindmapLocal();
+      renderMindmapLogs();
+    }
+  } catch (e) {}
 }
 
 function setupSupabaseRealtimeBridge() {
@@ -2639,27 +2565,53 @@ function setupSupabaseRealtimeBridge() {
             await handleIncomingRemoteCmd(row.value);
           } else if (row.key === 'live_system_state' && !isBleActuallyConnected()) {
             applyRemoteSystemState(row.value);
+          } else if (['plants_meta', 'finance_notes', 'personal_notes', 'weekly_tracker', 'env_mindmap_logs', 'intro'].includes(row.key)) {
+            applyStoreRowsToUI([row]);
           }
         }
       )
       .subscribe();
-  } catch (e) {
-    // Fallback sang polling nếu Realtime chưa bật trên project
-  }
+  } catch (e) {}
 
   pollLiveBridgeOnce();
   sbPollTimer = setInterval(async () => {
     if (!liveBridgeEnabled || !sbClient) return;
     if (isBleActuallyConnected()) {
       await publishLiveSystemState(true);
-      await pollLiveBridgeOnce();
-    } else {
-      await pollLiveBridgeOnce();
     }
-  }, 1800);
+    await pollLiveBridgeOnce();
+  }, 1500);
 }
 
-// Gắn hook vào các cập nhật cảm biến & điều khiển để đồng bộ song song ngay lập tức
+async function initSupabaseConnection(autoPull = true) {
+  const url = (document.getElementById('sbUrlInput').value || DEFAULT_SB_URL).trim();
+  const key = (document.getElementById('sbKeyInput').value || DEFAULT_SB_KEY).trim();
+  const bucket = (document.getElementById('sbBucketInput').value || DEFAULT_SB_BUCKET).trim();
+
+  document.getElementById('sbUrlInput').value = url;
+  document.getElementById('sbKeyInput').value = key;
+  document.getElementById('sbBucketInput').value = bucket;
+
+  if (!window.supabase?.createClient) {
+    notify('Chưa tải được thư viện Supabase SDK, kiểm tra kết nối mạng.');
+    return false;
+  }
+  try {
+    sbClient = window.supabase.createClient(url, key);
+    localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify({ url, key, bucket }));
+    setCloudUI(true);
+    if (autoPull) await pullAllFromSupabase();
+    setupSupabaseRealtimeBridge();
+    if (isBleActuallyConnected()) await publishLiveSystemState(true);
+    return true;
+  } catch (err) {
+    setCloudUI(false);
+    logSb('Lỗi khởi tạo Supabase: ' + err.message);
+    return false;
+  }
+}
+
+// Bắt sự kiện BLE & các nút điều khiển để đồng bộ 2 chiều Máy tính <-> Điện thoại
 const _origParseBleLine = parseBleLine;
 parseBleLine = function(line) {
   _origParseBleLine(line);
@@ -2677,9 +2629,21 @@ connectBLE = async function() {
   }
 };
 
-// Ghi đè nhẹ các thao tác điều khiển để tự đi qua cầu nối khi chưa cắm BLE trực tiếp
+// Thay thế nút kết nối BLE để luôn gọi phiên bản connectBLE đã bọc đồng bộ
+const btnConnEl = document.getElementById('connectBtn');
+if (btnConnEl) {
+  btnConnEl.replaceWith(btnConnEl.cloneNode(true));
+  document.getElementById('connectBtn').addEventListener('click', () => connectBLE());
+}
+
+// Chặn ở pha capture để nếu chưa nối BLE trực tiếp (trên điện thoại) thì gửi lệnh qua Supabase tới máy tính
 document.getElementById('airMeasureSelect')?.addEventListener('change', async (e) => {
-  await dispatchControlOrCmd(`AIR_TYPE:${e.target.value}`, () => {
+  if (isBleActuallyConnected()) {
+    setTimeout(() => publishLiveSystemState(true), 150);
+    return;
+  }
+  e.stopImmediatePropagation();
+  await dispatchRemoteOrDirectCmd(`AIR_TYPE:${e.target.value}`, () => {
     sys.airType = e.target.value;
     sys.lcdMode = 1;
     renderEnv();
@@ -2687,51 +2651,88 @@ document.getElementById('airMeasureSelect')?.addEventListener('change', async (e
   });
 }, true);
 
-document.getElementById('btnLcdEnv')?.addEventListener('click', async () => {
-  await dispatchControlOrCmd('LCD_MODE:0', () => {
+document.getElementById('btnLcdEnv')?.addEventListener('click', async (e) => {
+  if (isBleActuallyConnected()) {
+    setTimeout(() => publishLiveSystemState(true), 150);
+    return;
+  }
+  e.stopImmediatePropagation();
+  await dispatchRemoteOrDirectCmd('LCD_MODE:0', () => {
     sys.lcdMode = 0;
     renderLcdPreview();
   });
 }, true);
 
-document.getElementById('btnLcdAir')?.addEventListener('click', async () => {
-  await dispatchControlOrCmd('LCD_MODE:1', () => {
+document.getElementById('btnLcdAir')?.addEventListener('click', async (e) => {
+  if (isBleActuallyConnected()) {
+    setTimeout(() => publishLiveSystemState(true), 150);
+    return;
+  }
+  e.stopImmediatePropagation();
+  await dispatchRemoteOrDirectCmd('LCD_MODE:1', () => {
     sys.lcdMode = 1;
     renderLcdPreview();
   });
 }, true);
 
-document.getElementById('btnCyclePlantConn')?.addEventListener('click', async () => {
-  await dispatchControlOrCmd(null, () => {
-    sys.plantConnIdx = (sys.plantConnIdx % 3) + 1;
+document.getElementById('btnCyclePlantConn')?.addEventListener('click', async (e) => {
+  if (isBleActuallyConnected()) {
+    setTimeout(() => publishLiveSystemState(true), 150);
+    return;
+  }
+  e.stopImmediatePropagation();
+  const nextIdx = (sys.plantConnIdx % 3) + 1;
+  await dispatchRemoteOrDirectCmd(`PLANT_CONN:${nextIdx}`, () => {
+    sys.plantConnIdx = nextIdx;
     sys.lcdMode = 2;
     renderLcdPreview();
   });
-  if (sbClient && liveBridgeEnabled && !isBleActuallyConnected()) {
-    await dispatchControlOrCmd(`PLANT_CONN:${sys.plantConnIdx}`);
-  }
 }, true);
 
 document.querySelectorAll('[data-action]').forEach(btn => {
-  btn.addEventListener('click', async () => {
-    if (isBleActuallyConnected()) return;
+  btn.addEventListener('click', async (e) => {
+    if (isBleActuallyConnected()) {
+      setTimeout(() => publishLiveSystemState(true), 150);
+      return;
+    }
     if (!sbClient || !liveBridgeEnabled) return;
+    e.stopImmediatePropagation();
     const id = btn.dataset.id;
     const action = btn.dataset.action;
     const p = sys.plants[id];
     if (!p) return;
     if (action === 'auto') {
-      await dispatchControlOrCmd(`MODE:${id}:AUTO`, () => { p.mode = 'AUTO'; renderPlant(id); });
+      await dispatchRemoteOrDirectCmd(`MODE:${id}:AUTO`, () => { p.mode = 'AUTO'; renderPlant(id); });
     } else if (action === 'manual') {
-      await dispatchControlOrCmd(`MODE:${id}:MANUAL`, () => { p.mode = 'MANUAL'; renderPlant(id); });
+      await dispatchRemoteOrDirectCmd(`MODE:${id}:MANUAL`, () => { p.mode = 'MANUAL'; renderPlant(id); });
     } else if (action === 'pump') {
       const nextPump = !p.pump;
-      await dispatchControlOrCmd(`PUMP:${id}:${nextPump ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.pump = nextPump; renderPlant(id); });
+      await dispatchRemoteOrDirectCmd(`PUMP:${id}:${nextPump ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.pump = nextPump; renderPlant(id); });
     } else if (action === 'light') {
       const nextLight = !p.light;
-      await dispatchControlOrCmd(`LIGHT:${id}:${nextLight ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.light = nextLight; renderPlant(id); });
+      await dispatchRemoteOrDirectCmd(`LIGHT:${id}:${nextLight ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.light = nextLight; renderPlant(id); });
     }
   }, true);
+});
+
+document.getElementById('btnConnectSupabase').addEventListener('click', () => initSupabaseConnection(true));
+
+document.getElementById('btnPushAllSupabase').addEventListener('click', async () => {
+  if (!sbClient) {
+    const ok = await initSupabaseConnection(false);
+    if (!ok) return;
+  }
+  const introObj = JSON.parse(localStorage.getItem('farmcare_intro_v1') || 'null') || DEFAULT_INTRO;
+  await syncKVToSupabase('intro', introObj);
+  await syncKVToSupabase('finance_notes', notesList);
+  const gKey = (document.getElementById('geminiKeyInput')?.value || DEFAULT_GEMINI_KEY).trim();
+  if (gKey) await syncKVToSupabase('gemini_api_key', { apiKey: gKey });
+  await syncKVToSupabase('personal_notes', personalNotes);
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
+  await syncPlantMetaToSupabase('P1');
+  await publishLiveSystemState(true);
+  notify('Đã đẩy toàn bộ dữ liệu lên Supabase Cloud!');
 });
 
 document.getElementById('btnToggleLiveBridge')?.addEventListener('click', () => {
@@ -2742,24 +2743,50 @@ document.getElementById('btnToggleLiveBridge')?.addEventListener('click', () => 
   notify(liveBridgeEnabled ? 'Đã bật cầu nối đồng bộ song song Máy tính <-> Điện thoại' : 'Đã tắt cầu nối đồng bộ trực tiếp');
 });
 
-const _origInitSupabase = initSupabaseConnection;
-initSupabaseConnection = async function(autoPull = true) {
-  const ok = await _origInitSupabase(autoPull);
-  if (ok) {
-    setupSupabaseRealtimeBridge();
-    if (isBleActuallyConnected()) await publishLiveSystemState(true);
-  }
-  return ok;
-};
+document.getElementById('btnDisconnectSupabase').addEventListener('click', () => {
+  sbClient = null;
+  if (sbPollTimer) clearInterval(sbPollTimer);
+  localStorage.removeItem('farmcare_sb_cfg_v1');
+  setCloudUI(false);
+  logSb('Đã ngắt kết nối Supabase Cloud.');
+  notify('Đã ngắt kết nối Supabase Cloud');
+});
 
-updateLiveBridgeButtonUI();
+document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', async () => {
+  if (!personalNotes.length) { notify('Không có ghi chú cá nhân nào để xóa.'); return; }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ ghi chú cá nhân không?')) return;
+  personalNotes = [];
+  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+  renderPersonalNotes();
+  notify('Đã xóa tất cả ghi chú cá nhân!');
+  await syncKVToSupabase('personal_notes', personalNotes);
+});
 
+document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
+  if (!weeklyTasks.length) { notify('Không có đầu việc nào trong tuần để xóa.'); return; }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ đầu việc trong mục Theo dõi tuần không?')) return;
+  weeklyTasks = [];
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  notify('Đã xóa tất cả đầu việc trong tuần!');
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+});
+
+document.getElementById('btnClearAllMindmapLogs')?.addEventListener('click', async () => {
+  if (!mindmapLogs.length) { notify('Không có nhánh nào trong sơ đồ cột để xóa.'); return; }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ nhánh trong sơ đồ tư duy cột không?')) return;
+  mindmapLogs = [];
+  saveMindmapLocal();
+  renderMindmapLogs();
+  notify('Đã xóa tất cả nhánh trong sơ đồ cột!');
+  await syncKVToSupabase('env_mindmap_logs', mindmapLogs);
+});
 
 // ================= TRẠNG THÁI DÒNG PHÁT TRIỂN GEMINI API DƯỚI DÒNG CLOUD =================
 function updateGeminiDevStatus(mode) {
   const el = document.getElementById('geminiDevStatus');
   if (!el) return;
-  const keyVal = (document.getElementById('geminiKeyInput')?.value || '').trim();
+  const keyVal = (document.getElementById('geminiKeyInput')?.value || DEFAULT_GEMINI_KEY).trim();
 
   if (mode === 'loading') {
     el.textContent = 'Gemini API: Đang gọi...';
@@ -2792,7 +2819,7 @@ document.getElementById('geminiKeyInput')?.addEventListener('input', () => updat
 
 const _origHandleChatSend = handleChatSend;
 handleChatSend = async function() {
-  const hasKey = Boolean((document.getElementById('geminiKeyInput')?.value || '').trim());
+  const hasKey = Boolean((document.getElementById('geminiKeyInput')?.value || DEFAULT_GEMINI_KEY).trim());
   updateGeminiDevStatus(hasKey ? 'loading' : 'fallback');
   try {
     await _origHandleChatSend();
@@ -2801,12 +2828,16 @@ handleChatSend = async function() {
   }
 };
 
-const savedGeminiKey = localStorage.getItem('farmcare_gemini_key_v1') || '';
-if (savedGeminiKey && document.getElementById('geminiKeyInput')) {
-  document.getElementById('geminiKeyInput').value = savedGeminiKey;
+// Tự động điền sẵn Gemini API Key & Supabase ngay khi mở trang (không cần nhập tay)
+const geminiInputEl = document.getElementById('geminiKeyInput');
+if (geminiInputEl) {
+  const savedGeminiKey = (localStorage.getItem('farmcare_gemini_key_v1') || '').trim();
+  geminiInputEl.value = savedGeminiKey || DEFAULT_GEMINI_KEY;
+  localStorage.setItem('farmcare_gemini_key_v1', geminiInputEl.value);
 }
 document.getElementById('geminiKeyInput')?.addEventListener('change', async (e) => {
-  const val = e.target.value.trim();
+  const val = e.target.value.trim() || DEFAULT_GEMINI_KEY;
+  e.target.value = val;
   localStorage.setItem('farmcare_gemini_key_v1', val);
   updateGeminiDevStatus('idle');
   if (sbClient && val) {
@@ -2814,6 +2845,7 @@ document.getElementById('geminiKeyInput')?.addEventListener('change', async (e) 
   }
 });
 
+updateLiveBridgeButtonUI();
 updateGeminiDevStatus('idle');
 
 const savedPersona = localStorage.getItem('farmcare_ai_persona_v1');
@@ -2827,15 +2859,13 @@ document.getElementById('aiPersonaInput')?.addEventListener('change', async (e) 
   if (sbClient) await syncKVToSupabase('ai_persona', { persona: pVal });
 });
 
-// Tự động khôi phục dữ liệu cây cục bộ & tự động kết nối lại Supabase nếu đã lưu cấu hình trước đó
+// Tự động khôi phục dữ liệu cây cục bộ & TỰ ĐỘNG KẾT NỐI SUPABASE NGAY KHI MỞ TRANG
 loadPlantsLocal();
 const savedSbCfg = JSON.parse(localStorage.getItem('farmcare_sb_cfg_v1') || 'null');
-if (savedSbCfg?.url && savedSbCfg?.key) {
-  document.getElementById('sbUrlInput').value = savedSbCfg.url;
-  document.getElementById('sbKeyInput').value = savedSbCfg.key;
-  if (savedSbCfg.bucket) document.getElementById('sbBucketInput').value = savedSbCfg.bucket;
-  initSupabaseConnection(true);
-}
+document.getElementById('sbUrlInput').value = savedSbCfg?.url || DEFAULT_SB_URL;
+document.getElementById('sbKeyInput').value = savedSbCfg?.key || DEFAULT_SB_KEY;
+document.getElementById('sbBucketInput').value = savedSbCfg?.bucket || DEFAULT_SB_BUCKET;
+initSupabaseConnection(true);
 
 </script>
 </body>
