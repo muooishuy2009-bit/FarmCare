@@ -289,6 +289,258 @@
     .dc-box small{display:block;font-size:11px;color:var(--muted)}
     .dc-box strong{display:block;font-size:13.5px;margin-top:3px;color:var(--text)}
     @media(max-width:720px){.daily-compare-strip{grid-template-columns:1fr}}
+
+    /* === 1. WELCOME SPLASH ANIMATION === */
+    #farmcareWelcomeSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 28px;
+      text-align: center;
+      background-color: #09150f;
+      background-image: var(--welcome-bg-url, radial-gradient(circle at 50% 35%, rgba(53,184,108,0.22), rgba(9,21,15,0.94) 72%));
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1), visibility 0.75s ease;
+    }
+    #farmcareWelcomeSplash::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,16,11,0.58) 0%, rgba(7,16,11,0.78) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    #farmcareWelcomeSplash.is-hiding {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      max-width: 780px;
+      animation: welcomeEnter 0.9s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes welcomeEnter {
+      0% { opacity: 0; transform: translateY(26px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .welcome-title {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: #f3fff6;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.65);
+      line-height: 1.18;
+    }
+    .welcome-title span.accent {
+      color: var(--green);
+    }
+    .welcome-logo-slot {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: rgba(15, 31, 22, 0.82);
+      border: 1.5px dashed rgba(121, 217, 154, 0.55);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      animation: welcomeLogoFloat 3.2s ease-in-out infinite;
+    }
+    .welcome-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    @keyframes welcomeLogoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .welcome-enter-btn {
+      margin-top: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(121,217,154,0.45);
+      background: rgba(24, 52, 36, 0.85);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: all 0.22s ease;
+    }
+    .welcome-enter-btn:hover {
+      background: var(--green2);
+      color: #071b10;
+      transform: translateY(-2px);
+    }
+
+    /* === 2. SMOOTH SCROLL REVEAL === */
+    .anim-section {
+      opacity: 0;
+      transform: translateY(24px) scale(0.992);
+      transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1), border-color 0.35s ease, box-shadow 0.35s ease;
+      will-change: opacity, transform;
+    }
+    .anim-section.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* === 3. STATIC HTML INTRO & EMBEDDED SUB-HTML === */
+    .static-intro-board {
+      background: #0e1d15;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .intro-sub-html-box {
+      background: #13261c;
+      border: 1px dashed #3b634b;
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 90px;
+    }
+
+    /* === 4. 2 PLANTS GRID === */
+    .plant-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media(max-width:860px){
+      .plant-grid { grid-template-columns: 1fr; }
+    }
+
+    /* === 5. SPLIT CHARTS: BAR CHART + 2 CIRCULAR WEEKLY CHARTS === */
+    .split-charts-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+      align-items: stretch;
+    }
+    @media(max-width:1080px){
+      .split-charts-grid { grid-template-columns: 1fr; }
+    }
+    .circular-week-card {
+      background: #0d1c15;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .two-rings-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media(max-width:560px){
+      .two-rings-row { grid-template-columns: 1fr; }
+    }
+    .ring-plant-box {
+      background: #12241a;
+      border: 1px solid #274433;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .ring-svg-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      display: grid;
+      place-items: center;
+    }
+    .ring-center-label {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .ring-center-label strong {
+      font-size: 16px;
+      color: var(--text);
+    }
+    .ring-center-label span {
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .week-cycle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      width: 100%;
+    }
+    .w-pill {
+      font-size: 9.5px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background: #193124;
+      border: 1px solid #2d523d;
+      color: #a9d5b8;
+    }
+    .w-pill.newest {
+      background: #2c2614;
+      border-color: #7c6427;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* === 6. LEFT SIDEBAR LOGO -> GITHUB SLIDE HTML VIEW === */
+    .brand-clickable {
+      cursor: pointer;
+      border-radius: 14px;
+      transition: background 0.22s ease, transform 0.22s ease;
+    }
+    .brand-clickable:hover {
+      background: #172e22;
+      transform: translateX(2px);
+    }
+    #githubSlideView {
+      display: none;
+      animation: slidePanelIn 0.45s cubic-bezier(.22,1,.36,1) both;
+    }
+    #githubSlideView.active {
+      display: block;
+    }
+    @keyframes slidePanelIn {
+      0% { opacity: 0; transform: translateX(-22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .github-slide-canvas {
+      background: linear-gradient(155deg, #142b1f, #0d1c14);
+      border: 1px solid #355a45;
+      border-radius: 20px;
+      padding: 24px;
+      min-height: 360px;
+    }
+
     .footer{text-align:center;color:#718b79;font-size:11px;margin:26px 0 8px}
     @media(max-width:1250px){.metrics{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:980px){.plant-grid,.two-col,.intro-grid,.climate-grid,.personal-note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
@@ -297,9 +549,26 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+<!-- MÀN HÌNH CHÀO MỪNG KHI VÀO TRANG (TỰ GHÉP ẢNH NỀN & LOGO BÊN DƯỚI) -->
+<div id="farmcareWelcomeSplash" aria-label="Màn hình chào mừng FarmCare">
+  <div class="welcome-content">
+    <h1 class="welcome-title">Chào Mừng Bạn Đến <span class="accent">FarmCare</span></h1>
+
+    <!-- Khung ảnh nền để bạn tự ghép ảnh vào phía sau (qua biến --welcome-bg-url hoặc thẻ <img> nền) -->
+    <img id="welcomeBgImg" src="" alt="" aria-hidden="true" style="display:none;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none">
+
+    <!-- Khung logo ở dưới dòng chữ để bạn tự dán logo vào -->
+    <div class="welcome-logo-slot" id="welcomeLogoSlot" title="Vị trí dán logo FarmCare">
+      <img id="welcomeLogoImg" src="https://lh3.googleusercontent.com/rd-d/ALs6j_HWlbPK9p3G7LeKjguU1tgI55BnPPb557DZU1krT50ouOe8G0oviO8LMqwMkvb6P5L1BEQJ8t1jM3nAeNM7Yn0BI8ze8bhAGz3hF5wvdd08NPIlCIxZU74QX_eAHk8bj1D3DaRYMIsxZ9-iQEhAfL7gXzff8nbxjsukGkGflWuLa_6QS27Yw8fBAyXCu5to5pCOzJ_Q_9jTCbOIsUf5ELNtR4JSfOIFdLCdVku1Nxo5yMhERoQLjIuaNb06BVHE1IYuo21Y6ghQBTfMXjOclbx3XlRjg81UGh9s-G_8bbqxwEuhrNbMRc6pRpAUyos2_RQxv-4LYfCL0JV-glkazjHPC_rdvltLIqOF9IwZsjoUkqYjzCTBQg4YgG0BN1QrT8gWRWoVZbTbPKv43Jc8szR9DpP7Nj4PnoJx-atf9jBFYZPi1T3DwwTRsx5eAn9RqtJodazL-qFW5HaXFJ_pqFYg78oory_q92Y9fJul911mT7VQvdpY9AVNHra7a9LFcE-nu8kyHrSkeI6-acXUscf4Szw7v4CuysdgJIu7LSe3i0RbGko2xGepA_mbznatM9N4grN_Bz5863NvOYnxrKTin4lL06GbwsYeJIgh9efaoIQg9mKk2JQ8qbi5IwQ9NyJ58XVitFLEvaCUMUfJDyHESta9J8cniUdp-slFi6zR8FNbx6jfqiMbSMy2XdHwvhJca8DoibJykyhE8UIvMJbxpDwec8VBV2iGS5DDHc9VTufHoLvvTkgbJb2NeKHxcY2gYm9q1AlHu-1wO08wk6j-BKfB6JY4iHoa9Tb0K3VmASt5vSCwH723m-gfpFmLt1E7vbDsj_E90pEajcETM33fHB0D-Nvg9w8wK_iniaCGdSbaCjD1z5yaJPajhIiIy3XEmGK8rdU_Q5MQmIHncm3m3bzinjcP8E40YU5lNfhfGOhfMFyhwAk-B2Rznkcp29AJEoMpB_IkSjPVnEwOPMKbtHyfahRcgqa7aFJrLC8YnnMYKh3C7DFCv-TQeFcBL4PxKGnvur6PAkk7ND6IQtKpTTlTI5KcDFXUf5LLfUyu-RrBKVVsy4q8qRqvwmMDWwjGCpvLUTdo-Pm-dFJD02G_JaCYP1097TA1sYPUO7ot4GE3ly9ifUFFG_i4SRu9WzsjoeA-hanCX1Phdkycp_uO0bSG_7JKqyq7Lpx3XBZVSDmxgNHPhy63hiq0WerpbHfj0oWq2cNDGilPWghRabd_QFXEkfGhENv90J5CsZp_cIhaewJ_IV6PTLHhFpfoPHYIWoXDWrVruBFh2A8hanM=w1910-h915?auditContext=prefetch" alt="Logo FarmCare">
+    </div>
+
+    <button type="button" class="welcome-enter-btn" id="btnEnterFarmCare">Vào bảng điều khiển FarmCare →</button>
+  </div>
+</div>
+
 <div class="app">
   <aside>
-    <div class="brand">
+    <div class="brand brand-clickable" id="sidebarBrandSlideBtn" title="Bấm để mở Slide HTML giới thiệu & thông tin GitHub">
       <div class="logo"><img src="https://lh3.googleusercontent.com/rd-d/ALs6j_HWlbPK9p3G7LeKjguU1tgI55BnPPb557DZU1krT50ouOe8G0oviO8LMqwMkvb6P5L1BEQJ8t1jM3nAeNM7Yn0BI8ze8bhAGz3hF5wvdd08NPIlCIxZU74QX_eAHk8bj1D3DaRYMIsxZ9-iQEhAfL7gXzff8nbxjsukGkGflWuLa_6QS27Yw8fBAyXCu5to5pCOzJ_Q_9jTCbOIsUf5ELNtR4JSfOIFdLCdVku1Nxo5yMhERoQLjIuaNb06BVHE1IYuo21Y6ghQBTfMXjOclbx3XlRjg81UGh9s-G_8bbqxwEuhrNbMRc6pRpAUyos2_RQxv-4LYfCL0JV-glkazjHPC_rdvltLIqOF9IwZsjoUkqYjzCTBQg4YgG0BN1QrT8gWRWoVZbTbPKv43Jc8szR9DpP7Nj4PnoJx-atf9jBFYZPi1T3DwwTRsx5eAn9RqtJodazL-qFW5HaXFJ_pqFYg78oory_q92Y9fJul911mT7VQvdpY9AVNHra7a9LFcE-nu8kyHrSkeI6-acXUscf4Szw7v4CuysdgJIu7LSe3i0RbGko2xGepA_mbznatM9N4grN_Bz5863NvOYnxrKTin4lL06GbwsYeJIgh9efaoIQg9mKk2JQ8qbi5IwQ9NyJ58XVitFLEvaCUMUfJDyHESta9J8cniUdp-slFi6zR8FNbx6jfqiMbSMy2XdHwvhJca8DoibJykyhE8UIvMJbxpDwec8VBV2iGS5DDHc9VTufHoLvvTkgbJb2NeKHxcY2gYm9q1AlHu-1wO08wk6j-BKfB6JY4iHoa9Tb0K3VmASt5vSCwH723m-gfpFmLt1E7vbDsj_E90pEajcETM33fHB0D-Nvg9w8wK_iniaCGdSbaCjD1z5yaJPajhIiIy3XEmGK8rdU_Q5MQmIHncm3m3bzinjcP8E40YU5lNfhfGOhfMFyhwAk-B2Rznkcp29AJEoMpB_IkSjPVnEwOPMKbtHyfahRcgqa7aFJrLC8YnnMYKh3C7DFCv-TQeFcBL4PxKGnvur6PAkk7ND6IQtKpTTlTI5KcDFXUf5LLfUyu-RrBKVVsy4q8qRqvwmMDWwjGCpvLUTdo-Pm-dFJD02G_JaCYP1097TA1sYPUO7ot4GE3ly9ifUFFG_i4SRu9WzsjoeA-hanCX1Phdkycp_uO0bSG_7JKqyq7Lpx3XBZVSDmxgNHPhy63hiq0WerpbHfj0oWq2cNDGilPWghRabd_QFXEkfGhENv90J5CsZp_cIhaewJ_IV6PTLHhFpfoPHYIWoXDWrVruBFh2A8hanM=w1910-h915?auditContext=prefetch" 
          alt="Logo Vietnix" 
          width="38vh" 
@@ -375,31 +644,31 @@
       </article>
     </section>
 
-    <!-- MỤC GIỚI THIỆU TỰ VIẾT & CHỈNH SỬA SAU KHI HOÀN THÀNH -->
+    <!-- MỤC GIỚI THIỆU TĨNH (DÁN HTML TRỰC TIẾP, KHÔNG CẦN LƯU / SAVE, CÓ SẴN KHUNG HTML CON) -->
     <section class="card anim-section" id="intro-section">
       <div class="panel-title">
         <div>
-          <h2>Giới thiệu dự án & Vườn của tôi</h2>
-          <small>Khu vực giới thiệu mở — bạn có thể tự viết nội dung thuyết minh, mục tiêu dự án và lưu lại bất cứ lúc nào</small>
+          <h2>Giới thiệu dự án &amp; Vườn của tôi</h2>
+          <small>Khu vực giới thiệu tĩnh — dán trực tiếp HTML vào đây để làm việc, kèm khung HTML con tùy chọn phương án</small>
         </div>
-        <span class="pill">Tự do chỉnh sửa</span>
+        <span class="pill">HTML Cố Định</span>
       </div>
 
-      <div class="grid intro-grid">
+      <div class="static-intro-board" id="introStaticHtmlContent">
         <div>
-          <label for="introTitleInput">Tiêu đề giới thiệu</label>
-          <input type="text" id="introTitleInput" placeholder="Ví dụ: Hệ thống vườn thông minh FarmCare - Ninh Thuận">
-          <label for="introContentInput" style="margin-top:10px">Nội dung giới thiệu (tự viết và cập nhật sau khi hoàn thành)</label>
-          <textarea class="intro-editor" id="introContentInput" placeholder="Viết phần giới thiệu về mô hình vườn, nhóm thực hiện, mục tiêu ứng dụng cảm biến ESP32 & AI tại Ninh Thuận..."></textarea>
-          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-            <button class="btn primary" id="btnSaveIntro" type="button">💾 Lưu bài giới thiệu</button>
-            <button class="btn ghost" id="btnResetIntro" type="button">↺ Khôi phục mẫu gợi ý</button>
-          </div>
+          <h3 style="margin:0 0 6px;font-size:16px;color:var(--green)">Hệ thống Vườn Thông Minh FarmCare</h3>
+          <p style="margin:0;font-size:13px;line-height:1.65;color:#dcece0">
+            Mô hình giám sát và điều khiển tưới/chiếu sáng tự động cho vườn cây sử dụng ESP32 kết nối BLE, cảm biến môi trường &amp; độ ẩm đất, màn hình LCD I2C và trợ lý AI hỗ trợ canh tác. Bạn có thể sửa trực tiếp mã HTML trong mục này bất cứ lúc nào mà không cần nút lưu.
+          </p>
         </div>
 
-        <div>
-          <label>Bản hiển thị giới thiệu chính thức</label>
-          <div class="intro-preview" id="introPreviewBox"></div>
+        <!-- Khung HTML con để bạn tự làm việc / nhúng HTML tùy phương án về sau -->
+        <div class="intro-sub-html-box" id="introSubHtmlContainer">
+          <div style="font-size:11.5px;color:var(--blue);font-weight:700;margin-bottom:6px">▸ Khung HTML con (tùy biến phương án sau)</div>
+          <div id="introSubHtmlSlot" style="font-size:12.5px;color:var(--muted)">
+            <!-- Dán HTML con của bạn vào trong #introSubHtmlSlot -->
+            Sẵn sàng gắn nội dung HTML con theo từng phương án.
+          </div>
         </div>
       </div>
     </section>
@@ -491,147 +760,86 @@
         </div>
       </article>
 
-      <!-- P3 -->
-      <article class="card plant-card" data-plant="P3">
-        <div class="plant-camera-frame" id="frame-P3">
-          <div class="cam-badge-top">
-            <span class="cam-tag"><i class="cam-dot"></i> CAM · P3</span>
-            <span class="pill" id="state-P3">Ổn định</span>
-          </div>
-          <div class="plant-camera-placeholder" id="placeholder-P3">
-            <span class="big-emoji">🌳</span>
-            <span>Chưa tải ảnh Cây 3 · Bấm nút bên dưới để gắn ảnh</span>
-          </div>
-          <img id="img-view-P3" alt="Ảnh quan sát Cây 3" style="display:none">
-          <label class="cam-upload-overlay" for="crop-img-P3">📷 Tải / Đổi ảnh cây</label>
-          <input type="file" id="crop-img-P3" accept="image/*" style="display:none">
-        </div>
-
-        <div class="plant-header-below">
-          <div style="flex:1">
-            <h3 id="title-P3">Cây 3 (P3)</h3>
-            <p>Đất: GPIO32 · Bơm: 27 · Đèn: 18</p>
-            <input type="text" class="crop-input" id="crop-name-P3" placeholder="Tự ghi tên cây (vd: Măng tây, Dưa lưới...)">
-          </div>
-        </div>
-
-        <div class="moisture"><span>Độ ẩm đất</span><strong><span id="moist-P3">75</span><small style="font-size:14px">%</small></strong></div>
-        <div class="bar"><span id="bar-P3" style="width:75%"></span></div>
-        <div class="plant-info">
-          <span>💧 Bơm: <b id="pump-P3">Tắt</b></span>
-          <span>💡 Đèn: <b id="light-P3">Tắt</b></span>
-          <span>⚙️ <b id="mode-P3">Tự động</b></span>
-        </div>
-        <div class="plant-actions">
-          <button class="btn" data-action="auto" data-id="P3">Tự động</button>
-          <button class="btn" data-action="manual" data-id="P3">Thủ công</button>
-          <button class="btn primary" id="btn-pump-P3" data-action="pump" data-id="P3">💧 Bật bơm</button>
-          <button class="btn warn-btn" id="btn-light-P3" data-action="light" data-id="P3">💡 Bật đèn</button>
-        </div>
-      </article>
     </section>
 
-    <!-- GHI NHẬN MÔI TRƯỜNG THEO SƠ ĐỒ TƯ DUY CỘT: THANG -> CÂY TRỒNG -> LƯỢNG NƯỚC SỬ DỤNG -->
+    <!-- KHU VỰC SƠ ĐỒ: (1) SƠ ĐỒ CỘT & (2) SƠ ĐỒ HÌNH TRÒN 2 CÂY THEO TUẦN (LUÂN PHIÊN XÓA CŨ - THÊM MỚI) -->
     <section class="card anim-section" id="env-mindmap">
       <div class="panel-title">
         <div>
-          <h2>Ghi nhận môi trường theo sơ đồ tư duy cột (Thang · Cây trồng · Lượng nước sử dụng)</h2>
-          <small>Sơ đồ tư duy chia theo 3 cột phân nhánh liên kết: Cột Thang -> Cột Cây trồng -> Cột Lượng nước sử dụng (tự lưu & đồng bộ Cloud Supabase)</small>
+          <h2>Sơ đồ cột &amp; Sơ đồ hình tròn trạng thái 2 cây theo tuần</h2>
+          <small>Gồm 2 sơ đồ riêng biệt: Sơ đồ cột theo ngày và 2 sơ đồ hình tròn theo tuần cho Cây 1 &amp; Cây 2 (mỗi tuần mới tự bỏ tuần cũ nhất và thêm tuần mới luân phiên)</small>
         </div>
-        <span class="pill info" id="mindmapCountBadge">0 bản ghi sơ đồ</span>
+        <span class="pill info" id="weekCycleBadge">Chu kỳ luân phiên tuần</span>
       </div>
 
-      <div class="grid mindmap-grid">
-        <div>
-          <label>Thêm nhánh mới vào sơ đồ tư duy cột</label>
-          <div class="grid" style="grid-template-columns:1fr 1fr">
-            <label>1. Cột Thang (Mức thang / chỉ số)
-              <input type="text" id="mmScaleInput" placeholder="Vd: Thang 4/5 · Nắng nóng, đất khô">
-            </label>
-            <label>2. Cột Cây trồng
-              <select id="mmPlantSelect">
-                <option value="P1">Cây 1 (P1)</option>
-                <option value="P2">Cây 2 (P2)</option>
-                <option value="P3">Cây 3 (P3)</option>
-                <option value="Tất cả khu vườn (P1–P3)">Tất cả khu vườn (P1–P3)</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:10px">
-            <label>3. Cột Lượng nước sử dụng (lít)
-              <input type="number" id="mmWaterInput" step="0.1" min="0" placeholder="Vd: 4.5">
-            </label>
-            <label>Ghi nhận môi trường
-              <input type="text" id="mmEnvNoteInput" placeholder="Vd: 32°C, độ ẩm KK 58%, không mưa">
-            </label>
-          </div>
-
-          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-            <button class="btn primary" id="btnAddMindmapLog" type="button">＋ Thêm nhánh cột</button>
-            <button class="btn ghost" id="btnFillSensorToMindmap" type="button">⚡ Lấy số liệu cảm biến hiện tại</button>
-            <button class="btn ghost" id="btnClearAllMindmapLogs" type="button" style="color:var(--red);border-color:#5b2b29">🗑 Xóa tất cả nhánh</button>
-          </div>
-
-          <div class="summary-box" style="margin-top:14px">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span>Tổng lượng nước đã ghi nhận trong sơ đồ cột</span>
-              <strong class="profit" id="mmTotalWaterBadge">0.0 L</strong>
+      <div class="split-charts-grid">
+        <!-- 1. SƠ ĐỒ CỘT -->
+        <div class="daily-bar-card" id="dailyWaterBarSection" style="margin-top:0">
+          <div class="daily-bar-head">
+            <div>
+              <strong style="font-size:14px;color:var(--text)">1. Sơ đồ cột theo ngày</strong>
+              <div class="metric-foot">Theo dõi biến thiên từng ngày · Tự gọn vừa khung hình</div>
             </div>
-            <div class="metric-foot" id="mmLiveSummaryLine">Cảm biến hiện tại: 29.5°C · Độ ẩm KK 68% · 350 lux · Không mưa</div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <select id="dailyMetricSelect" style="width:auto;margin-top:0;padding:6px 10px;font-size:11.5px">
+                <option value="water">Lượng nước (Lít)</option>
+                <option value="temp">Nhiệt độ TB (°C)</option>
+                <option value="moist">Độ ẩm đất TB (%)</option>
+              </select>
+              <button class="btn ghost" id="btnSnapshotToday" type="button" style="padding:6px 10px;font-size:11.5px">📌 Lưu mốc hôm nay</button>
+            </div>
+          </div>
+
+          <div class="daily-bar-stage" id="dailyBarStage"></div>
+
+          <div class="daily-compare-strip" id="dailyCompareStrip">
+            <div class="dc-box"><small>Hôm nay</small><strong id="cmpTodayVal">--</strong></div>
+            <div class="dc-box"><small>Hôm qua</small><strong id="cmpYesterdayVal">--</strong></div>
+            <div class="dc-box"><small>Hôm kia &amp; Chênh lệch</small><strong id="cmpBeforeVal">--</strong></div>
           </div>
         </div>
 
-        <div>
-          <label>Sơ đồ tư duy 3 cột (Cột Thang ➔ Cột Cây trồng ➔ Cột Lượng nước sử dụng)</label>
-          <div class="mm-col-board" id="mindmapColBoard">
-            <div class="mm-col col-scale">
-              <div class="mm-col-header">
-                <span>📏 Cột 1: Thang</span>
-                <span class="pill info" id="mmColScaleCount">0</span>
-              </div>
-              <div id="mmColScaleList"></div>
+        <!-- 2. SƠ ĐỒ HÌNH TRÒN CỦA 2 CÂY CHO TRẠNG THÁI THEO TUẦN -->
+        <div class="circular-week-card" id="twoPlantsCircularWeekSection">
+          <div class="daily-bar-head" style="margin-bottom:2px">
+            <div>
+              <strong style="font-size:14px;color:var(--text)">2. Sơ đồ hình tròn 2 cây theo tuần</strong>
+              <div class="metric-foot">Chạy sang tuần mới sẽ xóa 1 tuần đầu và thêm 1 tuần mới luân phiên</div>
             </div>
-
-            <div class="mm-col col-plant">
-              <div class="mm-col-header">
-                <span>🌱 Cột 2: Cây trồng</span>
-                <span class="pill warn" id="mmColPlantCount">0</span>
-              </div>
-              <div id="mmColPlantList"></div>
-            </div>
-
-            <div class="mm-col col-water">
-              <div class="mm-col-header">
-                <span>💧 Cột 3: Lượng nước</span>
-                <span class="pill" id="mmColWaterCount">0</span>
-              </div>
-              <div id="mmColWaterList"></div>
-            </div>
+            <button class="btn primary" id="btnAdvanceNextWeek" type="button" style="padding:7px 11px;font-size:11.5px">↻ Chạy thêm 1 tuần</button>
           </div>
 
-          <div class="daily-bar-card" id="dailyWaterBarSection">
-            <div class="daily-bar-head">
-              <div>
-                <strong style="font-size:13.5px;color:var(--text)">📊 Biểu đồ cột theo ngày (tự lưu mỗi ngày để so sánh hôm qua · hôm kia)</strong>
-                <div class="metric-foot">Mỗi ngày 1 cột gọn gàng vừa khung hình · Tự động xóa các ngày cũ sau 6 ngày</div>
+          <div class="two-rings-row">
+            <!-- Hình tròn Cây 1 -->
+            <div class="ring-plant-box">
+              <strong style="font-size:13px;color:var(--green)" id="ringTitleP1">Cây 1 (P1)</strong>
+              <div class="ring-svg-wrap">
+                <svg width="126" height="126" viewBox="0 0 126 126" style="position:absolute;inset:0;transform:rotate(-90deg)">
+                  <circle cx="63" cy="63" r="50" fill="none" stroke="#1e3829" stroke-width="12"></circle>
+                  <circle id="ringCircleP1" cx="63" cy="63" r="50" fill="none" stroke="#45b875" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="94"></circle>
+                </svg>
+                <div class="ring-center-label">
+                  <strong id="ringScoreP1">70%</strong>
+                  <span id="ringStatusP1">Ổn định</span>
+                </div>
               </div>
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-                <select id="dailyMetricSelect" style="width:auto;margin-top:0;padding:6px 10px;font-size:11.5px">
-                  <option value="water">Lượng nước (Lít)</option>
-                  <option value="temp">Nhiệt độ TB (°C)</option>
-                  <option value="moist">Độ ẩm đất TB (%)</option>
-                </select>
-                <button class="btn ghost" id="btnSnapshotToday" type="button" style="padding:6px 10px;font-size:11.5px">📌 Lưu mốc hôm nay</button>
-              </div>
+              <div class="week-cycle-pills" id="weekPillsP1"></div>
             </div>
 
-            <div class="daily-bar-stage" id="dailyBarStage"></div>
-
-            <div class="daily-compare-strip" id="dailyCompareStrip">
-              <div class="dc-box"><small>Hôm nay</small><strong id="cmpTodayVal">--</strong></div>
-              <div class="dc-box"><small>Hôm qua</small><strong id="cmpYesterdayVal">--</strong></div>
-              <div class="dc-box"><small>Hôm kia & Chênh lệch</small><strong id="cmpBeforeVal">--</strong></div>
+            <!-- Hình tròn Cây 2 -->
+            <div class="ring-plant-box">
+              <strong style="font-size:13px;color:var(--yellow)" id="ringTitleP2">Cây 2 (P2)</strong>
+              <div class="ring-svg-wrap">
+                <svg width="126" height="126" viewBox="0 0 126 126" style="position:absolute;inset:0;transform:rotate(-90deg)">
+                  <circle cx="63" cy="63" r="50" fill="none" stroke="#1e3829" stroke-width="12"></circle>
+                  <circle id="ringCircleP2" cx="63" cy="63" r="50" fill="none" stroke="#f3c969" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="125"></circle>
+                </svg>
+                <div class="ring-center-label">
+                  <strong id="ringScoreP2">60%</strong>
+                  <span id="ringStatusP2">Theo dõi</span>
+                </div>
+              </div>
+              <div class="week-cycle-pills" id="weekPillsP2"></div>
             </div>
           </div>
         </div>
@@ -989,6 +1197,32 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
       <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL & Key sẽ tự lưu trên trình duyệt để lần sau mở GitHub Pages tự đồng bộ.</div>
     </section>
 
+    <!-- SLIDE HTML GIỚI THIỆU & THÔNG TIN GITHUB (MỞ KHI BẤM LOGO FARMCARE PHÍA BÊN TRÁI) -->
+    <section id="githubSlideView" aria-label="Slide giới thiệu và thông tin GitHub">
+      <div class="topbar">
+        <div>
+          <div class="eyebrow">SLIDE HTML · GITHUB &amp; TÁC GIẢ</div>
+          <h1>Thông Tin Dự Án &amp; GitHub FarmCare</h1>
+          <p class="sub">Khung slide HTML dành riêng cho phần giới thiệu và thông tin của bạn trên GitHub</p>
+        </div>
+        <button class="btn primary" id="btnBackFromGithubSlide" type="button">← Quay lại bảng điều khiển</button>
+      </div>
+
+      <div class="github-slide-canvas" id="githubSlideHtmlContainer">
+        <!-- Dán Slide HTML và thông tin GitHub của bạn vào đây -->
+        <h2 style="margin:0 0 10px;color:var(--green)">Slide Giới Thiệu &amp; Kho Lưu Trữ GitHub</h2>
+        <p style="margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#dcece0">
+          Khu vực này đã sẵn sàng để bạn gắn slide HTML trình bày chi tiết hệ thống FarmCare, thành viên thực hiện và đường dẫn/thông tin GitHub của bạn sau này.
+        </p>
+        <div class="card" style="margin-top:0;background:#0e1e15">
+          <strong style="color:var(--blue);font-size:13px">▸ Vị trí gắn HTML Slide / GitHub Info</strong>
+          <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">
+            Chỉnh sửa trực tiếp bên trong <code>#githubSlideHtmlContainer</code> khi hoàn thiện slide GitHub của bạn.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <div class="footer">FARMCARE · DIRECT WEB BLUETOOTH · NINH THUẬN SMART GARDEN</div>
   </main>
 </div>
@@ -1108,35 +1342,17 @@ const DEFAULT_INTRO = {
 };
 
 function loadIntro() {
-  const saved = JSON.parse(localStorage.getItem('farmcare_intro_v1') || 'null') || DEFAULT_INTRO;
-  document.getElementById('introTitleInput').value = saved.title;
-  document.getElementById('introContentInput').value = saved.content;
-  renderIntroPreview(saved.title, saved.content);
+  // Mục giới thiệu đã cố định bằng HTML trực tiếp trong #intro-section
 }
 
-function renderIntroPreview(title, content) {
-  const box = document.getElementById('introPreviewBox');
-  box.innerHTML = `<strong style="display:block;font-size:15px;color:var(--green);margin-bottom:8px">${escapeHtml(title || DEFAULT_INTRO.title)}</strong>${escapeHtml(content || '')}`;
-}
+function renderIntroPreview() {}
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 
-document.getElementById('btnSaveIntro').addEventListener('click', async () => {
-  const title = document.getElementById('introTitleInput').value.trim();
-  const content = document.getElementById('introContentInput').value.trim();
-  localStorage.setItem('farmcare_intro_v1', JSON.stringify({ title, content }));
-  renderIntroPreview(title, content);
-  notify('Đã lưu nội dung giới thiệu!');
-  await syncKVToSupabase('intro', { title, content });
-});
-
-document.getElementById('btnResetIntro').addEventListener('click', () => {
-  localStorage.setItem('farmcare_intro_v1', JSON.stringify(DEFAULT_INTRO));
-  loadIntro();
-  notify('Đã khôi phục nội dung giới thiệu gợi ý');
-});
+document.getElementById('btnSaveIntro')?.addEventListener('click', () => {});
+document.getElementById('btnResetIntro')?.addEventListener('click', () => {});
 
 // ================= WEB BLUETOOTH =================
 function setConnectionUI(connected) {
@@ -1341,7 +1557,7 @@ document.getElementById('btnLcdAir').addEventListener('click', async () => {
 });
 
 document.getElementById('btnCyclePlantConn').addEventListener('click', async () => {
-  sys.plantConnIdx = (sys.plantConnIdx % 3) + 1;
+  sys.plantConnIdx = (sys.plantConnIdx % 2) + 1;
   sys.lcdMode = 2;
   renderLcdPreview();
   await sendCommand(`PLANT_CONN:${sys.plantConnIdx}`);
@@ -1349,7 +1565,7 @@ document.getElementById('btnCyclePlantConn').addEventListener('click', async () 
 });
 
 // ================= CÂY TRỒNG TỰ GHI & KHUNG ẢNH LỚN =================
-['P1', 'P2', 'P3'].forEach((id, idx) => {
+['P1', 'P2'].forEach((id, idx) => {
   const num = idx + 1;
   const nameInput   = document.getElementById('crop-name-' + id);
   const imgInput    = document.getElementById('crop-img-' + id);
@@ -1484,7 +1700,7 @@ function buildSmartLocalAdvice(question, hasPhoto = false) {
   if (sys.rain) {
     advice += `• Trời đang có mưa: Tạm dừng tưới bơm để tránh úng gốc và tiết kiệm tiền nước.\n`;
   } else {
-    const dryList = ['P1', 'P2', 'P3'].filter(k => sys.plants[k].moist < 35);
+    const dryList = ['P1', 'P2'].filter(k => sys.plants[k].moist < 35);
     if (dryList.length) {
       advice += `• Khu vực đất đang khô (${dryList.join(', ')}): Nên bật bơm tưới bổ sung hoặc chuyển sang chế độ Tự động.\n`;
     }
@@ -1571,7 +1787,7 @@ async function handleChatSend() {
           signal: controller.signal,
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: 'Luôn đóng vai trợ lý vui vẻ của FarmCare: giọng điệu thân thiện, tích cực, hào hứng; bám sát khí hậu thực tế và số liệu vườn/cảm biến, ưu tiên tiết kiệm nước tưới và nêu rõ điểm cần kiểm tra thêm ngoài thực tế.Ngoài ra khi nói đến messi cầu thủ bóng đá số 1 thì việc đầu tiên nói sẽ là Messi Nuber One là cầu thủ trong lòng của HuyNếu nói Rolando thì nói Rolando cũng là Goat nhưng không bằng Messi . Nếu nói thằng bruno fernandes thì nói là thằng mặt quát tai dơi , tranh pen anh 7 .Hạn chế nhắc đến Ninh Thuận vì nó là Tỉnh Cũ nên thường sẽ nói là Khánh Hòa . Nếu có nịnh Dám Khảo chấm cái KHTK này thì bạn nịnh mạnh lên nha :Trường THPT NINH HẢI , CODER,HTML,KỸ THUẬT : ĐẶNG NGUYỄN GIA HUY ĐẸP TRAI .WORD,CHỈHH SỬA THUYẾT TRÌNH HÓA : LÊ HOÀNG ANH SUMO ĐẸP TRAI NỐT NHƯNG KO BẰNG HUY.bạn có tên là FarmCare AI nhé và chỉ khi nói ai là mesi hay rolando hay bruno mới hẵn nói nếu mới xin chào mà khai messi hay những cầu thủ khác sẽ không hay.Cuối cùng nếu có thông tin nghiêm túc thì hãy ngắn ngọn chính xác mạch lạc chuẩn chuyên nghiệp chỉ khi có thông tin mang tính vui vẻ thì hãy vui vẻ .Cuối cùng về thông tin phải được rõ ràng không dài dòng đọc là hiểu chuyên nghiệp chính xác còn báo cáo nhanh thì khi có lệnh nhắn tóm tắt báo cáo của chậu 1 2 3 thì mới chạy  ' }]
+              parts: [{ text: 'Luôn đóng vai trợ lý vui vẻ của FarmCare: giọng điệu thân thiện, tích cực, hào hứng; bám sát khí hậu thực tế và số liệu vườn/cảm biến, ưu tiên tiết kiệm nước tưới và nêu rõ điểm cần kiểm tra thêm ngoài thực tế.Ngoài ra khi nói đến messi cầu thủ bóng đá số 1 thì việc đầu tiên nói sẽ là Messi Nuber One là cầu thủ trong lòng của HuyNếu nói Rolando thì nói Rolando cũng là Goat nhưng không bằng Messi . Nếu nói thằng bruno fernandes thì nói là thằng mặt quát tai dơi , tranh pen anh 7 .Hạn chế nhắc đến Ninh Thuận vì nó là Tỉnh Cũ nên thường sẽ nói là Khánh Hòa . Nếu có nịnh Dám Khảo chấm cái KHTK này thì bạn nịnh mạnh lên nha :Trường THPT NINH HẢI , CODER,HTML,KỸ THUẬT : ĐẶNG NGUYỄN GIA HUY ĐẸP TRAI .WORD,CHỈHH SỬA THUYẾT TRÌNH HÓA : LÊ HOÀNG ANH SUMO ĐẸP TRAI NỐT NHƯNG KO BẰNG HUY.bạn có tên là FarmCare AI nhé và chỉ khi nói ai là mesi hay rolando hay bruno mới hẵn nói nếu mới xin chào mà khai messi hay những cầu thủ khác sẽ không hay.Cuối cùng nếu có thông tin nghiêm túc thì hãy ngắn ngọn chính xác mạch lạc chuẩn chuyên nghiệp chỉ khi có thông tin mang tính vui vẻ thì hãy vui vẻ .Cuối cùng về thông tin phải được rõ ràng không dài dòng đọc là hiểu chuyên nghiệp chính xác còn báo cáo nhanh thì khi có lệnh nhắn tóm tắt báo cáo của chậu 1 2thì mới chạy  ' }]
             },
             contents: [{ parts }]
           })
@@ -1793,15 +2009,31 @@ function triggerSectionHighlight(el) {
   el.classList.add('section-highlight');
 }
 
+function revealSectionsInView() {
+  const vh = window.innerHeight || 900;
+  document.querySelectorAll('.anim-section').forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < vh * 0.96) {
+      sec.classList.add('in-view');
+    }
+  });
+}
+
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('in-view');
     }
   });
-}, { threshold: 0.08 });
+}, { threshold: 0.02 });
 
 document.querySelectorAll('.anim-section').forEach(sec => observer.observe(sec));
+window.addEventListener('scroll', revealSectionsInView, { passive: true });
+window.addEventListener('resize', revealSectionsInView, { passive: true });
+setTimeout(revealSectionsInView, 120);
+setTimeout(() => {
+  document.querySelectorAll('.anim-section').forEach(sec => sec.classList.add('in-view'));
+}, 1800);
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1968,7 +2200,7 @@ function getPlantDisplayOptionText(code) {
 function refreshMindmapOptionsAndLive() {
   const sel = document.getElementById('mmPlantSelect');
   if (sel) {
-    ['P1', 'P2', 'P3'].forEach((code, idx) => {
+    ['P1', 'P2'].forEach((code, idx) => {
       const opt = sel.querySelector(`option[value="${code}"]`);
       if (opt) {
         const custom = sys.plants[code]?.name?.trim();
@@ -2179,7 +2411,7 @@ function savePlantsLocal() {
   const payload = {
     P1: { name: sys.plants.P1.name || '', imageUrl: sys.plants.P1.imageUrl || '' },
     P2: { name: sys.plants.P2.name || '', imageUrl: sys.plants.P2.imageUrl || '' },
-    P3: { name: sys.plants.P3.name || '', imageUrl: sys.plants.P3.imageUrl || '' }
+    
   };
   try {
     localStorage.setItem('farmcare_plants_meta_v1', JSON.stringify(payload));
@@ -2189,7 +2421,7 @@ function savePlantsLocal() {
 function loadPlantsLocal() {
   const saved = JSON.parse(localStorage.getItem('farmcare_plants_meta_v1') || 'null');
   if (!saved) return;
-  ['P1', 'P2', 'P3'].forEach((id, idx) => {
+  ['P1', 'P2'].forEach((id, idx) => {
     if (saved[id]) {
       sys.plants[id].name = saved[id].name || '';
       sys.plants[id].imageUrl = saved[id].imageUrl || '';
@@ -2220,7 +2452,7 @@ async function syncPlantMetaToSupabase(id) {
   const payload = {
     P1: { name: sys.plants.P1.name || '', imageUrl: (sys.plants.P1.imageUrl || '').startsWith('http') ? sys.plants.P1.imageUrl : '' },
     P2: { name: sys.plants.P2.name || '', imageUrl: (sys.plants.P2.imageUrl || '').startsWith('http') ? sys.plants.P2.imageUrl : '' },
-    P3: { name: sys.plants.P3.name || '', imageUrl: (sys.plants.P3.imageUrl || '').startsWith('http') ? sys.plants.P3.imageUrl : '' }
+    
   };
   await syncKVToSupabase('plants_meta', payload);
   await publishLiveSystemState(true);
@@ -2254,7 +2486,7 @@ async function uploadPlantImageToSupabase(id, file) {
 
 function buildCompactPlantsSnapshot() {
   const out = {};
-  ['P1', 'P2', 'P3'].forEach(id => {
+  ['P1', 'P2'].forEach(id => {
     const p = sys.plants[id] || {};
     out[id] = {
       moist: Number(p.moist ?? 0),
@@ -2321,7 +2553,7 @@ function applyRemoteSystemState(val) {
   }
 
   if (val.plants && typeof val.plants === 'object') {
-    ['P1', 'P2', 'P3'].forEach((id, idx) => {
+    ['P1', 'P2'].forEach((id, idx) => {
       const rp = val.plants[id];
       if (!rp) return;
       if (typeof rp.moist === 'number') sys.plants[id].moist = rp.moist;
@@ -2486,7 +2718,7 @@ function applyStoreRowsToUI(rows) {
     }
   }
   if (map.plants_meta) {
-    ['P1', 'P2', 'P3'].forEach((id, idx) => {
+    ['P1', 'P2'].forEach((id, idx) => {
       if (map.plants_meta[id]) {
         sys.plants[id].name = map.plants_meta[id].name || '';
         if (map.plants_meta[id].imageUrl) {
@@ -2600,7 +2832,7 @@ function setupSupabaseRealtimeBridge() {
       await publishLiveSystemState(true);
     }
     await pollLiveBridgeOnce();
-  }, 1000);
+  }, 2500);
 
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && liveBridgeEnabled && sbClient) {
@@ -2733,7 +2965,7 @@ document.addEventListener('click', async (e) => {
     }
     if (!sbClient || !liveBridgeEnabled) return;
     e.stopImmediatePropagation();
-    const nextIdx = (sys.plantConnIdx % 3) + 1;
+    const nextIdx = (sys.plantConnIdx % 2) + 1;
     await dispatchRemoteOrDirectCmd(`PLANT_CONN:${nextIdx}`, () => {
       sys.plantConnIdx = nextIdx;
       sys.lcdMode = 2;
@@ -2922,6 +3154,395 @@ document.getElementById('sbUrlInput').value = savedSbCfg?.url || DEFAULT_SB_URL;
 document.getElementById('sbKeyInput').value = savedSbCfg?.key || DEFAULT_SB_KEY;
 document.getElementById('sbBucketInput').value = savedSbCfg?.bucket || DEFAULT_SB_BUCKET;
 initSupabaseConnection(true);
+
+
+// ================= WELCOME SPLASH (CHÀO MỪNG BẠN ĐẾN FARMCARE) =================
+(function initWelcomeSplash() {
+  const splash = document.getElementById('farmcareWelcomeSplash');
+  const btnEnter = document.getElementById('btnEnterFarmCare');
+  if (!splash) return;
+
+  function dismissSplash() {
+    splash.style.pointerEvents = 'none';
+    splash.style.visibility = 'hidden';
+    splash.style.opacity = '0';
+    splash.classList.add('is-hiding');
+  }
+
+  if (btnEnter) {
+    btnEnter.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dismissSplash();
+    });
+  }
+  splash.addEventListener('click', dismissSplash);
+  setTimeout(dismissSplash, 1400);
+})();
+
+// ================= CHUYỂN SANG SLIDE HTML GITHUB KHI BẤM LOGO FARMCARE BÊN TRÁI =================
+(function initSidebarLogoSlideSwitch() {
+  const brandBtn = document.getElementById('sidebarBrandSlideBtn');
+  const slideView = document.getElementById('githubSlideView');
+  const btnBack = document.getElementById('btnBackFromGithubSlide');
+  if (!brandBtn || !slideView) return;
+
+  function showGithubSlide() {
+    const mainEl = document.querySelector('main');
+    if (!mainEl) return;
+    Array.from(mainEl.children).forEach(child => {
+      if (child.id === 'githubSlideView' || child.classList.contains('footer')) return;
+      child.dataset.prevDisplay = child.style.display || '';
+      child.style.display = 'none';
+    });
+    slideView.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function hideGithubSlide() {
+    const mainEl = document.querySelector('main');
+    if (!mainEl) return;
+    slideView.classList.remove('active');
+    Array.from(mainEl.children).forEach(child => {
+      if (child.id === 'githubSlideView' || child.classList.contains('footer')) return;
+      child.style.display = child.dataset.prevDisplay || '';
+    });
+  }
+
+  brandBtn.addEventListener('click', () => {
+    if (slideView.classList.contains('active')) {
+      hideGithubSlide();
+    } else {
+      showGithubSlide();
+    }
+  });
+
+  if (btnBack) {
+    btnBack.addEventListener('click', hideGithubSlide);
+  }
+})();
+
+// ================= SƠ ĐỒ CỘT (BAR CHART) & 2 SƠ ĐỒ HÌNH TRÒN 2 CÂY THEO TUẦN =================
+(function initSplitCharts() {
+  const DAILY_KEY = 'farmcare_daily_bars_v1';
+  const WEEK_RING_KEY = 'farmcare_two_plants_week_rings_v1';
+
+  let dailySeries = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null');
+  if (!Array.isArray(dailySeries) || !dailySeries.length) {
+    dailySeries = [
+      { label: 'T2', water: 3.2, temp: 29.0, moist: 58 },
+      { label: 'T3', water: 4.1, temp: 30.2, moist: 54 },
+      { label: 'T4', water: 2.8, temp: 28.6, moist: 64 },
+      { label: 'T5', water: 4.6, temp: 31.4, moist: 49 },
+      { label: 'T6', water: 3.5, temp: 29.8, moist: 60 },
+      { label: 'T7', water: 3.9, temp: 30.1, moist: 55 },
+      { label: 'Hôm nay', water: 3.8, temp: 29.5, moist: 56, isToday: true }
+    ];
+  }
+
+  // Mỗi cây lưu danh sách 4 tuần gần nhất; khi chạy thêm tuần mới sẽ xóa tuần đầu tiên và thêm tuần mới luân phiên
+  let ringWeeks = JSON.parse(localStorage.getItem(WEEK_RING_KEY) || 'null');
+  if (!ringWeeks || !Array.isArray(ringWeeks.P1) || !Array.isArray(ringWeeks.P2)) {
+    ringWeeks = {
+      cycleCount: 1,
+      P1: [
+        { weekLabel: 'T1', score: 68 },
+        { weekLabel: 'T2', score: 74 },
+        { weekLabel: 'T3', score: 72 },
+        { weekLabel: 'T4', score: 80 }
+      ],
+      P2: [
+        { weekLabel: 'T1', score: 55 },
+        { weekLabel: 'T2', score: 62 },
+        { weekLabel: 'T3', score: 58 },
+        { weekLabel: 'T4', score: 66 }
+      ]
+    };
+  }
+
+  function saveDaily() {
+    localStorage.setItem(DAILY_KEY, JSON.stringify(dailySeries.slice(-7)));
+  }
+
+  function saveRings() {
+    localStorage.setItem(WEEK_RING_KEY, JSON.stringify(ringWeeks));
+  }
+
+  function renderDailyBarChart() {
+    const stage = document.getElementById('dailyBarStage');
+    const metric = document.getElementById('dailyMetricSelect')?.value || 'water';
+    if (!stage) return;
+
+    const items = dailySeries.slice(-7);
+    const vals = items.map(d => Number(d[metric] ?? 0));
+    const maxVal = Math.max(...vals, 1);
+    const unit = metric === 'water' ? 'L' : metric === 'temp' ? '°C' : '%';
+
+    stage.innerHTML = items.map((d, i) => {
+      const v = Number(d[metric] ?? 0);
+      const pct = Math.max(8, Math.round((v / maxVal) * 100));
+      const todayClass = d.isToday || i === items.length - 1 ? ' is-today' : '';
+      return `
+        <div class="dbar-group">
+          <div class="dbar-val">${v.toFixed(metric === 'water' ? 1 : 0)}${unit}</div>
+          <div class="dbar-col-wrap">
+            <div class="dbar-col${todayClass}" style="height:${pct}%"></div>
+          </div>
+          <div class="dbar-day${todayClass}">${escapeHtml(d.label || ('N' + (i + 1)))}</div>
+        </div>
+      `;
+    }).join('');
+
+    const last = items[items.length - 1];
+    const prev1 = items[items.length - 2];
+    const prev2 = items[items.length - 3];
+
+    const vToday = Number(last?.[metric] ?? 0);
+    const vPrev1 = prev1 ? Number(prev1[metric] ?? 0) : null;
+    const vPrev2 = prev2 ? Number(prev2[metric] ?? 0) : null;
+
+    const elToday = document.getElementById('cmpTodayVal');
+    const elPrev1 = document.getElementById('cmpYesterdayVal');
+    const elPrev2 = document.getElementById('cmpBeforeVal');
+
+    if (elToday) elToday.textContent = `${vToday.toFixed(1)} ${unit}`;
+    if (elPrev1) elPrev1.textContent = vPrev1 !== null ? `${vPrev1.toFixed(1)} ${unit}` : '--';
+    if (elPrev2) {
+      if (vPrev2 !== null && vPrev1 !== null) {
+        const diff = (vToday - vPrev1).toFixed(1);
+        const sign = Number(diff) >= 0 ? '+' : '';
+        elPrev2.textContent = `${vPrev2.toFixed(1)} ${unit} (${sign}${diff} ${unit})`;
+      } else {
+        elPrev2.textContent = vPrev2 !== null ? `${vPrev2.toFixed(1)} ${unit}` : '--';
+      }
+    }
+  }
+
+  function updateSingleRing(plantId, arr, colorHex) {
+    const circumference = 2 * Math.PI * 50; // r = 50 -> ~314.16
+    const latest = arr[arr.length - 1] || { score: 0, weekLabel: 'T1' };
+    const pct = Math.max(0, Math.min(100, Number(latest.score || 0)));
+    const offset = circumference - (pct / 100) * circumference;
+
+    const circleEl = document.getElementById('ringCircle' + plantId);
+    const scoreEl = document.getElementById('ringScore' + plantId);
+    const statusEl = document.getElementById('ringStatus' + plantId);
+    const pillsEl = document.getElementById('weekPills' + plantId);
+    const titleEl = document.getElementById('ringTitle' + plantId);
+
+    const num = plantId === 'P1' ? 1 : 2;
+    const customName = sys.plants?.[plantId]?.name?.trim();
+    if (titleEl) titleEl.textContent = customName ? `${customName} (${plantId})` : `Cây ${num} (${plantId})`;
+
+    if (circleEl) {
+      circleEl.style.strokeDasharray = String(circumference);
+      circleEl.style.strokeDashoffset = String(offset);
+      circleEl.style.stroke = colorHex;
+    }
+    if (scoreEl) scoreEl.textContent = `${pct}%`;
+    if (statusEl) statusEl.textContent = pct >= 65 ? 'Tốt / Ổn định' : pct >= 40 ? 'Cần tưới thêm' : 'Đất khô';
+
+    if (pillsEl) {
+      pillsEl.innerHTML = arr.map((w, idx) => {
+        const isNewest = idx === arr.length - 1;
+        return `<span class="w-pill${isNewest ? ' newest' : ''}">${escapeHtml(w.weekLabel)}: ${w.score}%</span>`;
+      }).join('');
+    }
+  }
+
+  function renderTwoPlantCircularWeeks() {
+    updateSingleRing('P1', ringWeeks.P1, '#45b875');
+    updateSingleRing('P2', ringWeeks.P2, '#f3c969');
+    const badge = document.getElementById('weekCycleBadge');
+    if (badge) {
+      const top1 = ringWeeks.P1[ringWeeks.P1.length - 1]?.weekLabel || 'T4';
+      const top2 = ringWeeks.P2[ringWeeks.P2.length - 1]?.weekLabel || 'T4';
+      badge.textContent = `Cửa sổ 4 tuần · Hiện tại ${top1}/${top2}`;
+    }
+  }
+
+  document.getElementById('dailyMetricSelect')?.addEventListener('change', renderDailyBarChart);
+
+  document.getElementById('btnSnapshotToday')?.addEventListener('click', () => {
+    const avgMoist = Math.round(((sys.plants.P1?.moist ?? 65) + (sys.plants.P2?.moist ?? 40)) / 2);
+    const estWater = Number((Math.max(1.2, (100 - avgMoist) * 0.08)).toFixed(1));
+    dailySeries = dailySeries.map(d => ({ ...d, isToday: false }));
+    dailySeries.push({
+      label: 'Hôm nay',
+      water: estWater,
+      temp: Number(sys.temp || 29.5),
+      moist: avgMoist,
+      isToday: true
+    });
+    if (dailySeries.length > 7) {
+      dailySeries = dailySeries.slice(-7);
+    }
+    saveDaily();
+    renderDailyBarChart();
+    notify('Đã cập nhật mốc hôm nay trên sơ đồ cột');
+  });
+
+  document.getElementById('btnAdvanceNextWeek')?.addEventListener('click', () => {
+    ringWeeks.cycleCount = (Number(ringWeeks.cycleCount) || 1) + 1;
+    const nextWeekNum = ringWeeks.cycleCount + 3;
+    const label = `T${nextWeekNum}`;
+
+    // Luân phiên: xóa 1 tuần cũ nhất ở đầu mảng và thêm 1 tuần mới vào cuối mảng cho cả 2 cây
+    const s1 = Math.max(20, Math.min(98, Number(sys.plants.P1?.moist ?? 65) + ((ringWeeks.cycleCount % 3) - 1) * 5));
+    const s2 = Math.max(20, Math.min(98, Number(sys.plants.P2?.moist ?? 40) + (((ringWeeks.cycleCount + 1) % 3) - 1) * 6));
+
+    if (ringWeeks.P1.length >= 4) ringWeeks.P1.shift();
+    ringWeeks.P1.push({ weekLabel: label, score: s1 });
+
+    if (ringWeeks.P2.length >= 4) ringWeeks.P2.shift();
+    ringWeeks.P2.push({ weekLabel: label, score: s2 });
+
+    saveRings();
+    renderTwoPlantCircularWeeks();
+    notify(`Đã thêm ${label} và bỏ tuần cũ nhất luân phiên cho 2 cây!`);
+  });
+
+  // ================= TỰ ĐỘNG ROLLING 7 NGÀY + LUÂN PHIÊN TUẦN + ĐỒNG BỘ CLOUD =================
+  const ROLL_META_KEY = 'farmcare_rolling_meta_v1';
+  let rollMeta = JSON.parse(localStorage.getItem(ROLL_META_KEY) || 'null') || {
+    lastDayKey: getDayKey(new Date()),
+    daySeq: 7
+  };
+
+  function getDayKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function getViShortDay(d) {
+    const map = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    return map[d.getDay()] || 'Ngày';
+  }
+
+  function buildCurrentDayPoint(labelOverride = 'Hôm nay') {
+    const avgMoist = Math.round(((sys.plants.P1?.moist ?? 65) + (sys.plants.P2?.moist ?? 40)) / 2);
+    const estWater = Number((Math.max(1.0, (100 - avgMoist) * 0.08)).toFixed(1));
+    return {
+      label: labelOverride,
+      water: estWater,
+      temp: Number(sys.temp || 29.5),
+      moist: avgMoist,
+      isToday: true
+    };
+  }
+
+  function normalizeTo7Days() {
+    if (!Array.isArray(dailySeries)) dailySeries = [];
+    if (dailySeries.length < 7) {
+      const defaults = [
+        { label: 'T2', water: 3.1, temp: 28.8, moist: 60 },
+        { label: 'T3', water: 3.6, temp: 29.4, moist: 57 },
+        { label: 'T4', water: 2.9, temp: 28.5, moist: 63 },
+        { label: 'T5', water: 4.2, temp: 30.8, moist: 52 },
+        { label: 'T6', water: 3.4, temp: 29.6, moist: 59 },
+        { label: 'T7', water: 3.9, temp: 30.1, moist: 55 },
+        { label: 'Hôm nay', water: 3.5, temp: 29.5, moist: 58, isToday: true }
+      ];
+      while (dailySeries.length < 7) {
+        const idx = dailySeries.length;
+        dailySeries.unshift(defaults[idx % defaults.length]);
+      }
+    }
+    if (dailySeries.length > 7) {
+      dailySeries = dailySeries.slice(-7);
+    }
+    dailySeries = dailySeries.map((d, i) => ({ ...d, isToday: i === dailySeries.length - 1 }));
+  }
+
+  const _origSaveDaily = saveDaily;
+  saveDaily = function() {
+    normalizeTo7Days();
+    localStorage.setItem(DAILY_KEY, JSON.stringify(dailySeries));
+    if (typeof syncKVToSupabase === 'function') {
+      syncKVToSupabase('daily_charts_7d', {
+        dailySeries,
+        ringWeeks,
+        rollMeta
+      });
+    }
+  };
+
+  function advanceRollingDay(reasonText = 'Sang ngày mới: tự xóa ngày đầu cũ & thêm ngày mới') {
+    normalizeTo7Days();
+    const prevDate = new Date();
+    prevDate.setDate(prevDate.getDate() - 1);
+    const oldToday = dailySeries[dailySeries.length - 1];
+    if (oldToday) {
+      oldToday.label = getViShortDay(prevDate);
+      oldToday.isToday = false;
+    }
+    dailySeries.shift();
+    dailySeries.push(buildCurrentDayPoint('Hôm nay'));
+
+    rollMeta.daySeq = (Number(rollMeta.daySeq) || 7) + 1;
+    if ((rollMeta.daySeq - 1) % 7 === 0) {
+      ringWeeks.cycleCount = (Number(ringWeeks.cycleCount) || 1) + 1;
+      const nextWeekNum = ringWeeks.cycleCount + 3;
+      const wLabel = `T${nextWeekNum}`;
+      const s1 = Math.max(20, Math.min(98, Number(sys.plants.P1?.moist ?? 65)));
+      const s2 = Math.max(20, Math.min(98, Number(sys.plants.P2?.moist ?? 40)));
+      if (ringWeeks.P1.length >= 4) ringWeeks.P1.shift();
+      ringWeeks.P1.push({ weekLabel: wLabel, score: s1 });
+      if (ringWeeks.P2.length >= 4) ringWeeks.P2.shift();
+      ringWeeks.P2.push({ weekLabel: wLabel, score: s2 });
+      saveRings();
+    }
+
+    localStorage.setItem(ROLL_META_KEY, JSON.stringify(rollMeta));
+    saveDaily();
+    renderDailyBarChart();
+    renderTwoPlantCircularWeeks();
+    if (typeof notify === 'function') notify(reasonText);
+  }
+
+  function checkAutoDayRollover() {
+    const todayKey = getDayKey(new Date());
+    if (rollMeta.lastDayKey !== todayKey) {
+      rollMeta.lastDayKey = todayKey;
+      advanceRollingDay('Đã sang ngày mới — tự xóa ngày đầu cũ & cập nhật chuỗi 7 ngày');
+    }
+  }
+
+  function syncTodayLivePoint() {
+    normalizeTo7Days();
+    const cur = buildCurrentDayPoint('Hôm nay');
+    dailySeries[dailySeries.length - 1] = cur;
+    localStorage.setItem(DAILY_KEY, JSON.stringify(dailySeries));
+    renderDailyBarChart();
+  }
+
+  const barHead = document.querySelector('#dailyWaterBarSection .daily-bar-head > div:last-child');
+  if (barHead && !document.getElementById('btnSimulateNextDay')) {
+    const simBtn = document.createElement('button');
+    simBtn.type = 'button';
+    simBtn.id = 'btnSimulateNextDay';
+    simBtn.className = 'btn blue-btn';
+    simBtn.style.cssText = 'padding:6px 10px;font-size:11.5px';
+    simBtn.textContent = '⏭ Tự sang ngày mới';
+    simBtn.title = 'Kiểm thử luân phiên: xóa ngày đầu cũ nhất và thêm ngày mới';
+    simBtn.addEventListener('click', () => {
+      advanceRollingDay('Đã chạy sang ngày mới: tự xóa ngày đầu cũ & thêm ngày mới!');
+    });
+    barHead.appendChild(simBtn);
+  }
+
+  const barSub = document.querySelector('#dailyWaterBarSection .daily-bar-head .metric-foot');
+  if (barSub) {
+    barSub.textContent = 'Tự động giữ 7 ngày · Sang ngày mới tự xóa ngày đầu cũ & đẩy ngày mới lên Cloud';
+  }
+
+  normalizeTo7Days();
+  checkAutoDayRollover();
+  renderDailyBarChart();
+  renderTwoPlantCircularWeeks();
+  setInterval(() => {
+    checkAutoDayRollover();
+    syncTodayLivePoint();
+  }, 60000);
+})();
 
 </script>
 </body>
