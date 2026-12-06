@@ -2377,13 +2377,15 @@ async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
       sentAt: Date.now()
     };
     try {
-      await sbClient
+      const { error } = await sbClient
         .from('farmcare_store')
         .upsert({ key: 'remote_ble_cmd', value: cmdObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+      if (error) throw error;
       await publishLiveSystemState(true);
       notify(`Đã gửi lệnh "${cmd}" sang Máy tính để điều khiển ESP32`);
     } catch (e) {
-      notify('Lỗi gửi lệnh qua Cloud: ' + e.message);
+      logSb('Lỗi gửi lệnh từ xa (kiểm tra RLS bảng farmcare_store): ' + e.message);
+      notify('Không gửi được lệnh lên Supabase: ' + e.message);
     }
   }
 }
@@ -2580,7 +2582,14 @@ function setupSupabaseRealtimeBridge() {
       await publishLiveSystemState(true);
     }
     await pollLiveBridgeOnce();
-  }, 1500);
+  }, 1000);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && liveBridgeEnabled && sbClient) {
+      if (isBleActuallyConnected()) publishLiveSystemState(true);
+      pollLiveBridgeOnce();
+    }
+  });
 }
 
 async function initSupabaseConnection(autoPull = true) {
@@ -2636,69 +2645,85 @@ if (btnConnEl) {
   document.getElementById('connectBtn').addEventListener('click', () => connectBLE());
 }
 
-// Chặn ở pha capture để nếu chưa nối BLE trực tiếp (trên điện thoại) thì gửi lệnh qua Supabase tới máy tính
-document.getElementById('airMeasureSelect')?.addEventListener('change', async (e) => {
+// Chặn ở pha capture TỪ DOCUMENT (cha cao nhất) để chặn hoàn toàn listener BLE gắn trên nút mục tiêu khi thao tác từ điện thoại
+document.addEventListener('change', async (e) => {
+  const sel = e.target.closest('#airMeasureSelect');
+  if (!sel) return;
   if (isBleActuallyConnected()) {
     setTimeout(() => publishLiveSystemState(true), 150);
     return;
   }
+  if (!sbClient || !liveBridgeEnabled) return;
   e.stopImmediatePropagation();
-  await dispatchRemoteOrDirectCmd(`AIR_TYPE:${e.target.value}`, () => {
-    sys.airType = e.target.value;
+  await dispatchRemoteOrDirectCmd(`AIR_TYPE:${sel.value}`, () => {
+    sys.airType = sel.value;
     sys.lcdMode = 1;
     renderEnv();
     renderLcdPreview();
   });
 }, true);
 
-document.getElementById('btnLcdEnv')?.addEventListener('click', async (e) => {
-  if (isBleActuallyConnected()) {
-    setTimeout(() => publishLiveSystemState(true), 150);
-    return;
-  }
-  e.stopImmediatePropagation();
-  await dispatchRemoteOrDirectCmd('LCD_MODE:0', () => {
-    sys.lcdMode = 0;
-    renderLcdPreview();
-  });
-}, true);
-
-document.getElementById('btnLcdAir')?.addEventListener('click', async (e) => {
-  if (isBleActuallyConnected()) {
-    setTimeout(() => publishLiveSystemState(true), 150);
-    return;
-  }
-  e.stopImmediatePropagation();
-  await dispatchRemoteOrDirectCmd('LCD_MODE:1', () => {
-    sys.lcdMode = 1;
-    renderLcdPreview();
-  });
-}, true);
-
-document.getElementById('btnCyclePlantConn')?.addEventListener('click', async (e) => {
-  if (isBleActuallyConnected()) {
-    setTimeout(() => publishLiveSystemState(true), 150);
-    return;
-  }
-  e.stopImmediatePropagation();
-  const nextIdx = (sys.plantConnIdx % 3) + 1;
-  await dispatchRemoteOrDirectCmd(`PLANT_CONN:${nextIdx}`, () => {
-    sys.plantConnIdx = nextIdx;
-    sys.lcdMode = 2;
-    renderLcdPreview();
-  });
-}, true);
-
-document.querySelectorAll('[data-action]').forEach(btn => {
-  btn.addEventListener('click', async (e) => {
+document.addEventListener('click', async (e) => {
+  const lcdEnvBtn = e.target.closest('#btnLcdEnv');
+  if (lcdEnvBtn) {
     if (isBleActuallyConnected()) {
       setTimeout(() => publishLiveSystemState(true), 150);
       return;
     }
     if (!sbClient || !liveBridgeEnabled) return;
     e.stopImmediatePropagation();
-    const id = btn.dataset.id;
-    const action = btn.dataset.action;
+    await dispatchRemoteOrDirectCmd('LCD_MODE:0', () => {
+      sys.lcdMode = 0;
+      renderLcdPreview();
+    });
+    return;
+  }
+
+  const lcdAirBtn = e.target.closest('#btnLcdAir');
+  if (lcdAirBtn) {
+    if (isBleActuallyConnected()) {
+      setTimeout(() => publishLiveSystemState(true), 150);
+      return;
+    }
+    if (!sbClient || !liveBridgeEnabled) return;
+    e.stopImmediatePropagation();
+    await dispatchRemoteOrDirectCmd('LCD_MODE:1', () => {
+      sys.lcdMode = 1;
+      renderLcdPreview();
+    });
+    return;
+  }
+
+  const cycleBtn = e.target.closest('#btnCyclePlantConn');
+  if (cycleBtn) {
+    if (isBleActuallyConnected()) {
+      setTimeout(() => publishLiveSystemState(true), 150);
+      return;
+    }
+    if (!sbClient || !liveBridgeEnabled) return;
+    e.stopImmediatePropagation();
+    const nextIdx = (sys.plantConnIdx % 3) + 1;
+    await dispatchRemoteOrDirectCmd(`PLANT_CONN:${nextIdx}`, () => {
+      sys.plantConnIdx = nextIdx;
+      sys.lcdMode = 2;
+      renderLcdPreview();
+    });
+    return;
+  }
+
+  const actionBtn = e.target.closest('[data-action]');
+  if (actionBtn) {
+    if (isBleActuallyConnected()) {
+      setTimeout(() => publishLiveSystemState(true), 150);
+      return;
+    }
+    if (!sbClient || !liveBridgeEnabled) {
+      notify('Chưa kết nối Cloud Supabase để gửi lệnh từ xa.');
+      return;
+    }
+    e.stopImmediatePropagation();
+    const id = actionBtn.dataset.id;
+    const action = actionBtn.dataset.action;
     const p = sys.plants[id];
     if (!p) return;
     if (action === 'auto') {
@@ -2712,8 +2737,8 @@ document.querySelectorAll('[data-action]').forEach(btn => {
       const nextLight = !p.light;
       await dispatchRemoteOrDirectCmd(`LIGHT:${id}:${nextLight ? 'ON' : 'OFF'}`, () => { p.mode = 'MANUAL'; p.light = nextLight; renderPlant(id); });
     }
-  }, true);
-});
+  }
+}, true);
 
 document.getElementById('btnConnectSupabase').addEventListener('click', () => initSupabaseConnection(true));
 
