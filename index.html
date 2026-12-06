@@ -2268,15 +2268,18 @@ function buildCompactPlantsSnapshot() {
   return out;
 }
 
+let lastLocalControlTs = 0;
+
 async function publishLiveSystemState(force = false) {
-  if (!sbClient || !liveBridgeEnabled) return;
+  // CHỈ thiết bị đang cắm Bluetooth trực tiếp với ESP32 (Máy tính) mới được phép phát trạng thái hệ thống lên Cloud
+  if (!sbClient || !liveBridgeEnabled || !isBleActuallyConnected()) return;
   const nowTs = Date.now();
-  if (!force && nowTs - lastPublishedLiveTs < 500) return;
+  if (!force && nowTs - lastPublishedLiveTs < 450) return;
   lastPublishedLiveTs = nowTs;
 
   const payload = {
     updatedAt: nowTs,
-    hostHasBle: isBleActuallyConnected(),
+    hostHasBle: true,
     temp: sys.temp,
     hum: sys.hum,
     lux: sys.lux,
@@ -2304,12 +2307,17 @@ function applyRemoteSystemState(val) {
   if (typeof val.mqPct === 'number') sys.mqPct = val.mqPct;
   if (typeof val.mqRaw === 'number') sys.mqRaw = val.mqRaw;
   if (typeof val.rain === 'boolean') sys.rain = val.rain;
-  if (typeof val.lcdMode === 'number') sys.lcdMode = val.lcdMode;
-  if (typeof val.plantConnIdx === 'number') sys.plantConnIdx = val.plantConnIdx;
-  if (typeof val.airType === 'string' && val.airType) {
-    sys.airType = val.airType;
-    const airSel = document.getElementById('airMeasureSelect');
-    if (airSel && airSel.value !== val.airType) airSel.value = val.airType;
+
+  const inControlCooldown = (Date.now() - lastLocalControlTs) < 3500;
+
+  if (!inControlCooldown) {
+    if (typeof val.lcdMode === 'number') sys.lcdMode = val.lcdMode;
+    if (typeof val.plantConnIdx === 'number') sys.plantConnIdx = val.plantConnIdx;
+    if (typeof val.airType === 'string' && val.airType) {
+      sys.airType = val.airType;
+      const airSel = document.getElementById('airMeasureSelect');
+      if (airSel && airSel.value !== val.airType) airSel.value = val.airType;
+    }
   }
 
   if (val.plants && typeof val.plants === 'object') {
@@ -2317,9 +2325,11 @@ function applyRemoteSystemState(val) {
       const rp = val.plants[id];
       if (!rp) return;
       if (typeof rp.moist === 'number') sys.plants[id].moist = rp.moist;
-      if (typeof rp.pump === 'boolean') sys.plants[id].pump = rp.pump;
-      if (typeof rp.light === 'boolean') sys.plants[id].light = rp.light;
-      if (typeof rp.mode === 'string') sys.plants[id].mode = rp.mode;
+      if (!inControlCooldown) {
+        if (typeof rp.pump === 'boolean') sys.plants[id].pump = rp.pump;
+        if (typeof rp.light === 'boolean') sys.plants[id].light = rp.light;
+        if (typeof rp.mode === 'string') sys.plants[id].mode = rp.mode;
+      }
       if (typeof rp.name === 'string') {
         sys.plants[id].name = rp.name;
         const nameInp = document.getElementById('crop-name-' + id);
@@ -2340,7 +2350,7 @@ function applyRemoteSystemState(val) {
 
   const connStatus = document.getElementById('connectionStatus');
   if (!isBleActuallyConnected() && connStatus) {
-    const isFresh = (Date.now() - (val.updatedAt || 0)) < 15000;
+    const isFresh = (Date.now() - (val.updatedAt || 0)) < 20000;
     if (val.hostHasBle && isFresh) {
       connStatus.textContent = 'Đồng bộ ESP32 qua Máy tính';
       connStatus.style.borderColor = '#2d637d';
@@ -2361,6 +2371,7 @@ function applyRemoteSystemState(val) {
 }
 
 async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
+  lastLocalControlTs = Date.now();
   if (typeof localUpdater === 'function') localUpdater();
 
   if (isBleActuallyConnected()) {
@@ -2369,7 +2380,7 @@ async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
     return;
   }
 
-  // Khi điện thoại (hoặc tab không cắm BLE) bấm nút -> gửi lệnh lên Supabase để máy tính đang nối BLE chuyển xuống ESP32
+  // Trên điện thoại: CHỈ gửi lệnh remote_ble_cmd lên Supabase, tuyệt đối KHÔNG ghi đè live_system_state của Máy tính!
   if (sbClient && liveBridgeEnabled) {
     const cmdObj = {
       id: 'cmd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2381,18 +2392,25 @@ async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
         .from('farmcare_store')
         .upsert({ key: 'remote_ble_cmd', value: cmdObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
       if (error) throw error;
-      await publishLiveSystemState(true);
-      notify(`Đã gửi lệnh "${cmd}" sang Máy tính để điều khiển ESP32`);
+      logSb(`Đã gửi lệnh từ xa: ${cmd}`);
+      notify(`Đã gửi lệnh "${cmd}" sang Máy tính`);
     } catch (e) {
-      logSb('Lỗi gửi lệnh từ xa (kiểm tra RLS bảng farmcare_store): ' + e.message);
-      notify('Không gửi được lệnh lên Supabase: ' + e.message);
+      logSb('Lỗi gửi lệnh từ xa: ' + e.message);
+      notify('Lỗi gửi lệnh lên Supabase: ' + e.message);
     }
+  } else {
+    notify('Chưa bật Cloud Supabase để điều khiển từ xa.');
   }
 }
 
-async function handleIncomingRemoteCmd(cmdObj) {
-  if (!cmdObj || !cmdObj.id || cmdObj.id === lastAppliedRemoteCmdId) return;
-  if (Date.now() - (cmdObj.sentAt || 0) > 30000) return;
+async function handleIncomingRemoteCmd(cmdObj, isInitialLoad = false) {
+  if (!cmdObj || !cmdObj.id) return;
+  if (isInitialLoad) {
+    // Bỏ qua lệnh cũ tồn đọng trước thời điểm mở trang
+    lastAppliedRemoteCmdId = cmdObj.id;
+    return;
+  }
+  if (cmdObj.id === lastAppliedRemoteCmdId) return;
   lastAppliedRemoteCmdId = cmdObj.id;
 
   // Chỉ thiết bị đang kết nối trực tiếp Bluetooth với ESP32 mới thực thi lệnh xuống mạch
@@ -2428,7 +2446,7 @@ async function handleIncomingRemoteCmd(cmdObj) {
 
   await sendCommand(rawCmd);
   await publishLiveSystemState(true);
-  notify(`Đã nhận lệnh từ điện thoại & gửi ESP32: ${rawCmd}`);
+  notify(`Nhận lệnh từ điện thoại -> ESP32: ${rawCmd}`);
 }
 
 function applyStoreRowsToUI(rows) {
@@ -2608,14 +2626,27 @@ async function initSupabaseConnection(autoPull = true) {
   try {
     sbClient = window.supabase.createClient(url, key);
     localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify({ url, key, bucket }));
+    // Kiểm tra kết nối thực tế tới bảng farmcare_store trước khi báo Online
+    const { data: probeData, error: probeErr } = await sbClient
+      .from('farmcare_store')
+      .select('key, value')
+      .limit(20);
+    if (probeErr) throw probeErr;
+
+    const existingCmdRow = (probeData || []).find(r => r.key === 'remote_ble_cmd');
+    if (existingCmdRow?.value) {
+      await handleIncomingRemoteCmd(existingCmdRow.value, true);
+    }
+
     setCloudUI(true);
-    if (autoPull) await pullAllFromSupabase();
+    if (autoPull && probeData) applyStoreRowsToUI(probeData);
     setupSupabaseRealtimeBridge();
     if (isBleActuallyConnected()) await publishLiveSystemState(true);
+    logSb('Đã kết nối & xác thực bảng farmcare_store thành công!');
     return true;
   } catch (err) {
-    setCloudUI(false);
-    logSb('Lỗi khởi tạo Supabase: ' + err.message);
+    setCloudUI(false, 'Cloud: Lỗi kết nối');
+    logSb('Lỗi Supabase (kiểm tra bảng farmcare_store / RLS): ' + err.message);
     return false;
   }
 }
