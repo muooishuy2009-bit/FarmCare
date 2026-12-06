@@ -17,8 +17,8 @@
     body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a3a29 0,transparent 35%),var(--bg);color:var(--text);min-height:100vh}
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
-    .app{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
-    aside{padding:24px 18px;border-right:1px solid var(--line);background:#0e1d16;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow-y:auto}
+    .app{display:block;padding-left:255px;min-height:100vh}
+    aside{position:fixed;top:0;left:0;width:255px;height:100vh;padding:24px 18px;border-right:1px solid var(--line);background:#0e1d16;display:flex;flex-direction:column;gap:22px;overflow-y:auto;z-index:40}
     .brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
     .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a5efb5,#37a96a);display:grid;place-items:center;color:#0c2416;font-size:23px;box-shadow:0 6px 18px #35b86c33}
     .brand strong{display:block;font-size:18px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.2px}
@@ -313,9 +313,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(7,16,11,0.58) 0%, rgba(7,16,11,0.78) 100%);
+      background: linear-gradient(180deg, rgba(7,16,11,0.34) 0%, rgba(7,16,11,0.56) 100%);
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
     }
     #farmcareWelcomeSplash.is-hiding {
       opacity: 0;
@@ -325,7 +325,7 @@
     }
     .welcome-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -682,23 +682,23 @@
     .footer{text-align:center;color:#718b79;font-size:11px;margin:26px 0 8px}
     @media(max-width:1250px){.metrics{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:980px){.plant-grid,.two-col,.intro-grid,.climate-grid,.personal-note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap}.side-note{display:none}}
+    @media(max-width:760px){.app{padding-left:0}aside{position:static;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap}.side-note{display:none}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <!-- MÀN HÌNH CHÀO MỪNG KHI VÀO TRANG (TỰ GHÉP ẢNH NỀN & LOGO BÊN DƯỚI) -->
 <div id="farmcareWelcomeSplash" aria-label="Màn hình chào mừng FarmCare">
+  <!-- Ảnh nền full viền nằm trực tiếp trong splash -->
+  <img id="welcomeBgImg" src="fc.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100vw;height:100vh;object-fit:cover;z-index:0;pointer-events:none;display:block">
+
   <div class="welcome-content">
     <h1 class="welcome-title">Chào Mừng Bạn Đến <span class="accent">FarmCare</span></h1>
     <h3>KHKT ( ĐẶNG HUY / HOÀNG ANH ) | API-GEMINI AI</h3>
 
-    <!-- Khung ảnh nền để bạn tự ghép ảnh vào phía sau (qua biến --welcome-bg-url hoặc thẻ <img> nền) -->
-    <img id="welcomeBgImg" src="fc.png" alt="" aria-hidden="true" style="display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none">
-
     <!-- Khung logo ở dưới dòng chữ để bạn tự dán logo vào -->
     <div class="welcome-logo-slot" id="welcomeLogoSlot" title="Vị trí dán logo FarmCare">
-      <img id="welcomeLogoImg" src="3.png">
+      <img id="welcomeLogoImg" src="3.png" alt="Logo FarmCare">
     </div>
 
     <button type="button" class="welcome-enter-btn" id="btnEnterFarmCare">Vào bảng điều khiển FarmCare →</button>
@@ -1061,8 +1061,6 @@
             </div>
           </div>
         </div>
-      </div>
-    
     </section>
 
     <!-- THÔNG TIN KHÍ HẬU & HÌNH ẢNH NINH THUẬN -->
