@@ -541,6 +541,144 @@
       min-height: 360px;
     }
 
+
+    /* === 3D ANIMATION MỤC IIIa (KHÔNG ĐƠ WEB, CHÈN 2 MỤC NGOÀI & TRONG LOGO) === */
+    .iii-a-panel {
+      background: linear-gradient(155deg, #13281d, #0d1b14);
+      border: 1px solid #2e523d;
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .iii-a-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .iii-a-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .iii-a-tab {
+      border: 1px solid var(--line);
+      background: #172f22;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all .2s ease;
+    }
+    .iii-a-tab.active, .iii-a-tab:hover {
+      background: #234733;
+      color: var(--green);
+      border-color: var(--green);
+    }
+    .iii-a-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media(max-width:920px){
+      .iii-a-grid { grid-template-columns: 1fr; }
+    }
+    .iii-a-canvas-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #2c4d3a;
+      background: radial-gradient(circle at 50% 25%, #1d3f2d, #09140e 78%);
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .iii-a-canvas {
+      width: 100%;
+      height: 215px;
+      display: block;
+    }
+    .iii-a-step-bar {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(8, 18, 13, 0.85);
+      border-top: 1px solid #233e2f;
+      flex-wrap: wrap;
+    }
+    .iii-a-step-btn {
+      flex: 1;
+      min-width: 64px;
+      border: 1px solid #2b4938;
+      background: #13251b;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .iii-a-step-btn.active {
+      background: var(--green2);
+      border-color: var(--green2);
+      color: #071b10;
+    }
+    .iii-a-content-box {
+      background: #0e1c15;
+      border: 1px solid #264232;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: #dcece0;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .iii-a-content-box h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--green);
+    }
+    .iii-a-content-box ul {
+      margin: 6px 0 10px 18px;
+      padding: 0;
+    }
+    .iii-a-content-box li {
+      margin-bottom: 5px;
+    }
+    .iii-a-img-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media(max-width:640px){
+      .iii-a-img-slots { grid-template-columns: 1fr; }
+    }
+    .iii-a-slot-card {
+      background: #13261c;
+      border: 1px dashed #3b634b;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .iii-a-slot-card img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 7px;
+      display: none;
+      margin-bottom: 5px;
+      cursor: zoom-in;
+    }
+
     .footer{text-align:center;color:#718b79;font-size:11px;margin:26px 0 8px}
     @media(max-width:1250px){.metrics{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:980px){.plant-grid,.two-col,.intro-grid,.climate-grid,.personal-note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
@@ -559,7 +697,7 @@
 
     <!-- Khung logo ở dưới dòng chữ để bạn tự dán logo vào -->
     <div class="welcome-logo-slot" id="welcomeLogoSlot" title="Vị trí dán logo FarmCare">
-      <img id="welcomeLogoImg" src="https://lh3.googleusercontent.com/rd-d/ALs6j_HWlbPK9p3G7LeKjguU1tgI55BnPPb557DZU1krT50ouOe8G0oviO8LMqwMkvb6P5L1BEQJ8t1jM3nAeNM7Yn0BI8ze8bhAGz3hF5wvdd08NPIlCIxZU74QX_eAHk8bj1D3DaRYMIsxZ9-iQEhAfL7gXzff8nbxjsukGkGflWuLa_6QS27Yw8fBAyXCu5to5pCOzJ_Q_9jTCbOIsUf5ELNtR4JSfOIFdLCdVku1Nxo5yMhERoQLjIuaNb06BVHE1IYuo21Y6ghQBTfMXjOclbx3XlRjg81UGh9s-G_8bbqxwEuhrNbMRc6pRpAUyos2_RQxv-4LYfCL0JV-glkazjHPC_rdvltLIqOF9IwZsjoUkqYjzCTBQg4YgG0BN1QrT8gWRWoVZbTbPKv43Jc8szR9DpP7Nj4PnoJx-atf9jBFYZPi1T3DwwTRsx5eAn9RqtJodazL-qFW5HaXFJ_pqFYg78oory_q92Y9fJul911mT7VQvdpY9AVNHra7a9LFcE-nu8kyHrSkeI6-acXUscf4Szw7v4CuysdgJIu7LSe3i0RbGko2xGepA_mbznatM9N4grN_Bz5863NvOYnxrKTin4lL06GbwsYeJIgh9efaoIQg9mKk2JQ8qbi5IwQ9NyJ58XVitFLEvaCUMUfJDyHESta9J8cniUdp-slFi6zR8FNbx6jfqiMbSMy2XdHwvhJca8DoibJykyhE8UIvMJbxpDwec8VBV2iGS5DDHc9VTufHoLvvTkgbJb2NeKHxcY2gYm9q1AlHu-1wO08wk6j-BKfB6JY4iHoa9Tb0K3VmASt5vSCwH723m-gfpFmLt1E7vbDsj_E90pEajcETM33fHB0D-Nvg9w8wK_iniaCGdSbaCjD1z5yaJPajhIiIy3XEmGK8rdU_Q5MQmIHncm3m3bzinjcP8E40YU5lNfhfGOhfMFyhwAk-B2Rznkcp29AJEoMpB_IkSjPVnEwOPMKbtHyfahRcgqa7aFJrLC8YnnMYKh3C7DFCv-TQeFcBL4PxKGnvur6PAkk7ND6IQtKpTTlTI5KcDFXUf5LLfUyu-RrBKVVsy4q8qRqvwmMDWwjGCpvLUTdo-Pm-dFJD02G_JaCYP1097TA1sYPUO7ot4GE3ly9ifUFFG_i4SRu9WzsjoeA-hanCX1Phdkycp_uO0bSG_7JKqyq7Lpx3XBZVSDmxgNHPhy63hiq0WerpbHfj0oWq2cNDGilPWghRabd_QFXEkfGhENv90J5CsZp_cIhaewJ_IV6PTLHhFpfoPHYIWoXDWrVruBFh2A8hanM=w1910-h915?auditContext=prefetch" alt="Logo FarmCare">
+      <img id="welcomeLogoImg" src="3.png">
     </div>
 
     <button type="button" class="welcome-enter-btn" id="btnEnterFarmCare">Vào bảng điều khiển FarmCare →</button>
@@ -671,6 +809,52 @@
           </div>
         </div>
       </div>
+
+      <div class="iii-a-panel" data-iiia-widget="outside_intro">
+        <div class="iii-a-header">
+          <div>
+            <strong style="font-size:14px;color:var(--green)">▸ Animation 3D · Mục IIIa: Báo Cáo Kết Quả Thực Hiện Dự Án</strong>
+            <div class="metric-foot">I. Khoa học · II. Kỹ thuật · III. Quy định khác (Tuân thủ quy chế &amp; dữ liệu dự án)</div>
+          </div>
+          <div class="iii-a-tabs">
+            <button type="button" class="iii-a-tab active" data-sec="I">I. Dự án Khoa học</button>
+            <button type="button" class="iii-a-tab" data-sec="II">II. Dự án Kỹ thuật</button>
+            <button type="button" class="iii-a-tab" data-sec="III">III. Quy định khác</button>
+          </div>
+        </div>
+
+        <div class="iii-a-grid">
+          <div class="iii-a-canvas-box" style="min-height:250px;">
+            <canvas class="iii-a-canvas" style="height:215px;" width="520" height="215"></canvas>
+            <div class="iii-a-step-bar">
+              <button type="button" class="iii-a-step-btn active" data-step="0">Mục 1</button>
+              <button type="button" class="iii-a-step-btn" data-step="1">Mục 2</button>
+              <button type="button" class="iii-a-step-btn" data-step="2">Mục 3</button>
+              <button type="button" class="iii-a-step-btn" data-step="3">Mục 4</button>
+              <button type="button" class="iii-a-step-btn" data-step="4">Mục 5</button>
+            </div>
+          </div>
+
+          <div class="iii-a-content-box">
+            <div class="iii-a-detail"></div>
+            <div class="iii-a-img-slots">
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 1">
+                <span>Ảnh minh họa 1 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 2">
+                <span>Ảnh minh họa 2 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 3">
+                <span>Ảnh minh họa 3 (tự thêm)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- VƯỜN CÂY: KHUNG ẢNH CÂY LỚN Ở TRÊN NHƯ CAMERA, THÔNG SỐ & ĐIỀU KHIỂN Ở DƯỚI -->
@@ -844,6 +1028,52 @@
           </div>
         </div>
       </div>
+
+      <div class="iii-a-panel" data-iiia-widget="outside_mindmap">
+        <div class="iii-a-header">
+          <div>
+            <strong style="font-size:14px;color:var(--green)">▸ Animation 3D · Mục IIIa: Báo Cáo Kết Quả Thực Hiện Dự Án</strong>
+            <div class="metric-foot">I. Khoa học · II. Kỹ thuật · III. Quy định khác (Tuân thủ quy chế &amp; dữ liệu dự án)</div>
+          </div>
+          <div class="iii-a-tabs">
+            <button type="button" class="iii-a-tab active" data-sec="I">I. Dự án Khoa học</button>
+            <button type="button" class="iii-a-tab" data-sec="II">II. Dự án Kỹ thuật</button>
+            <button type="button" class="iii-a-tab" data-sec="III">III. Quy định khác</button>
+          </div>
+        </div>
+
+        <div class="iii-a-grid">
+          <div class="iii-a-canvas-box" style="min-height:250px;">
+            <canvas class="iii-a-canvas" style="height:215px;" width="520" height="215"></canvas>
+            <div class="iii-a-step-bar">
+              <button type="button" class="iii-a-step-btn active" data-step="0">Mục 1</button>
+              <button type="button" class="iii-a-step-btn" data-step="1">Mục 2</button>
+              <button type="button" class="iii-a-step-btn" data-step="2">Mục 3</button>
+              <button type="button" class="iii-a-step-btn" data-step="3">Mục 4</button>
+              <button type="button" class="iii-a-step-btn" data-step="4">Mục 5</button>
+            </div>
+          </div>
+
+          <div class="iii-a-content-box">
+            <div class="iii-a-detail"></div>
+            <div class="iii-a-img-slots">
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 1">
+                <span>Ảnh minh họa 1 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 2">
+                <span>Ảnh minh họa 2 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 3">
+                <span>Ảnh minh họa 3 (tự thêm)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
     </section>
 
     <!-- THÔNG TIN KHÍ HẬU & HÌNH ẢNH NINH THUẬN -->
@@ -1203,7 +1433,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
         <div>
           <div class="eyebrow">SLIDE HTML · GITHUB &amp; TÁC GIẢ</div>
           <h1>Thông Tin Dự Án &amp; GitHub FarmCare</h1>
-          <p class="sub"><iframe scr:"GIOI THIEU.html" width="300" height="600"</iframe></p>
+          <p class="sub"><iframe src="GIOI%20THIEU.html" title="Giới thiệu dự án" style="width:100%;height:320px;border:1px solid var(--line);border-radius:12px;background:#0b1712" loading="lazy"></iframe></p>
         </div>
         <button class="btn primary" id="btnBackFromGithubSlide" type="button">← Quay lại bảng điều khiển</button>
       </div>
@@ -1220,6 +1450,52 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
             Chỉnh sửa trực tiếp bên trong <code>#githubSlideHtmlContainer</code> khi hoàn thiện slide GitHub của bạn.
           </p>
         </div>
+
+      <div class="iii-a-panel" data-iiia-widget="inside_logo">
+        <div class="iii-a-header">
+          <div>
+            <strong style="font-size:14px;color:var(--green)">▸ Animation 3D · Mục IIIa: Báo Cáo Kết Quả Thực Hiện Dự Án</strong>
+            <div class="metric-foot">I. Khoa học · II. Kỹ thuật · III. Quy định khác (Tuân thủ quy chế &amp; dữ liệu dự án)</div>
+          </div>
+          <div class="iii-a-tabs">
+            <button type="button" class="iii-a-tab active" data-sec="I">I. Dự án Khoa học</button>
+            <button type="button" class="iii-a-tab" data-sec="II">II. Dự án Kỹ thuật</button>
+            <button type="button" class="iii-a-tab" data-sec="III">III. Quy định khác</button>
+          </div>
+        </div>
+
+        <div class="iii-a-grid">
+          <div class="iii-a-canvas-box" style="min-height:210px;">
+            <canvas class="iii-a-canvas" style="height:175px;" width="520" height="215"></canvas>
+            <div class="iii-a-step-bar">
+              <button type="button" class="iii-a-step-btn active" data-step="0">Mục 1</button>
+              <button type="button" class="iii-a-step-btn" data-step="1">Mục 2</button>
+              <button type="button" class="iii-a-step-btn" data-step="2">Mục 3</button>
+              <button type="button" class="iii-a-step-btn" data-step="3">Mục 4</button>
+              <button type="button" class="iii-a-step-btn" data-step="4">Mục 5</button>
+            </div>
+          </div>
+
+          <div class="iii-a-content-box">
+            <div class="iii-a-detail"></div>
+            <div class="iii-a-img-slots">
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 1">
+                <span>Ảnh minh họa 1 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 2">
+                <span>Ảnh minh họa 2 (tự thêm)</span>
+              </div>
+              <div class="iii-a-slot-card">
+                <img alt="Ảnh minh họa 3">
+                <span>Ảnh minh họa 3 (tự thêm)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
       </div>
     </section>
 
@@ -3542,6 +3818,332 @@ initSupabaseConnection(true);
     checkAutoDayRollover();
     syncTodayLivePoint();
   }, 60000);
+})();
+
+
+// ================= 3D ANIMATION MỤC IIIa (KHÔNG ĐƠ WEB, CHÈN 2 MỤC NGOÀI & TRONG LOGO) =================
+(function initThreeSections3DAnimation() {
+  const IIIA_DATA = {
+    I: {
+      title: 'I. ĐỐI VỚI DỰ ÁN KHOA HỌC (Mục IIIa)',
+      accent: '#79d99a',
+      steps: [
+        {
+          label: '1. Câu hỏi nghiên cứu',
+          heading: 'I.1. Câu hỏi nghiên cứu',
+          bullets: [
+            'Thuyết minh rõ sự đóng góp của dự án vào lĩnh vực nghiên cứu thực tế (giám sát vi khí hậu & độ ẩm đất cho canh tác thích ứng khô hạn).',
+            'Xác định mục tiêu cụ thể, rõ ràng và đánh giá được bằng các phương pháp khoa học định lượng.'
+          ]
+        },
+        {
+          label: '2. Thiết kế & phương pháp',
+          heading: 'I.2. Thiết kế và phương pháp nghiên cứu',
+          bullets: [
+            'Thiết kế kế hoạch nghiên cứu bám sát mục tiêu đề ra.',
+            'Trình bày phương pháp thu thập số liệu (khảo sát, điều tra, thực hành, thí nghiệm) với đầy đủ tham số, thông số và biến số phù hợp mục tiêu.'
+          ]
+        },
+        {
+          label: '3. Thực hiện & dữ liệu',
+          heading: 'I.3. Quá trình thực hiện: thu thập, phân tích và giải thích dữ liệu',
+          bullets: [
+            'Trình bày quá trình thực hiện phương pháp thu thập số liệu đúng kế hoạch nghiên cứu.',
+            'Nêu kết quả thu được, xử lý số liệu (tổng hợp, phân tích, thống kê), giải thích, nhận định, đánh giá và kết luận theo mục tiêu nghiên cứu.'
+          ]
+        },
+        {
+          label: '4. Kết quả & ứng dụng',
+          heading: 'I.4. Kết quả, kết luận và khả năng ứng dụng',
+          bullets: [
+            'Trình bày giá trị đóng góp của dự án đối với học tập, đời sống hoặc khoa học.',
+            'Nêu rõ hướng phát triển tiếp theo (nếu có).'
+          ]
+        },
+        {
+          label: 'Tổng hợp Khoa học',
+          heading: 'Tóm tắt luồng nghiên cứu Khoa học',
+          bullets: [
+            'Liên kết chặt chẽ: Câu hỏi & mục tiêu → Biến số & phương pháp → Số liệu & phân tích → Kết luận & ứng dụng thực tiễn.'
+          ]
+        }
+      ]
+    },
+    II: {
+      title: 'II. ĐỐI VỚI DỰ ÁN KỸ THUẬT (Mục IIIa)',
+      accent: '#f3c969',
+      steps: [
+        {
+          label: '1. Vấn đề & tiêu chí',
+          heading: 'II.1. Vấn đề nghiên cứu hoặc cần giải quyết',
+          bullets: [
+            'Mô tả đòi hỏi của thực tế, xác định vấn đề cần giải quyết và lý giải sự cấp thiết.',
+            'Xác định bộ tiêu chí rõ ràng cho giải pháp giải quyết vấn đề (độ ổn định, tiết kiệm nước/năng lượng, khả năng phản hồi, an toàn).'
+          ]
+        },
+        {
+          label: '2. Thiết kế mô hình',
+          heading: 'II.2. Thiết kế và phương pháp nghiên cứu',
+          bullets: [
+            'Trình bày quá trình tìm tòi các giải pháp khác nhau, phân tích ưu/nhược điểm và lựa chọn giải pháp khả thi theo tiêu chí.',
+            'Thiết kế mô hình/nguyên mẫu (bản thiết kế sản phẩm/thiết bị sẽ chế tạo và quy trình công nghệ) thể hiện giải pháp.'
+          ]
+        },
+        {
+          label: '3. Chế tạo & kiểm tra',
+          heading: 'II.3. Thực hiện, chế tạo và kiểm tra',
+          bullets: [
+            'Trình bày quá trình chế tạo sản phẩm/thiết bị, thực hiện quy trình công nghệ và kiểm tra trong nhiều điều kiện/thử nghiệm chứng minh tính khả thi và hiệu quả.',
+            'Ghi nhận quá trình hoàn thiện sản phẩm, thiết bị và quy trình công nghệ qua các lần thử nghiệm.'
+          ]
+        },
+        {
+          label: '4. Kết quả & ứng dụng',
+          heading: 'II.4. Kết quả, kết luận và khả năng ứng dụng',
+          bullets: [
+            'Trình bày giá trị đóng góp của giải pháp kỹ thuật đối với học tập, đời sống hoặc khoa học.',
+            'Định hướng mở rộng và phát triển sản phẩm (nếu có).'
+          ]
+        },
+        {
+          label: 'Tổng hợp Kỹ thuật',
+          heading: 'Tóm tắt vòng đời phát triển Kỹ thuật',
+          bullets: [
+            'Khảo sát nhu cầu & tiêu chí → Lựa chọn & thiết kế nguyên mẫu → Chế tạo, thử nghiệm & hiệu chỉnh → Ứng dụng & phát triển.'
+          ]
+        }
+      ]
+    },
+    III: {
+      title: 'III. CÁC QUY ĐỊNH KHÁC (Mục IIIa)',
+      accent: '#7fc7e8',
+      steps: [
+        {
+          label: '1. Không tên/logo',
+          heading: 'III.1. Quy định về thông tin nhận diện',
+          bullets: [
+            'KHÔNG ghi tên cơ sở giáo dục phổ thông nơi học sinh dự thi đang học, đơn vị dự thi, tên học sinh hoặc chèn biểu trưng hay logo.'
+          ]
+        },
+        {
+          label: '2. Ảnh không mặt',
+          heading: 'III.2. Quy định về ảnh chụp',
+          bullets: [
+            'Ảnh chụp KHÔNG được có mặt người hoặc rõ mặt người.'
+          ]
+        },
+        {
+          label: '3. Định dạng ≤15 trang',
+          heading: 'III.3. Quy định số trang & trình bày văn bản',
+          bullets: [
+            'KHÔNG quá 15 trang kể cả bìa, phụ lục, tài liệu tham khảo; khổ A4.',
+            'Lề trái 3cm, lề phải 2cm, lề trên 2cm, lề dưới 2cm; cách dòng đơn (single), cách đoạn 3pts.',
+            'Kiểu chữ Times New Roman, cỡ chữ 13.'
+          ]
+        },
+        {
+          label: '4. Cấm link / mã QR',
+          heading: 'III.4. Quy định về đường dẫn và mã QR',
+          bullets: [
+            'KHÔNG chèn link/mã QR: nghiêm cấm tất cả các loại đường dẫn hoặc mã QR dẫn ra ngoài.'
+          ]
+        },
+        {
+          label: '5. Trích dẫn nguồn',
+          heading: 'III.5. Quy định trích dẫn & chú thích nguồn',
+          bullets: [
+            'Trích dẫn đầy đủ: mọi biểu đồ, đồ họa, đồ thị, ảnh chụp (tự làm hoặc nguồn khác) đều phải có chú thích/nguồn rõ ràng ở dưới để truy cập/tìm nguồn được.',
+            'Ví dụ ảnh tự chụp: “Ảnh do học sinh tự chụp”; đồ thị từ phần mềm: “Đồ thị được tạo bởi phần mềm Microsoft Excel và do học sinh tự thực hiện”.'
+          ]
+        }
+      ]
+    }
+  };
+
+  // Kho ảnh sẵn có từ phiên làm việc (có thể gắn thêm ảnh do người dùng cung cấp)
+  const SESSION_IMAGE_POOL = [];
+
+  const panels = Array.from(document.querySelectorAll('.iii-a-panel')).map(panel => {
+    const canvas = panel.querySelector('.iii-a-canvas');
+    const detailEl = panel.querySelector('.iii-a-detail');
+    const tabs = Array.from(panel.querySelectorAll('.iii-a-tab'));
+    const stepBtns = Array.from(panel.querySelectorAll('.iii-a-step-btn'));
+    const imgSlots = Array.from(panel.querySelectorAll('.iii-a-slot-card img'));
+    const state = { sec: 'I', step: 0, angle: 0 };
+
+    function renderDetail() {
+      const secObj = IIIA_DATA[state.sec] || IIIA_DATA.I;
+      const stepObj = secObj.steps[state.step] || secObj.steps[0];
+      detailEl.innerHTML = `
+        <h4>${escapeHtml(stepObj.heading)}</h4>
+        <ul>${stepObj.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+        <div style="font-size:11px;color:var(--muted)">Nhóm báo cáo: <b style="color:${secObj.accent}">${escapeHtml(secObj.title)}</b></div>
+      `;
+      imgSlots.forEach((imgEl, idx) => {
+        const src = SESSION_IMAGE_POOL[idx] || '';
+        if (src) {
+          imgEl.src = src;
+          imgEl.style.display = 'block';
+          imgEl.onclick = () => openImageViewer(src, stepObj.heading);
+        } else {
+          imgEl.removeAttribute('src');
+          imgEl.style.display = 'none';
+        }
+      });
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sec = btn.dataset.sec || 'I';
+        state.step = 0;
+        tabs.forEach(t => t.classList.toggle('active', t === btn));
+        stepBtns.forEach((s, i) => s.classList.toggle('active', i === 0));
+        renderDetail();
+      });
+    });
+
+    stepBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.step = parseInt(btn.dataset.step, 10) || 0;
+        stepBtns.forEach((s, i) => s.classList.toggle('active', s === btn));
+        renderDetail();
+      });
+    });
+
+    renderDetail();
+    return { canvas, state };
+  });
+
+  function draw3DBlock(ctx, cx, cy, size, rx, ry, rz, color, highlight, label) {
+    const pts = [
+      [-1, -0.55, -1], [1, -0.55, -1], [1, 0.55, -1], [-1, 0.55, -1],
+      [-1, -0.55,  1], [1, -0.55,  1], [1, 0.55,  1], [-1, 0.55,  1]
+    ];
+    const cosX = Math.cos(rx), sinX = Math.sin(rx);
+    const cosY = Math.cos(ry), sinY = Math.sin(ry);
+    const cosZ = Math.cos(rz), sinZ = Math.sin(rz);
+
+    const proj = pts.map(([x, y, z]) => {
+      let y1 = y * cosX - z * sinX;
+      let z1 = y * sinX + z * cosX;
+      let x2 = x * cosY + z1 * sinY;
+      let z2 = -x * sinY + z1 * cosY;
+      let x3 = x2 * cosZ - y1 * sinZ;
+      let y3 = x2 * sinZ + y1 * cosZ;
+      const fov = 260 / (260 + z2 * size * 0.45 + 90);
+      return {
+        x: cx + x3 * size * fov,
+        y: cy + y3 * size * fov
+      };
+    });
+
+    const faces = [
+      { idx: [0, 1, 2, 3], fill: 'rgba(20, 46, 32, 0.65)' },
+      { idx: [4, 5, 6, 7], fill: highlight ? 'rgba(121, 217, 154, 0.28)' : 'rgba(53, 184, 108, 0.16)' },
+      { idx: [0, 1, 5, 4], fill: 'rgba(127, 199, 232, 0.14)' }
+    ];
+
+    faces.forEach(f => {
+      ctx.beginPath();
+      f.idx.forEach((pIdx, i) => {
+        const p = proj[pIdx];
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.strokeStyle = highlight ? color : 'rgba(157, 179, 163, 0.42)';
+      ctx.lineWidth = highlight ? 2.2 : 1.2;
+      ctx.stroke();
+    });
+
+    ctx.fillStyle = highlight ? '#eef7ef' : '#9db3a3';
+    ctx.font = highlight ? 'bold 11px sans-serif' : '10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, cx, cy + 4);
+  }
+
+  let rafId = null;
+  let lastFrameTime = 0;
+
+  function tick(now) {
+    // Giới hạn ~30fps để mượt và không bao giờ làm đơ giao diện
+    if (now - lastFrameTime >= 32 && !document.hidden) {
+      lastFrameTime = now;
+      panels.forEach(({ canvas, state }) => {
+        if (!canvas || !canvas.offsetParent) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 10 && rect.height > 10) {
+          const targetW = Math.min(680, Math.round(rect.width));
+          const targetH = Math.round(rect.height);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+        }
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        state.angle += 0.018;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const secObj = IIIA_DATA[state.sec] || IIIA_DATA.I;
+        const count = secObj.steps.length;
+        const spacing = Math.min(115, (w - 90) / Math.max(1, count - 1));
+        const startX = (w - spacing * (count - 1)) / 2;
+        const baseY = h * 0.54;
+
+        // Đường nối trục quy trình 3D
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const x = startX + i * spacing;
+          const y = baseY + Math.sin(state.angle + i * 0.8) * 10;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(121, 217, 154, 0.35)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        for (let i = 0; i < count; i++) {
+          const isActive = i === state.step;
+          const x = startX + i * spacing;
+          const y = baseY + Math.sin(state.angle + i * 0.8) * 10;
+          const sz = isActive ? 34 : 23;
+          draw3DBlock(
+            ctx,
+            x,
+            y,
+            sz,
+            0.38,
+            state.angle * (isActive ? 1.15 : 0.65) + i * 0.5,
+            0.18,
+            secObj.accent,
+            isActive,
+            `M${i + 1}`
+          );
+        }
+
+        ctx.fillStyle = secObj.accent;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(secObj.title, 14, 22);
+
+        const activeStep = secObj.steps[state.step];
+        if (activeStep) {
+          ctx.fillStyle = '#cfe4d5';
+          ctx.font = '11px sans-serif';
+          ctx.fillText(`Đang xem: ${activeStep.label}`, 14, h - 12);
+        }
+      });
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  rafId = requestAnimationFrame(tick);
 })();
 
 </script>
