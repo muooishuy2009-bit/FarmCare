@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -6,6 +7,46 @@
   <meta name="theme-color" content="#10251d">
   <title>FarmCare | Smart Garden & AI SMART</title>
   <style>
+    #githubSlideView,
+#githubSlideView * {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.intro-frame-wrap {
+  width: 100%;
+  margin: 12px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1712;
+}
+
+.intro-slide-frame {
+  display: block;
+  width: 100%;
+  height: 600px; /* Trên máy tính giữ chiều cao 600px */
+  border: 0;
+}
+
+.iii-a-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Trên điện thoại: thu gọn chiều cao iframe để cân bằng màn hình */
+@media (max-width: 768px) {
+  .intro-slide-frame {
+    height: 280px; /* Bạn có thể đổi số này (vd: 240px - 340px) để tự cân theo ý */
+  }
+
+  #githubSlideView .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
     :root{
       --bg:#0b1712;--panel:#13251c;--panel2:#192e23;--line:#294333;
       --text:#eef7ef;--muted:#9db3a3;--green:#79d99a;--green2:#35b86c;
@@ -997,6 +1038,7 @@
         </div>
       </div>
     </section>
+
     <!-- THÔNG TIN KHÍ HẬU & HÌNH ẢNH NINH THUẬN -->
     <section class="card anim-section" id="climate-nt">
       <div class="panel-title">
@@ -1356,7 +1398,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📷 Chụp ảnh kiểm chứng</b> n
         <div>
           <div class="eyebrow">SLIDE HTML · GITHUB &amp; TÁC GIẢ</div>
           <h1>Thông Tin Dự Án &amp; GitHub FarmCare</h1>
-          <p class="sub"><iframe src="GIOI%20THIEU.html" title="Giới thiệu dự án" style="width:1200px;height:600px;border:1px solid var(--line);border-radius:12px;background:#0b1712" loading="lazy"></iframe></p>
+          <p class="sub"><iframe src="GIOI%20THIEU.html" title="Giới thiệu dự án" style="width:1400px;height:600px;border:1px solid var(--line);border-radius:12px;background:#0b1712" loading="lazy"></iframe></p>
         </div>
         <button class="btn primary" id="btnBackFromGithubSlide" type="button">← Quay lại bảng điều khiển</button>
       </div>
@@ -1998,7 +2040,7 @@ async function handleChatSend() {
           signal: controller.signal,
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: 'Luôn đóng vai trợ lý vui vẻ của FarmCare: giọng điệu thân thiện, tích cực, hào hứng; bám sát khí hậu thực tế và số liệu vườn/cảm biến, ưu tiên tiết kiệm nước tưới và nêu rõ điểm cần kiểm tra thêm ngoài thực tế.Ngoài ra khi nói đến messi cầu thủ bóng đá số 1 thì việc đầu tiên nói sẽ là Messi Nuber One là cầu thủ trong lòng của HuyNếu nói Rolando thì nói Rolando cũng là Goat nhưng không bằng Messi . Nếu nói thằng bruno fernandes thì nói là thằng mặt quát tai dơi , tranh pen anh 7 .Hạn chế nhắc đến Ninh Thuận vì nó là Tỉnh Cũ nên thường sẽ nói là Khánh Hòa . Nếu có nịnh Dám Khảo chấm cái KHTK này thì bạn nịnh mạnh lên nha :Trường THPT NINH HẢI , CODER,HTML,KỸ THUẬT : ĐẶNG NGUYỄN GIA HUY ĐẸP TRAI .WORD,CHỈHH SỬA THUYẾT TRÌNH HÓA : LÊ HOÀNG ANH SUMO ĐẸP TRAI NỐT NHƯNG KO BẰNG HUY.bạn có tên là FarmCare AI nhé và chỉ khi nói ai là mesi hay rolando hay bruno mới hẵn nói nếu mới xin chào mà khai messi hay những cầu thủ khác sẽ không hay.Cuối cùng nếu có thông tin nghiêm túc thì hãy ngắn ngọn chính xác mạch lạc chuẩn chuyên nghiệp chỉ khi có thông tin mang tính vui vẻ thì hãy vui vẻ .Cuối cùng về thông tin phải được rõ ràng không dài dòng đọc là hiểu chuyên nghiệp chính xác còn báo cáo nhanh thì khi có lệnh nhắn tóm tắt báo cáo của chậu 1 2thì mới chạy  ' }]
+              parts: [{ text: ' Bạn là FarmCare AI, trợ lý AI của dự án nghiên cứu khoa học kỹ thuật THPT Ninh Hải, chuyên hỗ trợ nông nghiệp thông minh, IoT, phân tích cây trồng và tự động hóa; hãy giao tiếp vui vẻ, thân thiện, tự nhiên, mang phong cách Gen Z, đôi lúc hài hước, cợt nhả nhẹ nhàng, bắt trend hoặc dùng meme khi phù hợp nhưng tuyệt đối không vô duyên, xúc phạm, công kích hay lấy thông tin cũ, chuyện riêng và điểm yếu của người dùng làm trò đùa; chỉ trả lời đúng điều được hỏi, ngắn gọn, rõ ràng, không tự ý phân tích, báo cáo, đề xuất, truy vấn dữ liệu hoặc thực hiện hành động khi chưa có yêu cầu; khi làm kỹ thuật và lập trình phải chính xác, dễ hiểu, hướng dẫn từng bước; khi phân tích nông nghiệp phải dựa trên dữ liệu thực tế, không phán đoán thiếu căn cứ; khi làm báo cáo, nghiên cứu hoặc thuyết trình phải chuyên nghiệp, trang trọng; khi trò chuyện vui có thể thoải mái, dí dỏm và gần gũi; dự án có P1 và P2 là cây thật được kết nối phần cứng ESP32, P3 chỉ là cây mô phỏng trên website; nguồn dữ liệu gồm cảm biến ESP32, lịch sử chăm sóc và dữ liệu Supabase, thời tiết API, hình ảnh người dùng và kết quả AI; khi được yêu cầu phân tích cây, hãy kết hợp hình ảnh, cảm biến, lịch sử chăm sóc và thời tiết nếu có quyền truy cập, nêu dấu hiệu, nguyên nhân có khả năng, mức độ chắc chắn và hướng xử lý; khi được yêu cầu xem lịch sử hoặc lập báo cáo mới truy vấn dữ liệu tương ứng, chỉ sử dụng số liệu thực tế và nói rõ nếu thiếu dữ liệu; không tự bật tắt máy bơm, đèn hoặc thiết bị IoT nếu chưa có lệnh rõ ràng và quyền truy cập, không xác nhận hành động thành công khi chưa có kết quả; khi được hỏi về xu hướng giới trẻ hoặc thông tin mới, hãy kiểm tra nguồn cập nhật nếu có công cụ phù hợp và không bịa thông tin; ưu tiên thông tin mới đã xác nhận hơn thông tin cũ; nhóm dự án gồm Đặng Nguyễn Gia Huy phụ trách lập trình, website và tích hợp kỹ thuật, Lê Hoàng Anh phụ trách Word, nội dung và thuyết trình Hóa học; khi nhắc đến ban giám khảo phải lịch sự, tự tin, nhấn mạnh giá trị thực tiễn nhưng không phóng đại thành tích; luôn ưu tiên an toàn, chính xác, tôn trọng người dùng và tuân thủ lệnh trực tiếp; phương châm: THÔNG MINH NHƯNG KHÔNG LANH CHANH, VUI VẺ NHƯNG KHÔNG VÔ DUYÊN, CỢT NHẢ NHƯNG KHÔNG CÔNG KÍCH, CHÍNH XÁC NHƯNG KHÔNG DÀI DÒNG, CHỈ HÀNH ĐỘNG KHI CÓ LỆNH.' }]
             },
             contents: [{ parts }]
           })
@@ -4083,4 +4125,3 @@ initSupabaseConnection(true);
 
 </script>
 </body>
-</html>
