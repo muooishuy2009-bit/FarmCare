@@ -731,6 +731,91 @@
     overflow-x: clip !important;
   }
 </style>
+<style id="farmcareCompactCamStyle">
+  /* Làm gọn & cân đối 2 cột khu vực Camera Giám Sát & Lịch Sử */
+  #usb-cam-history .usb-cam-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+  @media (max-width: 1024px) {
+    #usb-cam-history .usb-cam-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  #usb-cam-history .usb-viewport {
+    height: 270px !important;
+    border-radius: 14px !important;
+  }
+  #usb-cam-history .usb-reticle {
+    inset: 10px !important;
+    padding: 8px !important;
+  }
+  #usb-cam-history .usb-reticle-hint {
+    font-size: 10.5px !important;
+    padding: 4px 10px !important;
+  }
+  #usb-cam-history .usb-controls-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 10px;
+  }
+  @media (max-width: 520px) {
+    #usb-cam-history .usb-controls-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  #usb-cam-history .usb-controls-row .btn {
+    width: 100%;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+  #plantHistoryDaysContainer {
+    max-height: 430px !important;
+    overflow-y: auto !important;
+    padding-right: 4px;
+    margin-top: 8px;
+  }
+  #plantHistoryDaysContainer::-webkit-scrollbar {
+    width: 5px;
+  }
+  #plantHistoryDaysContainer::-webkit-scrollbar-thumb {
+    background: #2e523d;
+    border-radius: 99px;
+  }
+  .history-day-card {
+    padding: 12px !important;
+    margin-top: 10px !important;
+    border-radius: 14px !important;
+  }
+  .history-photos-row {
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .history-shot img {
+    height: 92px !important;
+  }
+  /* Đảm bảo video / ảnh tự động từ xa hiển thị đúng lớp và rõ nét */
+  #pcRemoteStreamImg,
+  #farmcareAutoRemoteImg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+  #usbCamVideo {
+    position: relative;
+    z-index: 2;
+  }
+  #usbCamOfflineMsg {
+    z-index: 3;
+  }
+</style>
 </head>
 <body>
 <!-- MÀN HÌNH CHÀO MỪNG KHI VÀO TRANG -->
@@ -1070,47 +1155,16 @@
               <button type="button" class="btn ghost" id="btnRefreshUsbDevices" style="padding:8px 11px">🔄 Quét Cam</button>
             </div>
 
-            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <div class="usb-controls-row">
               <button type="button" class="btn primary" id="btnStartUsbCam">▶️ Bật Camera USB</button>
               <button type="button" class="btn ghost" id="btnStopUsbCam" style="display:none">⏹ Tắt Cam</button>
               <button type="button" class="btn blue-btn" id="btnToggleAuto12h">⏱️ Bật Auto chụp 12 tiếng</button>
               <button type="button" class="btn warn-btn" id="btnEnableNotif">🔔 Bật thông báo</button>
-              <button type="button" class="btn primary" id="btnInstantSnapCheck" style="background:#2f9e66">📸 Chụp tức thì &amp; AI kiểm tra</button>
+              <button type="button" class="btn primary" id="btnInstantSnapCheck" style="background:#2f9e66;grid-column:1/-1">📸 Chụp tức thì &amp; AI kiểm tra</button>
             </div>
 
             <div class="metric-foot" style="margin-top:8px" id="usbCamStatusNote">
-            </div>
-<div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-                <div>
-                  <strong style="font-size:13.5px;color:var(--green)">📡 Cầu Nối Camera Máy Tính ↔ Điện Thoại (Phiên bản cải tiến)</strong>
-                  <div class="metric-foot">Tự động nhận diện IP máy tính, kiểm tra kết nối luồng, tự kết nối lại khi chập chờn &amp; đồng bộ trực tiếp sang điện thoại</div>
-                </div>
-                <span class="pill info" id="bridgeHealthBadge">Trạng thái: Chờ luồng</span>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
-                <label style="margin:0;color:#dcece0;font-size:12px">
-                  Link luồng Camera từ Máy Tính (MJPEG / Snapshot / Stream)
-                  <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
-                </label>
-                <button type="button" class="btn ghost" id="btnAutoFillLanIp" style="padding:8px 11px">🌐 Gợi ý IP</button>
-              </div>
-
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-                <button type="button" class="btn ghost" data-quick-suffix="/video" style="padding:5px 9px;font-size:11px">+ /video</button>
-                <button type="button" class="btn ghost" data-quick-suffix="/stream" style="padding:5px 9px;font-size:11px">+ /stream</button>
-                <button type="button" class="btn ghost" data-quick-suffix="/shot.jpg" style="padding:5px 9px;font-size:11px">+ /shot.jpg</button>
-              </div>
-
-              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
-                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
-                <button type="button" class="btn blue-btn" id="btnTestPcStreamUrl">🩺 Kiểm tra luồng</button>
-                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
-              </div>
-
-              <div class="metric-foot" id="pcStreamStatusText" style="margin-top:8px;color:#cfe4d5">Chưa kết nối luồng từ máy tính</div>
-              <div class="metric-foot" id="pcStreamHintText" style="margin-top:4px;color:var(--muted)">Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nếu dùng HTTPS web mà link cam là HTTP, hãy bật Mixed Content hoặc mở qua local/HTTP.</div>
+              Sẵn sàng kết nối Webcam USB · Nhấp đúp khung hình để cắt vùng quan sát.
             </div>
           </div>
 
@@ -1709,7 +1763,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
         </label>
         <label>
           Tên Storage Bucket lưu ảnh cây
-          <input type="text" id="sbBucketInput" value="GEMINI">
+          <input type="text" id="sbBucketInput" value="FarmCare">
         </label>
         <label>
           Gemini API Key (cho AI &amp; Camera kiểm chứng)
@@ -1724,6 +1778,38 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
         <button class="btn ghost" id="btnDisconnectSupabase" type="button">✕ Ngắt Cloud</button>
       </div>
       <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL & Key sẽ tự lưu trên trình duyệt để lần sau mở GitHub Pages tự đồng bộ.</div>
+<div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <div>
+                  <strong style="font-size:13.5px;color:var(--green)">📡 Cầu Nối Camera Máy Tính ↔ Điện Thoại (Phiên bản cải tiến)</strong>
+                  <div class="metric-foot">Tự động nhận diện IP máy tính, kiểm tra kết nối luồng, tự kết nối lại khi chập chờn &amp; đồng bộ trực tiếp sang điện thoại</div>
+                </div>
+                <span class="pill info" id="bridgeHealthBadge">Trạng thái: Chờ luồng</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
+                <label style="margin:0;color:#dcece0;font-size:12px">
+                  Link luồng Camera từ Máy Tính (MJPEG / Snapshot / Stream)
+                  <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
+                </label>
+                <button type="button" class="btn ghost" id="btnAutoFillLanIp" style="padding:8px 11px">🌐 Gợi ý IP</button>
+              </div>
+
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+                <button type="button" class="btn ghost" data-quick-suffix="/video" style="padding:5px 9px;font-size:11px">+ /video</button>
+                <button type="button" class="btn ghost" data-quick-suffix="/stream" style="padding:5px 9px;font-size:11px">+ /stream</button>
+                <button type="button" class="btn ghost" data-quick-suffix="/shot.jpg" style="padding:5px 9px;font-size:11px">+ /shot.jpg</button>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
+                <button type="button" class="btn blue-btn" id="btnTestPcStreamUrl">🩺 Kiểm tra luồng</button>
+                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
+              </div>
+
+              <div class="metric-foot" id="pcStreamStatusText" style="margin-top:8px;color:#cfe4d5">Chưa kết nối luồng từ máy tính</div>
+              <div class="metric-foot" id="pcStreamHintText" style="margin-top:4px;color:var(--muted)">Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nếu dùng HTTPS web mà link cam là HTTP, hãy bật Mixed Content hoặc mở qua local/HTTP.</div>
+            </div>
     </section>
 
     <!-- SLIDE HTML GIỚI THIỆU & THÔNG TIN GITHUB -->
@@ -2348,8 +2434,7 @@ function switchGardenCameraSubtab(mode) {
 
 document.getElementById('qtabViewPlants')?.addEventListener('click', () => switchGardenCameraSubtab('view'));
 document.getElementById('qtabAssignUsb')?.addEventListener('click', () => switchGardenCameraSubtab('assign'));
-document.getElementById('subtabUsbHistory')?.addEventListener('click', () => switchGardenCameraSubtab('view'));
-document.getElementById('subtabUsbAssign')?.addEventListener('click', () => switchGardenCameraSubtab('assign'));
+// Sub-tab containers managed via btnSubtabHistory & btnSubtabAssign
 
 async function openIndependentStreamFor(slotKey, preferredDeviceId = '') {
   const constraints = {
@@ -3623,7 +3708,7 @@ renderWeeklyTracker();
 // ================= CLOUD SUPABASE =================
 const DEFAULT_SB_URL = 'https://alytgkcwktcxeedoozqt.supabase.co';
 const DEFAULT_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFseXRna2N3a3RjeGVlZG9venF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjMyMTgsImV4cCI6MjExMTY5OTIxOH0.HEEF8kn4eVn1XVWgLVLRQQAfndgPD-m3SS_MIsi2f1k';
-const DEFAULT_SB_BUCKET = 'GEMINI';
+const DEFAULT_SB_BUCKET = 'FarmCare';
 const DEFAULT_GEMINI_KEY = 'AQ.Ab8RN6IU3MEr6forywlVb4eZl4HasEXsyHqI_U2L1JtTZ0rQXg';
 
 let sbClient = null;
@@ -4005,9 +4090,13 @@ function setupSupabaseRealtimeBridge() {
 }
 
 async function initSupabaseConnection(autoPull = true) {
+  const bucketInp = document.getElementById('sbBucketInput');
+  if (bucketInp && (!bucketInp.value.trim() || bucketInp.value.trim() === 'GEMINI')) {
+    bucketInp.value = DEFAULT_SB_BUCKET;
+  }
   const url = (document.getElementById('sbUrlInput').value || DEFAULT_SB_URL).trim();
   const key = (document.getElementById('sbKeyInput').value || DEFAULT_SB_KEY).trim();
-  const bucket = (document.getElementById('sbBucketInput').value || DEFAULT_SB_BUCKET).trim();
+  const bucket = (bucketInp?.value || DEFAULT_SB_BUCKET).trim();
 
   if (!window.supabase?.createClient) return false;
   try {
@@ -4592,6 +4681,167 @@ initSupabaseConnection(true);
 
   if (inputEl) inputEl.value = pcStreamState.url || '';
   renderPcStream(true);
+})();
+</script>
+<script id="farmcareAutoRemoteConnectV6">
+(function initFarmCareAutoRemoteConnectV6() {
+  const SNAPSHOT_KEY = 'farmcare_remote_snapshot_v6';
+  const AUTO_POLL_MS = 4000;
+
+  // 1. Tự ẩn splash sớm hơn để vào thẳng giao diện tự kết nối mượt mà trên mọi thiết bị
+  const splash = document.getElementById('farmcareWelcomeSplash');
+  if (splash) {
+    setTimeout(() => {
+      splash.style.pointerEvents = 'none';
+      splash.style.visibility = 'hidden';
+      splash.style.opacity = '0';
+      splash.classList.add('is-hiding');
+    }, 550);
+  }
+
+  // 2. Tạo thẻ hiển thị luồng ảnh/video tự động từ xa ngay trong #usbCamViewport nếu chưa có
+  const viewport = document.getElementById('usbCamViewport');
+  const offlineMsg = document.getElementById('usbCamOfflineMsg');
+  const usbVideo = document.getElementById('usbCamVideo');
+  const streamImg = document.getElementById('pcRemoteStreamImg');
+
+  let autoRemoteImg = document.getElementById('farmcareAutoRemoteImg');
+  if (viewport && !autoRemoteImg) {
+    autoRemoteImg = document.createElement('img');
+    autoRemoteImg.id = 'farmcareAutoRemoteImg';
+    autoRemoteImg.alt = 'Nguồn camera tự động kết nối từ xa';
+    autoRemoteImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:none;transform-origin:0 0;transition:transform .14s ease-out;cursor:zoom-in';
+    autoRemoteImg.addEventListener('click', () => {
+      if (autoRemoteImg.src && typeof openImageViewer === 'function') {
+        openImageViewer(autoRemoteImg.src, 'Camera tự động kết nối từ xa');
+      }
+    });
+    viewport.insertBefore(autoRemoteImg, viewport.firstChild);
+  }
+
+  let latestRemoteSnap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || 'null') || null;
+  let lastAppliedTs = latestRemoteSnap?.ts || 0;
+
+  function applyRemoteSnapshotToViewport(snap) {
+    if (!snap || !autoRemoteImg) return;
+    const srcUrl = snap.imageUrl || snap.dataUrl || '';
+    if (!srcUrl) return;
+
+    // Không ghi đè nếu chính máy tính đang bật webcam USB cục bộ trực tiếp
+    if (usbVideo && usbVideo.srcObject && usbVideo.videoWidth > 0) return;
+    // Nếu đang chạy luồng video liên tục qua pcRemoteStreamImg thì ưu tiên luồng đó
+    if (streamImg && streamImg.style.display === 'block' && streamImg.getAttribute('src')) return;
+
+    const hasCacheBust = srcUrl.startsWith('data:');
+    const sep = srcUrl.includes('?') ? '&' : '?';
+    const finalSrc = hasCacheBust ? srcUrl : `${srcUrl}${sep}_t=${snap.ts || Date.now()}`;
+
+    autoRemoteImg.src = finalSrc;
+    autoRemoteImg.style.display = 'block';
+    if (typeof computeAvatarCropTransform === 'function' && typeof camConfigState !== 'undefined') {
+      autoRemoteImg.style.transform = computeAvatarCropTransform(camConfigState.USB || {});
+    }
+    if (offlineMsg) offlineMsg.style.display = 'none';
+
+    const statusEl = document.getElementById('pcStreamStatusText');
+    const badgeEl = document.getElementById('bridgeHealthBadge');
+    const timeStr = snap.timeLabel || new Date(snap.ts || Date.now()).toLocaleTimeString('vi-VN');
+    if (statusEl) {
+      statusEl.textContent = `✓ Tự động kết nối từ xa (${snap.source || 'Máy tính'}) · Cập nhật lúc ${timeStr}`;
+    }
+    if (badgeEl) {
+      badgeEl.textContent = 'Tự động kết nối ✓';
+      badgeEl.className = 'pill';
+    }
+  }
+
+  // Cho phép máy tính đẩy ảnh/luồng tự động lên Supabase (bucket GEMINI hoặc lưu trực tiếp vào farmcare_store)
+  window.publishRemoteCameraSnapshot = async function(imageOrUrl, sourceName = 'Máy tính') {
+    if (!imageOrUrl) return;
+    let finalUrl = imageOrUrl;
+
+    if (typeof imageOrUrl === 'string' && imageOrUrl.startsWith('data:image/') && typeof sbClient !== 'undefined' && sbClient) {
+      try {
+        const bucket = (document.getElementById('sbBucketInput')?.value || 'FarmCare').trim() || 'FarmCare';
+        const res = await fetch(imageOrUrl);
+        const blob = await res.blob();
+        const filePath = 'live_pc_camera/latest.jpg';
+        const { error: upErr } = await sbClient.storage.from(bucket).upload(filePath, blob, {
+          contentType: 'image/jpeg',
+          upsert: true
+        });
+        if (!upErr) {
+          const { data: pubData } = sbClient.storage.from(bucket).getPublicUrl(filePath);
+          if (pubData?.publicUrl) {
+            finalUrl = pubData.publicUrl;
+          }
+        }
+      } catch (e) {}
+    }
+
+    const snapObj = {
+      ts: Date.now(),
+      timeLabel: new Date().toLocaleTimeString('vi-VN'),
+      source: sourceName,
+      imageUrl: finalUrl
+    };
+    latestRemoteSnap = snapObj;
+    lastAppliedTs = snapObj.ts;
+    try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapObj)); } catch (e) {}
+    applyRemoteSnapshotToViewport(snapObj);
+
+    if (typeof syncKVToSupabase === 'function') {
+      await syncKVToSupabase('remote_cam_snapshot_v6', snapObj);
+    }
+  };
+
+  // Móc vào captureAndEvaluatePlantHistory để mỗi lần chụp trên máy tính là tự đẩy lên cho điện thoại tự thấy
+  if (typeof captureAndEvaluatePlantHistory === 'function') {
+    const _origCaptureHist = captureAndEvaluatePlantHistory;
+    captureAndEvaluatePlantHistory = async function(triggerSource = 'Tự động 12h', alsoPushToChat = false) {
+      await _origCaptureHist(triggerSource, alsoPushToChat);
+      try {
+        if (typeof captureCurrentUsbFrameDataUrl === 'function') {
+          const frameUrl = captureCurrentUsbFrameDataUrl();
+          await window.publishRemoteCameraSnapshot(frameUrl, camConfigState?.USB?.alias || 'Máy tính');
+        }
+      } catch (e) {}
+    };
+  }
+
+  // Tự kéo snapshot mới nhất từ Supabase khi mở trang trên điện thoại và định kỳ mỗi 4 giây
+  async function pullRemoteSnapshotOnce() {
+    if (typeof sbClient === 'undefined' || !sbClient) return;
+    try {
+      const { data, error } = await sbClient
+        .from('farmcare_store')
+        .select('key, value')
+        .in('key', ['remote_cam_snapshot_v6', 'pc_cam_stream_sync']);
+      if (error || !Array.isArray(data)) return;
+
+      const snapRow = data.find(r => r.key === 'remote_cam_snapshot_v6');
+      if (snapRow?.value && (snapRow.value.ts || 0) >= lastAppliedTs) {
+        lastAppliedTs = snapRow.value.ts || Date.now();
+        latestRemoteSnap = snapRow.value;
+        try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(latestRemoteSnap)); } catch (e) {}
+        applyRemoteSnapshotToViewport(latestRemoteSnap);
+      }
+    } catch (e) {}
+  }
+
+  if (latestRemoteSnap) {
+    applyRemoteSnapshotToViewport(latestRemoteSnap);
+  }
+
+  setTimeout(() => {
+    if (typeof initSupabaseConnection === 'function' && !sbClient) {
+      initSupabaseConnection(true).then(() => pullRemoteSnapshotOnce());
+    } else {
+      pullRemoteSnapshotOnce();
+    }
+  }, 400);
+
+  setInterval(pullRemoteSnapshotOnce, AUTO_POLL_MS);
 })();
 </script>
 </body>
