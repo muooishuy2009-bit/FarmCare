@@ -623,6 +623,114 @@
     @media(max-width:760px){.app{padding-left:0}aside{position:static;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap}.side-note{display:none}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style id="farmcareOverflowBorderFix">
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+  .app, main, section, article, .card, .grid, .panel-box, .sched-card, .usb-assign-card, .history-day-card, .history-photos-row, .history-shot, #pcStreamBridgeBox {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .card, .panel-box, .sched-card, .usb-assign-card, .history-day-card, .summary-box, .note-item, .pnote-card, #pcStreamBridgeBox {
+    overflow: hidden !important;
+  }
+  .card > *, .sched-card > *, .usb-assign-card > *, .history-day-card > *, #pcStreamBridgeBox > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  input, select, textarea, button {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  img, video, canvas, iframe, svg {
+    max-width: 100% !important;
+  }
+  .history-shot-note, .metric-foot, .sub, p, h1, h2, h3, h4, span, div {
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  .lcd-line, .cam-tag, .cam-angle-tag, .dbar-val, .dbar-day, .pill, .status, .btn {
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  @media (max-width: 640px) {
+    #pcStreamBridgeBox > div[style*="grid-template-columns"] {
+      grid-template-columns: 1fr !important;
+    }
+    .plant-actions {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+<style id="farmcareSplitSidebarFix">
+  /* Thu gọn sidebar sớm hơn khi cửa sổ bị thu hẹp (ví dụ chia đôi màn hình) */
+  @media (max-width: 1080px) {
+    .app {
+      padding-left: 0 !important;
+      width: 100% !important;
+    }
+    aside {
+      position: static !important;
+      width: 100% !important;
+      height: auto !important;
+      padding: 12px 14px !important;
+      border-right: 0 !important;
+      border-bottom: 1px solid var(--line) !important;
+      gap: 10px !important;
+    }
+    nav {
+      display: flex !important;
+      overflow-x: auto !important;
+      gap: 6px !important;
+      padding-bottom: 4px;
+    }
+    .nav-btn {
+      white-space: nowrap !important;
+      flex: 0 0 auto;
+    }
+    .side-note {
+      display: none !important;
+    }
+  }
+
+  /* Đảm bảo lưới lịch tưới & mở đèn tự xếp 1 cột khi không gian hẹp để không bị kẹp chữ / tràn */
+  @media (max-width: 1220px) {
+    .schedule-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  @media (max-width: 900px) {
+    .sched-row {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* Chống input type="time", number, select đội chiều rộng ngang gây tràn */
+  .sched-card,
+  .sched-row,
+  .sched-row > label,
+  .sched-badge-bar {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .sched-row input,
+  .sched-row select,
+  input[type="time"],
+  input[type="number"],
+  input[type="text"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  main {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+</style>
 </head>
 <body>
 <!-- MÀN HÌNH CHÀO MỪNG KHI VÀO TRANG -->
@@ -972,16 +1080,37 @@
 
             <div class="metric-foot" style="margin-top:8px" id="usbCamStatusNote">
             </div>
-            <div id="pcStreamBridgeBox" style="margin-top:12px;padding:12px;background:#0e1d15;border:1px solid #2b4938;border-radius:14px">
-              <label style="color:var(--green);font-weight:700">
-                📡 Link luồng Camera từ Máy Tính (để Điện Thoại xem trực tiếp)
-                <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
-              </label>
-              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
-                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
-                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
-                <span class="metric-foot" id="pcStreamStatusText">Chưa kết nối luồng từ máy tính</span>
+<div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+                <div>
+                  <strong style="font-size:13.5px;color:var(--green)">📡 Cầu Nối Camera Máy Tính ↔ Điện Thoại (Phiên bản cải tiến)</strong>
+                  <div class="metric-foot">Tự động nhận diện IP máy tính, kiểm tra kết nối luồng, tự kết nối lại khi chập chờn &amp; đồng bộ trực tiếp sang điện thoại</div>
+                </div>
+                <span class="pill info" id="bridgeHealthBadge">Trạng thái: Chờ luồng</span>
               </div>
+
+              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
+                <label style="margin:0;color:#dcece0;font-size:12px">
+                  Link luồng Camera từ Máy Tính (MJPEG / Snapshot / Stream)
+                  <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
+                </label>
+                <button type="button" class="btn ghost" id="btnAutoFillLanIp" style="padding:8px 11px">🌐 Gợi ý IP</button>
+              </div>
+
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+                <button type="button" class="btn ghost" data-quick-suffix="/video" style="padding:5px 9px;font-size:11px">+ /video</button>
+                <button type="button" class="btn ghost" data-quick-suffix="/stream" style="padding:5px 9px;font-size:11px">+ /stream</button>
+                <button type="button" class="btn ghost" data-quick-suffix="/shot.jpg" style="padding:5px 9px;font-size:11px">+ /shot.jpg</button>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
+                <button type="button" class="btn blue-btn" id="btnTestPcStreamUrl">🩺 Kiểm tra luồng</button>
+                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
+              </div>
+
+              <div class="metric-foot" id="pcStreamStatusText" style="margin-top:8px;color:#cfe4d5">Chưa kết nối luồng từ máy tính</div>
+              <div class="metric-foot" id="pcStreamHintText" style="margin-top:4px;color:var(--muted)">Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nếu dùng HTTPS web mà link cam là HTTP, hãy bật Mixed Content hoặc mở qua local/HTTP.</div>
             </div>
           </div>
 
@@ -3301,6 +3430,26 @@ window.deletePersonalNote = async function(index) {
   await syncKVToSupabase('personal_notes', personalNotes);
 };
 
+document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', async () => {
+  if (!personalNotes.length) { notify('Không có ghi chú cá nhân nào để xóa.'); return; }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ ghi chú cá nhân không?')) return;
+  personalNotes = [];
+  localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
+  renderPersonalNotes();
+  notify('Đã xóa toàn bộ ghi chú cá nhân!');
+  await syncKVToSupabase('personal_notes', personalNotes);
+});
+
+document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
+  if (!weeklyTasks.length) { notify('Không có đầu việc nào trong tuần để xóa.'); return; }
+  if (!confirm('Bạn có chắc muốn xóa toàn bộ đầu việc theo dõi tuần không?')) return;
+  weeklyTasks = [];
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  notify('Đã xóa toàn bộ đầu việc tuần!');
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+});
+
 document.getElementById('btnAddPersonalNote').addEventListener('click', async () => {
   const title = document.getElementById('pNoteTitle').value.trim() || 'Ghi chú vườn';
   const tag = document.getElementById('pNoteTag').value;
@@ -4000,12 +4149,28 @@ initSupabaseConnection(true);
     const items = dailySeries.slice(-7);
     const maxVal = Math.max(...items.map(d => Number(d[metric] ?? 0)), 1);
     const unit = metric === 'water' ? 'L' : metric === 'temp' ? '°C' : '%';
+    const fmtMetric = (v) => `${Number(v || 0).toFixed(metric === 'water' ? 1 : 0)}${unit}`;
+
     stage.innerHTML = items.map((d, i) => {
       const v = Number(d[metric] ?? 0);
       const pct = Math.max(8, Math.round((v / maxVal) * 100));
       const todayClass = d.isToday || i === items.length - 1 ? ' is-today' : '';
-      return `<div class="dbar-group"><div class="dbar-val">${v.toFixed(metric === 'water' ? 1 : 0)}${unit}</div><div class="dbar-col-wrap"><div class="dbar-col${todayClass}" style="height:${pct}%"></div></div><div class="dbar-day${todayClass}">${escapeHtml(d.label)}</div></div>`;
+      return `<div class="dbar-group"><div class="dbar-val">${fmtMetric(v)}</div><div class="dbar-col-wrap"><div class="dbar-col${todayClass}" style="height:${pct}%"></div></div><div class="dbar-day${todayClass}">${escapeHtml(d.label)}</div></div>`;
     }).join('');
+
+    const n = items.length;
+    const todayV = n >= 1 ? Number(items[n - 1][metric] ?? 0) : 0;
+    const yestV  = n >= 2 ? Number(items[n - 2][metric] ?? 0) : 0;
+    const prev2V = n >= 3 ? Number(items[n - 3][metric] ?? 0) : 0;
+    const diff = todayV - yestV;
+    const sign = diff > 0 ? '+' : '';
+
+    const cmpT = document.getElementById('cmpTodayVal');
+    const cmpY = document.getElementById('cmpYesterdayVal');
+    const cmpB = document.getElementById('cmpBeforeVal');
+    if (cmpT) cmpT.textContent = fmtMetric(todayV);
+    if (cmpY) cmpY.textContent = fmtMetric(yestV);
+    if (cmpB) cmpB.textContent = `${fmtMetric(prev2V)} (${sign}${diff.toFixed(metric === 'water' ? 1 : 0)}${unit})`;
   }
 
   function updateSingleRing(plantId, arr, colorHex) {
@@ -4014,12 +4179,14 @@ initSupabaseConnection(true);
     const pct = Math.max(0, Math.min(100, Number(latest.score || 0)));
     const circleEl = document.getElementById('ringCircle' + plantId);
     const scoreEl = document.getElementById('ringScore' + plantId);
+    const stEl = document.getElementById('ringStatus' + plantId);
     const pillsEl = document.getElementById('weekPills' + plantId);
     if (circleEl) {
       circleEl.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
       circleEl.style.stroke = colorHex;
     }
     if (scoreEl) scoreEl.textContent = `${pct}%`;
+    if (stEl) stEl.textContent = pct >= 60 ? 'Ổn định' : pct >= 35 ? 'Theo dõi' : 'Đất khô';
     if (pillsEl) {
       pillsEl.innerHTML = arr.map((w, idx) => `<span class="w-pill${idx === arr.length - 1 ? ' newest' : ''}">${escapeHtml(w.weekLabel)}: ${w.score}%</span>`).join('');
     }
@@ -4107,36 +4274,95 @@ initSupabaseConnection(true);
       renderDetail();
     }));
 
+    const canvas = panel.querySelector('.iii-a-canvas');
+    if (canvas && canvas.getContext) {
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+      (function draw3d() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const secObj = IIIA_DATA[state.sec] || IIIA_DATA.I;
+        const accent = secObj.accent || '#79d99a';
+        const cx = w / 2;
+        const cy = h / 2 + 6;
+        const rot = t * 0.018 + state.step * 0.7;
+        const rx = 105;
+        const ry = 38;
+
+        ctx.strokeStyle = 'rgba(157,179,163,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const nodes = 5;
+        for (let i = 0; i < nodes; i++) {
+          const ang = rot + (i * Math.PI * 2) / nodes;
+          const x = cx + Math.cos(ang) * rx;
+          const y = cy + Math.sin(ang) * ry;
+          const depth = (Math.sin(ang) + 1) / 2;
+          const r = 6 + depth * 6;
+          const active = i === state.step;
+
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = active ? accent : `rgba(121,217,154,${0.25 + depth * 0.5})`;
+          ctx.fill();
+          if (active) {
+            ctx.strokeStyle = '#eef7ef';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = accent;
+        ctx.font = 'bold 13px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${secObj.title} · Bước ${state.step + 1}/5`, cx, 24);
+        t += 1;
+        requestAnimationFrame(draw3d);
+      })();
+    }
+
     renderDetail();
   });
 })();
 </script>
 
+
+
 <script>
 // ================= CẦU NỐI LUỒNG CAMERA TỪ MÁY TÍNH SANG ĐIỆN THOẠI =================
 (function initPcCameraStreamBridge() {
-  const STREAM_KEY = 'farmcare_pc_cam_stream_v1';
+  const STREAM_KEY = 'farmcare_pc_cam_stream_v2';
   const viewport = document.getElementById('usbCamViewport');
   const inputEl = document.getElementById('pcStreamUrlInput');
   const btnApply = document.getElementById('btnApplyPcStreamUrl');
+  const btnTest = document.getElementById('btnTestPcStreamUrl');
   const btnStop = document.getElementById('btnStopPcStreamUrl');
+  const btnAutoIp = document.getElementById('btnAutoFillLanIp');
   const statusEl = document.getElementById('pcStreamStatusText');
+  const hintEl = document.getElementById('pcStreamHintText');
+  const badgeEl = document.getElementById('bridgeHealthBadge');
   const offlineMsg = document.getElementById('usbCamOfflineMsg');
   const usbVideo = document.getElementById('usbCamVideo');
 
-  document.getElementById('btnSubtabHistory')?.addEventListener('click', () => {
-    document.getElementById('btnSubtabHistory')?.classList.add('active');
-    document.getElementById('btnSubtabAssign')?.classList.remove('active');
-    document.getElementById('subtabUsbHistory').style.display = 'block';
-    document.getElementById('subtabUsbAssign').style.display = 'none';
-  });
-  document.getElementById('btnSubtabAssign')?.addEventListener('click', () => {
-    document.getElementById('btnSubtabAssign')?.classList.add('active');
-    document.getElementById('btnSubtabHistory')?.classList.remove('active');
-    document.getElementById('subtabUsbHistory').style.display = 'none';
-    document.getElementById('subtabUsbAssign').style.display = 'block';
-    if (typeof refreshIndependentCameraSelects === 'function') refreshIndependentCameraSelects();
-  });
+  function setSubtab(tab) {
+    const isHistory = tab === 'history';
+    document.getElementById('btnSubtabHistory')?.classList.toggle('active', isHistory);
+    document.getElementById('btnSubtabAssign')?.classList.toggle('active', !isHistory);
+    const pHist = document.getElementById('subtabUsbHistory');
+    const pAssign = document.getElementById('subtabUsbAssign');
+    if (pHist) pHist.style.display = isHistory ? 'block' : 'none';
+    if (pAssign) pAssign.style.display = isHistory ? 'none' : 'block';
+    if (!isHistory && typeof refreshIndependentCameraSelects === 'function') {
+      refreshIndependentCameraSelects();
+    }
+  }
+
+  document.getElementById('btnSubtabHistory')?.addEventListener('click', () => setSubtab('history'));
+  document.getElementById('btnSubtabAssign')?.addEventListener('click', () => setSubtab('assign'));
 
   if (!viewport || !inputEl) return;
 
@@ -4149,14 +4375,48 @@ initSupabaseConnection(true);
     viewport.insertBefore(streamImg, viewport.firstChild);
   }
 
-  let pcStreamState = JSON.parse(localStorage.getItem(STREAM_KEY) || 'null') || {
+  let pcStreamState = JSON.parse(localStorage.getItem(STREAM_KEY) || localStorage.getItem('farmcare_pc_cam_stream_v1') || 'null') || {
     url: '',
     active: false,
     updatedAt: 0
   };
 
-  function renderPcStream() {
-    const url = (pcStreamState.url || '').trim();
+  let reconnectTimer = null;
+  let retryCount = 0;
+
+  function normalizeStreamUrl(raw) {
+    let u = (raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) {
+      if (/^\d{1,3}(\.\d{1,3}){3}(:\d+)?(\/.*)?$/.test(u)) {
+        u = 'http://' + u;
+      }
+    }
+    return u;
+  }
+
+  function setBridgeBadge(text, cls = 'pill info') {
+    if (!badgeEl) return;
+    badgeEl.textContent = text;
+    badgeEl.className = cls;
+  }
+
+  function checkMixedContentWarning(url) {
+    if (!hintEl) return;
+    if (window.location.protocol === 'https:' && url.startsWith('http://')) {
+      hintEl.innerHTML = '⚠️ Trang đang chạy <b>HTTPS</b> nhưng link camera là <b>HTTP</b>: một số trình duyệt trên điện thoại có thể chặn luồng HTTP. Nếu bị chặn, hãy mở trang qua địa chỉ <code>http://...</code> cùng mạng LAN hoặc dùng link <code>https://</code>.';
+      hintEl.style.color = 'var(--yellow)';
+    } else {
+      hintEl.textContent = 'Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nhấp đúp khung hình để cắt vùng như avatar.';
+      hintEl.style.color = 'var(--muted)';
+    }
+  }
+
+  function renderPcStream(forceRefreshSrc = true) {
+    clearTimeout(reconnectTimer);
+    const url = normalizeStreamUrl(pcStreamState.url || '');
+    checkMixedContentWarning(url);
+
     if (pcStreamState.active && url) {
       if (usbVideo) usbVideo.style.display = 'none';
       if (offlineMsg) offlineMsg.style.display = 'none';
@@ -4164,8 +4424,11 @@ initSupabaseConnection(true);
       if (typeof computeAvatarCropTransform === 'function' && typeof camConfigState !== 'undefined') {
         streamImg.style.transform = computeAvatarCropTransform(camConfigState.USB || {});
       }
-      const sep = url.includes('?') ? '&' : '?';
-      streamImg.src = `${url}${sep}t=${Date.now()}`;
+      if (forceRefreshSrc || !streamImg.getAttribute('src')) {
+        const sep = url.includes('?') ? '&' : '?';
+        streamImg.src = `${url}${sep}_cb=${Date.now()}`;
+      }
+      setBridgeBadge('Trạng thái: Đang phát', 'pill');
       if (statusEl) statusEl.textContent = `Đang phát luồng từ máy tính: ${url}`;
     } else {
       streamImg.style.display = 'none';
@@ -4174,35 +4437,136 @@ initSupabaseConnection(true);
       if (offlineMsg && (!usbVideo || !usbVideo.srcObject)) {
         offlineMsg.style.display = 'block';
       }
+      setBridgeBadge('Trạng thái: Chờ luồng', 'pill info');
       if (statusEl) statusEl.textContent = 'Chưa kết nối luồng từ máy tính';
     }
   }
 
+  streamImg.addEventListener('load', () => {
+    if (!pcStreamState.active) return;
+    retryCount = 0;
+    setBridgeBadge('Trạng thái: Luồng ổn định', 'pill');
+  });
+
+  streamImg.addEventListener('error', () => {
+    if (!pcStreamState.active) return;
+    retryCount += 1;
+    setBridgeBadge(`Đang thử lại (${retryCount})...`, 'pill warn');
+    if (statusEl) {
+      statusEl.textContent = `Luồng tạm ngắt hoặc sai địa chỉ (${normalizeStreamUrl(pcStreamState.url)}). Đang tự kết nối lại...`;
+    }
+    const delay = Math.min(8000, 1500 * retryCount);
+    reconnectTimer = setTimeout(() => {
+      if (pcStreamState.active) renderPcStream(true);
+    }, delay);
+  });
+
   async function saveAndSyncStream(activeState) {
+    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
+    inputEl.value = cleanUrl;
+    retryCount = 0;
     pcStreamState = {
-      url: (inputEl.value || '').trim(),
-      active: Boolean(activeState && (inputEl.value || '').trim()),
+      url: cleanUrl,
+      active: Boolean(activeState && cleanUrl),
       updatedAt: Date.now()
     };
-    localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
-    renderPcStream();
+    try {
+      localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
+      localStorage.setItem('farmcare_pc_cam_stream_v1', JSON.stringify(pcStreamState));
+    } catch (e) {}
+    renderPcStream(true);
     if (typeof syncKVToSupabase === 'function') {
       await syncKVToSupabase('pc_cam_stream_sync', pcStreamState);
     }
   }
 
   btnApply?.addEventListener('click', async () => {
-    if (!(inputEl.value || '').trim()) {
+    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
+    if (!cleanUrl) {
       if (typeof notify === 'function') notify('Hãy nhập link luồng camera máy tính, vd: http://192.168.1.25:8080/video');
       return;
     }
     await saveAndSyncStream(true);
-    if (typeof notify === 'function') notify('Đã bật luồng camera máy tính & đồng bộ sang điện thoại!');
+    if (typeof notify === 'function') notify('Đã bật cầu nối camera & đồng bộ sang điện thoại!');
+  });
+
+  btnTest?.addEventListener('click', () => {
+    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
+    if (!cleanUrl) {
+      if (typeof notify === 'function') notify('Nhập link camera trước khi kiểm tra.');
+      return;
+    }
+    inputEl.value = cleanUrl;
+    checkMixedContentWarning(cleanUrl);
+    const probe = new Image();
+    setBridgeBadge('Đang kiểm tra...', 'pill info');
+    if (statusEl) statusEl.textContent = `Đang kiểm tra kết nối tới ${cleanUrl}...`;
+    const timeout = setTimeout(() => {
+      probe.src = '';
+      setBridgeBadge('Hết thời gian chờ', 'pill warn');
+      if (statusEl) statusEl.textContent = `Không phản hồi sau 5s. Kiểm tra lại IP, cổng (vd: :8080) và mạng Wi-Fi.`;
+    }, 5000);
+    probe.onload = () => {
+      clearTimeout(timeout);
+      setBridgeBadge('Luồng khả dụng ✓', 'pill');
+      if (statusEl) statusEl.textContent = `Kiểm tra thành công! Luồng ${cleanUrl} đang hoạt động.`;
+      if (typeof notify === 'function') notify('Luồng camera phản hồi tốt!');
+    };
+    probe.onerror = () => {
+      clearTimeout(timeout);
+      setBridgeBadge('Không mở được luồng', 'pill warn');
+      if (statusEl) statusEl.textContent = `Không tải được ảnh/luồng từ ${cleanUrl}. Kiểm tra máy chủ camera trên máy tính đã chạy chưa.`;
+      if (typeof notify === 'function') notify('Không mở được luồng — kiểm tra IP/cổng hoặc Wi-Fi');
+    };
+    const sep = cleanUrl.includes('?') ? '&' : '?';
+    probe.src = `${cleanUrl}${sep}_probe=${Date.now()}`;
   });
 
   btnStop?.addEventListener('click', async () => {
     await saveAndSyncStream(false);
-    if (typeof notify === 'function') notify('Đã tắt luồng camera từ máy tính.');
+    if (typeof notify === 'function') notify('Đã tắt cầu nối luồng camera từ máy tính.');
+  });
+
+  document.querySelectorAll('[data-quick-suffix]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const suffix = btn.getAttribute('data-quick-suffix') || '';
+      let base = normalizeStreamUrl(inputEl.value || 'http://192.168.1.100:8080');
+      base = base.replace(/\/(video|stream|shot\.jpg|mjpeg)$/i, '').replace(/\/+$/, '');
+      inputEl.value = base + suffix;
+      checkMixedContentWarning(inputEl.value);
+    });
+  });
+
+  btnAutoIp?.addEventListener('click', async () => {
+    let detectedIp = '';
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(window.location.hostname)) {
+      detectedIp = window.location.hostname;
+    } else if (window.RTCPeerConnection) {
+      try {
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        pc.createDataChannel('');
+        const offer = await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        await new Promise((resolve) => {
+          setTimeout(resolve, 600);
+          pc.onicecandidate = (ev) => {
+            if (!ev || !ev.candidate || !ev.candidate.candidate) return;
+            const m = ev.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
+            if (m && !m[1].startsWith('127.')) {
+              detectedIp = m[1];
+              resolve();
+            }
+          };
+        });
+        pc.close();
+      } catch (e) {}
+    }
+    const ipToUse = detectedIp || '192.168.1.25';
+    inputEl.value = `http://${ipToUse}:8080/video`;
+    checkMixedContentWarning(inputEl.value);
+    if (typeof notify === 'function') {
+      notify(detectedIp ? `Đã tự điền IP ${detectedIp}:8080/video` : 'Đã điền mẫu IP LAN — hãy sửa đúng IP máy tính của bạn');
+    }
   });
 
   if (typeof applyStoreRowsToUI === 'function') {
@@ -4211,20 +4575,24 @@ initSupabaseConnection(true);
       _prevApply(rows);
       const found = (rows || []).find(r => r.key === 'pc_cam_stream_sync');
       if (found?.value && (found.value.updatedAt || 0) >= (pcStreamState.updatedAt || 0)) {
+        const prevUrl = pcStreamState.url;
+        const prevActive = pcStreamState.active;
         pcStreamState = found.value;
-        localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
+        try {
+          localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
+          localStorage.setItem('farmcare_pc_cam_stream_v1', JSON.stringify(pcStreamState));
+        } catch (e) {}
         if (inputEl && document.activeElement !== inputEl) {
           inputEl.value = pcStreamState.url || '';
         }
-        renderPcStream();
+        renderPcStream(prevUrl !== pcStreamState.url || prevActive !== pcStreamState.active);
       }
     };
   }
 
   if (inputEl) inputEl.value = pcStreamState.url || '';
-  renderPcStream();
+  renderPcStream(true);
 })();
 </script>
-
 </body>
 </html>
