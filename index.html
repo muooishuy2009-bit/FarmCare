@@ -905,13 +905,15 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <div class="quick-tab-switch" role="tablist">
+            <button type="button" class="qtab-btn active" id="btnSubtabHistory">📸 Lịch sử 12h &amp; 30 ngày</button>
+            <button type="button" class="qtab-btn" id="btnSubtabAssign">🎛️ Gán Webcam Cây 1 / Cây 2</button>
           </div>
           <span class="pill" id="auto12hBadge">Auto 12h: Đang tắt</span>
         </div>
       </div>
 
       <!-- SUB-TAB A: GIÁM SÁT USB & LỊCH SỬ 12H / 30 NGÀY -->
-      <div id="usbSubpanelHistory">
+      <div id="subtabUsbHistory">
         <div class="grid usb-cam-grid">
           <!-- CỘT TRÁI: WEBCAM USB & ĐIỀU KHIỂN AUTO 12H -->
           <div>
@@ -970,6 +972,17 @@
 
             <div class="metric-foot" style="margin-top:8px" id="usbCamStatusNote">
             </div>
+            <div id="pcStreamBridgeBox" style="margin-top:12px;padding:12px;background:#0e1d15;border:1px solid #2b4938;border-radius:14px">
+              <label style="color:var(--green);font-weight:700">
+                📡 Link luồng Camera từ Máy Tính (để Điện Thoại xem trực tiếp)
+                <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
+              </label>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
+                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
+                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
+                <span class="metric-foot" id="pcStreamStatusText">Chưa kết nối luồng từ máy tính</span>
+              </div>
+            </div>
           </div>
 
           <!-- CỘT PHẢI: LỊCH SỬ CÂY TRỒNG 30 NGÀY (XÓA 1 THÊM 1 + DÒNG LOG XÓA + HỎI AI THEO NGÀY) -->
@@ -993,7 +1006,7 @@
       </div>
 
       <!-- SUB-TAB B: GÁN WEBCAM USB ĐỘC LẬP CHO CÂY 1 VÀ CÂY 2 + ĐỒNG BỘ ĐIỆN THOẠI -->
-      <div id="usbSubpanelAssign" style="display:none">
+      <div id="subtabUsbAssign" style="display:none">
         <div class="panel-box" style="background:#0e1d15;margin-top:4px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <div>
@@ -4098,5 +4111,120 @@ initSupabaseConnection(true);
   });
 })();
 </script>
+
+<script>
+// ================= CẦU NỐI LUỒNG CAMERA TỪ MÁY TÍNH SANG ĐIỆN THOẠI =================
+(function initPcCameraStreamBridge() {
+  const STREAM_KEY = 'farmcare_pc_cam_stream_v1';
+  const viewport = document.getElementById('usbCamViewport');
+  const inputEl = document.getElementById('pcStreamUrlInput');
+  const btnApply = document.getElementById('btnApplyPcStreamUrl');
+  const btnStop = document.getElementById('btnStopPcStreamUrl');
+  const statusEl = document.getElementById('pcStreamStatusText');
+  const offlineMsg = document.getElementById('usbCamOfflineMsg');
+  const usbVideo = document.getElementById('usbCamVideo');
+
+  document.getElementById('btnSubtabHistory')?.addEventListener('click', () => {
+    document.getElementById('btnSubtabHistory')?.classList.add('active');
+    document.getElementById('btnSubtabAssign')?.classList.remove('active');
+    document.getElementById('subtabUsbHistory').style.display = 'block';
+    document.getElementById('subtabUsbAssign').style.display = 'none';
+  });
+  document.getElementById('btnSubtabAssign')?.addEventListener('click', () => {
+    document.getElementById('btnSubtabAssign')?.classList.add('active');
+    document.getElementById('btnSubtabHistory')?.classList.remove('active');
+    document.getElementById('subtabUsbHistory').style.display = 'none';
+    document.getElementById('subtabUsbAssign').style.display = 'block';
+    if (typeof refreshIndependentCameraSelects === 'function') refreshIndependentCameraSelects();
+  });
+
+  if (!viewport || !inputEl) return;
+
+  let streamImg = document.getElementById('pcRemoteStreamImg');
+  if (!streamImg) {
+    streamImg = document.createElement('img');
+    streamImg.id = 'pcRemoteStreamImg';
+    streamImg.alt = 'Luồng camera trực tiếp từ máy tính';
+    streamImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:none;transform-origin:0 0;transition:transform .12s ease-out';
+    viewport.insertBefore(streamImg, viewport.firstChild);
+  }
+
+  let pcStreamState = JSON.parse(localStorage.getItem(STREAM_KEY) || 'null') || {
+    url: '',
+    active: false,
+    updatedAt: 0
+  };
+
+  function renderPcStream() {
+    const url = (pcStreamState.url || '').trim();
+    if (pcStreamState.active && url) {
+      if (usbVideo) usbVideo.style.display = 'none';
+      if (offlineMsg) offlineMsg.style.display = 'none';
+      streamImg.style.display = 'block';
+      if (typeof computeAvatarCropTransform === 'function' && typeof camConfigState !== 'undefined') {
+        streamImg.style.transform = computeAvatarCropTransform(camConfigState.USB || {});
+      }
+      const sep = url.includes('?') ? '&' : '?';
+      streamImg.src = `${url}${sep}t=${Date.now()}`;
+      if (statusEl) statusEl.textContent = `Đang phát luồng từ máy tính: ${url}`;
+    } else {
+      streamImg.style.display = 'none';
+      streamImg.removeAttribute('src');
+      if (usbVideo) usbVideo.style.display = 'block';
+      if (offlineMsg && (!usbVideo || !usbVideo.srcObject)) {
+        offlineMsg.style.display = 'block';
+      }
+      if (statusEl) statusEl.textContent = 'Chưa kết nối luồng từ máy tính';
+    }
+  }
+
+  async function saveAndSyncStream(activeState) {
+    pcStreamState = {
+      url: (inputEl.value || '').trim(),
+      active: Boolean(activeState && (inputEl.value || '').trim()),
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
+    renderPcStream();
+    if (typeof syncKVToSupabase === 'function') {
+      await syncKVToSupabase('pc_cam_stream_sync', pcStreamState);
+    }
+  }
+
+  btnApply?.addEventListener('click', async () => {
+    if (!(inputEl.value || '').trim()) {
+      if (typeof notify === 'function') notify('Hãy nhập link luồng camera máy tính, vd: http://192.168.1.25:8080/video');
+      return;
+    }
+    await saveAndSyncStream(true);
+    if (typeof notify === 'function') notify('Đã bật luồng camera máy tính & đồng bộ sang điện thoại!');
+  });
+
+  btnStop?.addEventListener('click', async () => {
+    await saveAndSyncStream(false);
+    if (typeof notify === 'function') notify('Đã tắt luồng camera từ máy tính.');
+  });
+
+  if (typeof applyStoreRowsToUI === 'function') {
+    const _prevApply = applyStoreRowsToUI;
+    applyStoreRowsToUI = function(rows) {
+      _prevApply(rows);
+      const found = (rows || []).find(r => r.key === 'pc_cam_stream_sync');
+      if (found?.value && (found.value.updatedAt || 0) >= (pcStreamState.updatedAt || 0)) {
+        pcStreamState = found.value;
+        localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
+        if (inputEl && document.activeElement !== inputEl) {
+          inputEl.value = pcStreamState.url || '';
+        }
+        renderPcStream();
+      }
+    };
+  }
+
+  if (inputEl) inputEl.value = pcStreamState.url || '';
+  renderPcStream();
+})();
+</script>
+
 </body>
 </html>
