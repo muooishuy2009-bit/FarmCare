@@ -139,15 +139,18 @@
       border:1.5px solid #325440;display:flex;flex-direction:column;align-items:center;justify-content:center;
       margin-bottom:12px;box-shadow:inset 0 0 28px #0008;cursor:pointer;user-select:none;touch-action:none
     }
-    .plant-camera-frame video{
-      width:100%;height:100%;object-fit:cover;display:block;
+    .plant-camera-frame video,
+    .plant-camera-frame img.remote-feed{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
       transform-origin:0 0;transition:transform .12s ease-out
     }
-    .plant-camera-placeholder{text-align:center;padding:14px;color:var(--muted)}
+    .plant-camera-frame img.remote-feed{z-index:1}
+    .plant-camera-frame video{z-index:2}
+    .plant-camera-placeholder{text-align:center;padding:14px;color:var(--muted);position:relative;z-index:3}
     .plant-camera-placeholder .big-emoji{font-size:48px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px #0006)}
     .plant-camera-placeholder span{font-size:12px}
     .cam-badge-top{
-      position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:4
+      position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:5
     }
     .cam-tag{
       background:#0b1712d9;backdrop-filter:blur(6px);border:1px solid #385c47;color:#eef7ef;
@@ -156,13 +159,13 @@
     }
     .cam-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
     .cam-angle-tag{
-      position:absolute;bottom:10px;left:10px;z-index:4;
+      position:absolute;bottom:10px;left:10px;z-index:5;
       background:#0b1712d9;backdrop-filter:blur(6px);border:1px solid #385c47;color:#cfe4d5;
       font-size:10.5px;padding:5px 10px;border-radius:9px;pointer-events:none;
       max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
     }
     .cam-upload-overlay{
-      position:absolute;bottom:10px;right:10px;z-index:4;background:#0e2017e6;backdrop-filter:blur(6px);
+      position:absolute;bottom:10px;right:10px;z-index:5;background:#0e2017e6;backdrop-filter:blur(6px);
       border:1px solid var(--green2);color:var(--green);padding:6px 11px;border-radius:10px;
       font-size:11.5px;font-weight:650;cursor:pointer;transition:.2s
     }
@@ -170,7 +173,7 @@
 
     /* Khung cắt kéo thả kiểu làm avatar khi nhấn đúp */
     .avatar-crop-layer{
-      display:none;position:absolute;inset:0;z-index:12;background:rgba(4,10,7,.52)
+      display:none;position:absolute;inset:0;z-index:15;background:rgba(4,10,7,.52)
     }
     .avatar-crop-layer.active{display:block}
     .avatar-crop-box{
@@ -233,22 +236,26 @@
     .usb-cam-grid{grid-template-columns:1.15fr 1fr;align-items:start}
     @media(max-width:1020px){.usb-cam-grid{grid-template-columns:1fr}}
     .usb-viewport{
-      position:relative;width:100%;height:310px;border-radius:16px;overflow:hidden;
+      position:relative;width:100%;height:285px;border-radius:16px;overflow:hidden;
       background:#07110c;border:1.5px solid #355a45;cursor:pointer;user-select:none;
       display:flex;align-items:center;justify-content:center;touch-action:none
     }
-    .usb-viewport video{
-      width:100%;height:100%;object-fit:cover;display:block;
+    .usb-viewport video,
+    .usb-viewport img.remote-feed{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;
       transform-origin:0 0;transition:transform .12s ease-out
     }
+    .usb-viewport img.remote-feed{z-index:1}
+    .usb-viewport video{z-index:2}
+    #usbCamOfflineMsg{position:relative;z-index:3}
     .usb-reticle{
-      position:absolute;inset:14px;border:1.5px dashed rgba(121,217,154,.65);border-radius:12px;
-      pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:10px;z-index:4
+      position:absolute;inset:12px;border:1.5px dashed rgba(121,217,154,.65);border-radius:12px;
+      pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:9px;z-index:5
     }
     .usb-reticle-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
     .usb-reticle-hint{
       align-self:center;background:rgba(9,20,14,.82);border:1px solid #395e49;color:#dff5e4;
-      font-size:11px;padding:5px 11px;border-radius:99px;backdrop-filter:blur(5px)
+      font-size:10.5px;padding:4px 10px;border-radius:99px;backdrop-filter:blur(5px)
     }
 
     /* Tab gán Webcam USB độc lập cho Cây 1 & Cây 2 */
@@ -262,19 +269,20 @@
       position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
       background:#07110c;border:1px solid #294635;display:flex;align-items:center;justify-content:center
     }
-    .usb-mini-preview video{width:100%;height:100%;object-fit:cover;display:block;transform-origin:0 0}
+    .usb-mini-preview video,
+    .usb-mini-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform-origin:0 0}
 
     .history-day-card{
-      background:#102018;border:1px solid #284434;border-radius:16px;padding:14px;margin-top:12px
+      background:#102018;border:1px solid #284434;border-radius:14px;padding:12px;margin-top:10px
     }
     .history-photos-row{
-      display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin:10px 0
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:8px 0
     }
     .history-shot{
       background:#0b1711;border:1px solid #233c2e;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px
     }
     .history-shot img{
-      width:100%;height:110px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block
+      width:100%;height:96px;object-fit:cover;border-radius:8px;cursor:zoom-in;display:block
     }
     .history-shot-note{font-size:11.5px;line-height:1.45;color:#d6eadb}
     .history-day-ai-bar{
@@ -419,7 +427,7 @@
       background-size: cover;
       background-position: center;
       overflow: hidden;
-      transition: opacity 0.75s cubic-bezier(.22,1,.36,1), transform 0.75s cubic-bezier(.22,1,.36,1), visibility 0.75s ease;
+      transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1), visibility 0.55s ease;
     }
     #farmcareWelcomeSplash::before {
       content: "";
@@ -443,7 +451,7 @@
       align-items: center;
       gap: 18px;
       max-width: 780px;
-      animation: welcomeEnter 0.9s cubic-bezier(.22,1,.36,1) both;
+      animation: welcomeEnter 0.75s cubic-bezier(.22,1,.36,1) both;
     }
     @keyframes welcomeEnter {
       0% { opacity: 0; transform: translateY(26px) scale(0.96); }
@@ -617,205 +625,33 @@
     .iii-a-slot-card { background: #13261c; border: 1px dashed #3b634b; border-radius: 10px; padding: 8px; text-align: center; font-size: 11px; color: var(--muted); }
     .iii-a-slot-card img { width: 100%; height: 76px; object-fit: cover; border-radius: 7px; display: none; margin-bottom: 5px; cursor: zoom-in; }
 
+    .usb-controls-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media(max-width:520px){ .usb-controls-row { grid-template-columns: 1fr; } }
+
+    #plantHistoryDaysContainer {
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 8px;
+    }
+
     .footer{text-align:center;color:#718b79;font-size:11px;margin:26px 0 8px}
     @media(max-width:1250px){.metrics{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:1080px){
+      .app{padding-left:0}
+      aside{position:static;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}
+      nav{display:flex;overflow-x:auto}
+      .nav-btn{white-space:nowrap}
+      .side-note{display:none}
+    }
     @media(max-width:980px){.plant-grid,.two-col,.climate-grid,.personal-note-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:760px){.app{padding-left:0}aside{position:static;width:100%;height:auto;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line);gap:10px}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap}.side-note{display:none}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style id="farmcareOverflowBorderFix">
-  html, body {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-  }
-  .app, main, section, article, .card, .grid, .panel-box, .sched-card, .usb-assign-card, .history-day-card, .history-photos-row, .history-shot, #pcStreamBridgeBox {
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  .card, .panel-box, .sched-card, .usb-assign-card, .history-day-card, .summary-box, .note-item, .pnote-card, #pcStreamBridgeBox {
-    overflow: hidden !important;
-  }
-  .card > *, .sched-card > *, .usb-assign-card > *, .history-day-card > *, #pcStreamBridgeBox > * {
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  input, select, textarea, button {
-    max-width: 100% !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-  img, video, canvas, iframe, svg {
-    max-width: 100% !important;
-  }
-  .history-shot-note, .metric-foot, .sub, p, h1, h2, h3, h4, span, div {
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-  }
-  .lcd-line, .cam-tag, .cam-angle-tag, .dbar-val, .dbar-day, .pill, .status, .btn {
-    overflow-wrap: normal !important;
-    word-break: normal !important;
-  }
-  @media (max-width: 640px) {
-    #pcStreamBridgeBox > div[style*="grid-template-columns"] {
-      grid-template-columns: 1fr !important;
-    }
-    .plant-actions {
-      grid-template-columns: 1fr !important;
-    }
-  }
-</style>
-<style id="farmcareSplitSidebarFix">
-  /* Thu gọn sidebar sớm hơn khi cửa sổ bị thu hẹp (ví dụ chia đôi màn hình) */
-  @media (max-width: 1080px) {
-    .app {
-      padding-left: 0 !important;
-      width: 100% !important;
-    }
-    aside {
-      position: static !important;
-      width: 100% !important;
-      height: auto !important;
-      padding: 12px 14px !important;
-      border-right: 0 !important;
-      border-bottom: 1px solid var(--line) !important;
-      gap: 10px !important;
-    }
-    nav {
-      display: flex !important;
-      overflow-x: auto !important;
-      gap: 6px !important;
-      padding-bottom: 4px;
-    }
-    .nav-btn {
-      white-space: nowrap !important;
-      flex: 0 0 auto;
-    }
-    .side-note {
-      display: none !important;
-    }
-  }
-
-  /* Đảm bảo lưới lịch tưới & mở đèn tự xếp 1 cột khi không gian hẹp để không bị kẹp chữ / tràn */
-  @media (max-width: 1220px) {
-    .schedule-grid {
-      grid-template-columns: 1fr !important;
-    }
-  }
-  @media (max-width: 900px) {
-    .sched-row {
-      grid-template-columns: 1fr !important;
-    }
-  }
-
-  /* Chống input type="time", number, select đội chiều rộng ngang gây tràn */
-  .sched-card,
-  .sched-row,
-  .sched-row > label,
-  .sched-badge-bar {
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  .sched-row input,
-  .sched-row select,
-  input[type="time"],
-  input[type="number"],
-  input[type="text"] {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  main {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    overflow-x: clip !important;
-  }
-</style>
-<style id="farmcareCompactCamStyle">
-  /* Làm gọn & cân đối 2 cột khu vực Camera Giám Sát & Lịch Sử */
-  #usb-cam-history .usb-cam-grid {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important;
-    gap: 16px !important;
-    align-items: start !important;
-  }
-  @media (max-width: 1024px) {
-    #usb-cam-history .usb-cam-grid {
-      grid-template-columns: 1fr !important;
-    }
-  }
-  #usb-cam-history .usb-viewport {
-    height: 270px !important;
-    border-radius: 14px !important;
-  }
-  #usb-cam-history .usb-reticle {
-    inset: 10px !important;
-    padding: 8px !important;
-  }
-  #usb-cam-history .usb-reticle-hint {
-    font-size: 10.5px !important;
-    padding: 4px 10px !important;
-  }
-  #usb-cam-history .usb-controls-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin-top: 10px;
-  }
-  @media (max-width: 520px) {
-    #usb-cam-history .usb-controls-row {
-      grid-template-columns: 1fr;
-    }
-  }
-  #usb-cam-history .usb-controls-row .btn {
-    width: 100%;
-    text-align: center;
-    padding: 8px 10px;
-    font-size: 11.5px;
-  }
-  #plantHistoryDaysContainer {
-    max-height: 430px !important;
-    overflow-y: auto !important;
-    padding-right: 4px;
-    margin-top: 8px;
-  }
-  #plantHistoryDaysContainer::-webkit-scrollbar {
-    width: 5px;
-  }
-  #plantHistoryDaysContainer::-webkit-scrollbar-thumb {
-    background: #2e523d;
-    border-radius: 99px;
-  }
-  .history-day-card {
-    padding: 12px !important;
-    margin-top: 10px !important;
-    border-radius: 14px !important;
-  }
-  .history-photos-row {
-    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)) !important;
-    gap: 8px !important;
-  }
-  .history-shot img {
-    height: 92px !important;
-  }
-  /* Đảm bảo video / ảnh tự động từ xa hiển thị đúng lớp và rõ nét */
-  #pcRemoteStreamImg,
-  #farmcareAutoRemoteImg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 1;
-  }
-  #usbCamVideo {
-    position: relative;
-    z-index: 2;
-  }
-  #usbCamOfflineMsg {
-    z-index: 3;
-  }
-</style>
 </head>
 <body>
 <!-- MÀN HÌNH CHÀO MỪNG KHI VÀO TRANG -->
@@ -848,16 +684,16 @@
       <button class="nav-btn" data-target="#device-timer-panel"><span class="nav-icon">⏱️</span>Hẹn giờ tưới &amp; đèn</button>
       <button class="nav-btn" data-target="#env-mindmap"><span class="nav-icon">🧠</span>Sơ đồ môi trường</button>
       <button class="nav-btn" data-target="#climate-nt"><span class="nav-icon">☀️</span>Khí hậu Ninh Thuận</button>
-      <button class="nav-btn" data-target="#lcd-panel"><span class="nav-icon">📟</span>LCD I2C & Cảm biến</button>
-      <button class="nav-btn" data-target="#ai-chat"><span class="nav-icon">🤖</span>AI & Camera</button>
-      <button class="nav-btn" data-target="#finance"><span class="nav-icon">💰</span>Doanh thu & NOTE</button>
+      <button class="nav-btn" data-target="#lcd-panel"><span class="nav-icon">📟</span>LCD I2C &amp; Cảm biến</button>
+      <button class="nav-btn" data-target="#ai-chat"><span class="nav-icon">🤖</span>AI &amp; Camera</button>
+      <button class="nav-btn" data-target="#finance"><span class="nav-icon">💰</span>Doanh thu &amp; NOTE</button>
       <button class="nav-btn" data-target="#personal-notes"><span class="nav-icon">📝</span>Ghi chú cá nhân</button>
       <button class="nav-btn" data-target="#weekly-tracker"><span class="nav-icon">📅</span>Theo dõi tuần</button>
       <button class="nav-btn" data-target="#cloud-supabase"><span class="nav-icon">☁️</span>Cloud Supabase &amp; Gemini API</button>
     </nav>
     <div class="side-note">
       <b>✦Smart Farm Khu Vực</b>
-      Nhấn đúp lên khung camera để cắt &amp; phóng to như làm avatar. Gán riêng Webcam cho Cây 1 / Cây 2 và tự đồng bộ điện thoại.
+      Nhấn đúp lên khung camera để cắt &amp; phóng to như làm avatar. Gán riêng Webcam cho Cây 1 / Cây 2 và tự đồng bộ trực tiếp sang điện thoại.
     </div>
   </aside>
 
@@ -956,7 +792,7 @@
     <div class="section-head anim-section" id="plants">
       <div>
         <h2>Vườn cây của tôi (Webcam Độc Lập &amp; Nhấn Đúp Cắt Khung)</h2>
-        <p><b>Nhấp đúp 2 lần</b> lên khung camera từng cây để kéo thả/phóng to thu nhỏ vùng cây y như làm avatar · Tự đồng bộ góc cắt &amp; webcam sang điện thoại.</p>
+        <p><b>Nhấp đúp 2 lần</b> lên khung camera từng cây để kéo thả/phóng to thu nhỏ vùng cây y như làm avatar · Tự đồng bộ góc cắt &amp; luồng camera trực tiếp sang điện thoại.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <div class="quick-tab-switch" role="tablist" aria-label="Chuyển nhanh chế độ camera">
@@ -971,17 +807,17 @@
       <!-- P1 -->
       <article class="card plant-card" data-plant="P1">
         <div class="plant-camera-frame" id="frame-P1" title="Nhấp đúp 2 lần để cắt & phóng to vùng Cây 1 như làm avatar">
+          <img id="remote-view-P1" class="remote-feed" alt="Luồng từ xa Cây 1">
           <div class="cam-badge-top">
             <span class="cam-tag" id="input-badge-P1"><i class="cam-dot"></i> Đầu vào camera: Camera mặc định P1</span>
             <span class="pill" id="state-P1">Ổn định</span>
           </div>
-          <video id="cam-view-P1" autoplay playsinline muted style="display:none"></video>
+          <video id="cam-view-P1" class="local-feed" autoplay playsinline muted></video>
           <div class="plant-camera-placeholder" id="placeholder-P1">
             <span class="big-emoji">🎥</span>
-            <span>Webcam Cây 1 chưa bật · Bấm nút bên dưới hoặc nhấp đúp để cắt vùng</span>
+            <span>Webcam Cây 1 chưa bật · Bấm nút bên dưới hoặc bật trên Máy tính để điện thoại tự thấy</span>
           </div>
 
-          <!-- Lớp khung cắt kéo thả / resize kiểu làm avatar -->
           <div class="avatar-crop-layer" id="crop-layer-P1">
             <div class="avatar-crop-box" id="crop-box-P1">
               <span class="avatar-crop-chip">Kéo khung / Đổi cỡ vùng P1</span>
@@ -993,7 +829,6 @@
           <button type="button" class="cam-upload-overlay" id="btn-cam-P1">🎥 Bật Webcam P1</button>
         </div>
 
-        <!-- Thanh chỉnh crop kiểu avatar hiện ra khi nhấp đúp -->
         <div class="avatar-crop-bar" id="crop-bar-P1">
           <label style="display:flex;align-items:center;gap:6px;margin:0;color:#dcece0;font-size:11.5px">
             🔍 Phóng to/thu nhỏ:
@@ -1031,17 +866,17 @@
       <!-- P2 -->
       <article class="card plant-card" data-plant="P2">
         <div class="plant-camera-frame" id="frame-P2" title="Nhấp đúp 2 lần để cắt & phóng to vùng Cây 2 như làm avatar">
+          <img id="remote-view-P2" class="remote-feed" alt="Luồng từ xa Cây 2">
           <div class="cam-badge-top">
             <span class="cam-tag" id="input-badge-P2"><i class="cam-dot"></i> Đầu vào camera: Camera mặc định P2</span>
             <span class="pill warn" id="state-P2">Cần theo dõi</span>
           </div>
-          <video id="cam-view-P2" autoplay playsinline muted style="display:none"></video>
+          <video id="cam-view-P2" class="local-feed" autoplay playsinline muted></video>
           <div class="plant-camera-placeholder" id="placeholder-P2">
             <span class="big-emoji">🎥</span>
-            <span>Webcam Cây 2 chưa bật · Bấm nút bên dưới hoặc nhấp đúp để cắt vùng</span>
+            <span>Webcam Cây 2 chưa bật · Bấm nút bên dưới hoặc bật trên Máy tính để điện thoại tự thấy</span>
           </div>
 
-          <!-- Lớp khung cắt kéo thả / resize kiểu làm avatar -->
           <div class="avatar-crop-layer" id="crop-layer-P2">
             <div class="avatar-crop-box" id="crop-box-P2">
               <span class="avatar-crop-chip">Kéo khung / Đổi cỡ vùng P2</span>
@@ -1053,7 +888,6 @@
           <button type="button" class="cam-upload-overlay" id="btn-cam-P2">🎥 Bật Webcam P2</button>
         </div>
 
-        <!-- Thanh chỉnh crop kiểu avatar hiện ra khi nhấp đúp -->
         <div class="avatar-crop-bar" id="crop-bar-P2">
           <label style="display:flex;align-items:center;gap:6px;margin:0;color:#dcece0;font-size:11.5px">
             🔍 Phóng to/thu nhỏ:
@@ -1094,7 +928,7 @@
       <div class="panel-title">
         <div>
           <h2>📹 Camera Giám Sát, Gán Cây 1 / Cây 2 &amp; Lịch Sử Cây Trồng (Chu kỳ 12h · Lưu 1 Tháng)</h2>
-          <small>Kiểm tra cây trồng <b>AI THÔNG MINH</b></small>
+          <small>Kiểm tra cây trồng <b>AI THÔNG MINH</b> · Tự truyền luồng trực tiếp từ Máy tính sang Điện thoại</small>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <div class="quick-tab-switch" role="tablist">
@@ -1111,11 +945,12 @@
           <!-- CỘT TRÁI: WEBCAM USB & ĐIỀU KHIỂN AUTO 12H -->
           <div>
             <div class="usb-viewport" id="usbCamViewport" title="Nhấp đúp 2 lần để cắt & phóng to vùng ghi hình như làm avatar">
-              <video id="usbCamVideo" autoplay playsinline muted></video>
-              <div id="usbCamOfflineMsg" style="position:absolute;text-align:center;padding:18px;color:var(--muted)">
-                <div style="font-size:42px;margin-bottom:6px">🎥</div>
-                <strong style="color:var(--text);display:block;margin-bottom:4px">Camera USB chưa bật (chế độ xem từ xa vẫn hoạt động)</strong>
-                <span style="font-size:12px">Trên máy tính cắm webcam USB, bấm <b>Bật Camera USB</b> bên dưới. Nhấp đúp 2 lần vào khung hình để cắt vùng ghi!</span>
+              <img id="remote-view-USB" class="remote-feed" alt="Luồng Camera USB từ xa">
+              <video id="usbCamVideo" class="local-feed" autoplay playsinline muted></video>
+              <div id="usbCamOfflineMsg" style="text-align:center;padding:18px;color:var(--muted)">
+                <div style="font-size:40px;margin-bottom:6px">🎥</div>
+                <strong style="color:var(--text);display:block;margin-bottom:4px">Camera USB đang chờ tín hiệu</strong>
+                <span style="font-size:12px">Bấm <b>Bật Camera USB</b> trên máy tính — điện thoại sẽ tự nhận hình ảnh trực tiếp ngay lập tức!</span>
               </div>
 
               <div class="avatar-crop-layer" id="crop-layer-USB">
@@ -1127,7 +962,7 @@
 
               <div class="usb-reticle">
                 <div class="usb-reticle-top">
-                  <span class="cam-tag" id="usbInputSourceBadge"><i class="cam-dot"></i> Đầu vào camera: <span id="usbAngleLabel">Toàn cảnh (100% · 1.0x)</span></span>
+                  <span class="cam-tag" id="usbInputSourceBadge"><i class="cam-dot"></i> Đầu vào: <span id="usbAngleLabel">Camera USB (100% · 1.0x)</span></span>
                   <span class="pill info" id="usbNextShotTimer">Lần chụp kế: Chưa bật</span>
                 </div>
                 <div class="usb-reticle-hint">🖱️ Nhấp đúp 2 lần vào khung camera để cắt &amp; phóng to vùng ghi hình như avatar</div>
@@ -1168,7 +1003,7 @@
             </div>
           </div>
 
-          <!-- CỘT PHẢI: LỊCH SỬ CÂY TRỒNG 30 NGÀY (XÓA 1 THÊM 1 + DÒNG LOG XÓA + HỎI AI THEO NGÀY) -->
+          <!-- CỘT PHẢI: LỊCH SỬ CÂY TRỒNG 30 NGÀY -->
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <div>
@@ -1183,19 +1018,19 @@
 
             <div id="historyPruneLogBox" class="prune-log-box" style="display:none;margin-top:10px"></div>
 
-            <div id="plantHistoryDaysContainer" style="max-height:470px;overflow-y:auto;padding-right:4px"></div>
+            <div id="plantHistoryDaysContainer"></div>
           </div>
         </div>
       </div>
 
       <!-- SUB-TAB B: GÁN WEBCAM USB ĐỘC LẬP CHO CÂY 1 VÀ CÂY 2 + ĐỒNG BỘ ĐIỆN THOẠI -->
       <div id="subtabUsbAssign" style="display:none">
-        <div class="panel-box" style="background:#0e1d15;margin-top:4px">
+        <div style="background:#0e1d15;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:4px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
             <div>
               <h3 style="margin:0 0 4px;font-size:16px;color:var(--green)">🎛️ Cấu hình độc lập: Cây 1 là Webcam gì? Cây 2 là Webcam gì?</h3>
-              <p class="helper-text" style="margin:0">
-                Khi bạn có đủ tiền mua thêm 1 camera USB nữa, cắm cả 2 vào cổng USB → bấm <b>Quét danh sách Webcam</b> → chọn riêng webcam cho <b>Cây 1</b> và <b>Cây 2</b>. Hai camera sẽ chạy 2 luồng video độc lập và tự đồng bộ tên + vùng cắt sang điện thoại!
+              <p class="metric-foot" style="margin:0">
+                Cắm 1 hoặc 2 webcam USB vào máy tính → bấm <b>Quét danh sách Webcam</b> → chọn riêng webcam cho <b>Cây 1</b> và <b>Cây 2</b>. Hai camera chạy 2 luồng video độc lập và tự đồng bộ tên + vùng cắt + hình ảnh sang điện thoại!
               </p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1223,8 +1058,8 @@
               </label>
               <div class="usb-mini-preview">
                 <span class="cam-tag" id="miniBadge-P1" style="position:absolute;top:8px;left:8px;z-index:3">Đầu vào camera: Chưa chọn</span>
-                <video id="miniVideo-P1" autoplay playsinline muted style="display:none"></video>
-                <span id="miniPlaceholder-P1" class="helper-text">Xem trước luồng độc lập Cây 1</span>
+                <video id="miniVideo-P1" autoplay playsinline muted></video>
+                <span id="miniPlaceholder-P1" class="metric-foot">Xem trước luồng độc lập Cây 1</span>
               </div>
             </div>
 
@@ -1246,8 +1081,8 @@
               </label>
               <div class="usb-mini-preview">
                 <span class="cam-tag" id="miniBadge-P2" style="position:absolute;top:8px;left:8px;z-index:3">Đầu vào camera: Chưa chọn</span>
-                <video id="miniVideo-P2" autoplay playsinline muted style="display:none"></video>
-                <span id="miniPlaceholder-P2" class="helper-text">Xem trước luồng độc lập Cây 2</span>
+                <video id="miniVideo-P2" autoplay playsinline muted></video>
+                <span id="miniPlaceholder-P2" class="metric-foot">Xem trước luồng độc lập Cây 2</span>
               </div>
             </div>
           </div>
@@ -1357,7 +1192,7 @@
       <div class="panel-title">
         <div>
           <h2>Sơ đồ cột &amp; Sơ đồ hình tròn trạng thái 2 cây theo tuần</h2>
-          <small>Gồm 2 sơ đồ riêng biệt: Sơ đồ cột theo ngày và 2 sơ đồ hình tròn theo tuần cho Cây 1 &amp; Cây 2 (mỗi tuần mới tự bỏ tuần cũ nhất và thêm tuần mới luân phiên)</small>
+          <small>Gồm 2 sơ đồ riêng biệt: Sơ đồ cột theo ngày và 2 sơ đồ hình tròn theo tuần cho Cây 1 &amp; Cây 2</small>
         </div>
         <span class="pill info" id="weekCycleBadge">Chu kỳ luân phiên tuần</span>
       </div>
@@ -1436,7 +1271,7 @@
     <section class="card anim-section" id="climate-nt">
       <div class="panel-title">
         <div>
-          <h2>Thông tin khí hậu & Hình ảnh</h2>
+          <h2>Thông tin khí hậu &amp; Hình ảnh</h2>
           <small>Bấm trực tiếp vào hình ảnh Ninh Thuận để mở dữ liệu khí hậu Climate-Data hoặc xem dự báo thời tiết</small>
         </div>
         <span class="pill info">Việt Nam</span>
@@ -1481,13 +1316,13 @@
           <div class="nt-photo-overlay">
             <span class="pill" style="margin-bottom:8px;display:inline-block">↗ Bấm vào ảnh để mở Climate-Data Ninh Thuận</span>
             <h3 style="margin:4px 0;font-size:17px">Ninh Thuận · Vùng khí hậu nhiệt đới khô hạn đặc trưng</h3>
-            <p style="margin:0;font-size:12px;color:#cfe4d5">Biểu đồ nhiệt độ, lượng mưa các tháng trong năm & chỉ số sinh khí hậu tỉnh Ninh Thuận.</p>
+            <p style="margin:0;font-size:12px;color:#cfe4d5">Biểu đồ nhiệt độ, lượng mưa các tháng trong năm &amp; chỉ số sinh khí hậu tỉnh Ninh Thuận.</p>
           </div>
         </a>
 
         <div style="display:flex;flex-direction:column;justify-content:space-between">
           <div>
-            <h3 style="margin:0 0 6px;font-size:15px">Đặc trưng khí hậu & gợi ý canh tác Ninh Thuận</h3>
+            <h3 style="margin:0 0 6px;font-size:15px">Đặc trưng khí hậu &amp; gợi ý canh tác Ninh Thuận</h3>
             <p style="margin:0;font-size:12.5px;color:var(--muted);line-height:1.6">
               Ninh Thuận có số giờ nắng cao nhất cả nước, lượng mưa trung bình thấp (tập trung chủ yếu vào tháng 9–11) và độ bốc hơi lớn. Hệ thống FarmCare tự động kết hợp <b>Cảm biến mưa (GPIO33)</b> và <b>Độ ẩm đất</b> để tiết kiệm nước tưới.
             </p>
@@ -1515,7 +1350,7 @@
     <section class="card anim-section" id="lcd-panel">
       <div class="panel-title">
         <div>
-          <h2>Màn hình LCD I2C & Cảm biến MH/MQ + Mưa</h2>
+          <h2>Màn hình LCD I2C &amp; Cảm biến MH/MQ + Mưa</h2>
           <small>Đồng bộ trực tiếp giữa Web và màn hình LCD I2C trên ESP32</small>
         </div>
         <span class="pill info">LCD I2C (0x27)</span>
@@ -1531,12 +1366,12 @@
           Lựa chọn đo không khí xung quanh (MH/MQ)
           <select id="airMeasureSelect">
             <option value="MH/MQ">Cảm biến MH / MQ (Mức khí %)</option>
-            <option value="KHOI/GAS">Khói & Khí dễ cháy xung quanh</option>
+            <option value="KHOI/GAS">Khói &amp; Khí dễ cháy xung quanh</option>
             <option value="KHONG_KHI">Độ thoáng khí / Môi trường</option>
           </select>
         </label>
 
-        <button class="btn" id="btnLcdEnv">🌡️ LCD: Nhiệt độ & Mưa</button>
+        <button class="btn" id="btnLcdEnv">🌡️ LCD: Nhiệt độ &amp; Mưa</button>
         <button class="btn" id="btnLcdAir">🌫️ LCD: Không khí MH/MQ</button>
         <button class="btn blue-btn" id="btnCyclePlantConn">🔄 Đổi nội dung: <span id="cyclePlantLabel">Cây 1 đã kết nối</span></button>
       </div>
@@ -1585,7 +1420,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
     <section class="card anim-section" id="finance">
       <div class="panel-title">
         <div>
-          <h2>Tính Doanh Thu · Chi Phí · Lợi Nhuận & NOTE</h2>
+          <h2>Tính Doanh Thu · Chi Phí · Lợi Nhuận &amp; NOTE</h2>
           <small>Lưu theo Ngày / Tháng / Năm để AI phân tích lịch sử</small>
         </div>
         <span class="pill">Sổ ghi thông minh</span>
@@ -1599,7 +1434,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
             <label>Giá 1kg (VNĐ/kg) <input type="number" id="pricePerKg" step="100" min="0" value="0"></label>
           </div>
 
-          <h3 style="margin:16px 0 10px;font-size:15px">2. Chi phí (Trừ hao nước, năng lượng & chi phí phụ)</h3>
+          <h3 style="margin:16px 0 10px;font-size:15px">2. Chi phí (Trừ hao nước, năng lượng &amp; chi phí phụ)</h3>
           <div class="grid" style="grid-template-columns:1fr 1fr">
             <label>Tiền nước (VNĐ) <input type="number" id="waterCost" step="100" min="0" value="0"></label>
             <label>Tiền năng lượng / điện (VNĐ) <input type="number" id="energyCost" step="100" min="0" value="0"></label>
@@ -1655,7 +1490,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       <div class="panel-title">
         <div>
           <h2>Ghi chú cá nhân</h2>
-          <small>Sổ tay ghi nhanh công việc chăm sóc, lịch bón phân, lưu ý riêng của bạn (tự lưu trên trình duyệt)</small>
+          <small>Sổ tay ghi nhanh công việc chăm sóc, lịch bón phân, lưu ý riêng của bạn (tự lưu &amp; đồng bộ Cloud)</small>
         </div>
         <span class="pill">Sổ tay riêng</span>
       </div>
@@ -1747,7 +1582,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       <div class="panel-title">
         <div>
           <h2>Cloud Supabase &amp; Gemini API</h2>
-          <small>Đồng bộ dữ liệu đám mây (bao gồm Lịch sử Camera 30 ngày, Vùng Crop Avatar, Webcam Cây 1/2 &amp; Hẹn giờ tưới/đèn) và cấu hình Gemini API Key</small>
+          <small>Đồng bộ dữ liệu thời gian thực giữa Máy tính &amp; Điện thoại (Cảm biến, Bơm/Đèn, Camera trực tiếp, Lịch sử 30 ngày, Vùng Crop &amp; Hẹn giờ)</small>
         </div>
         <span class="pill info" id="cloudPill">Chưa kết nối Cloud</span>
       </div>
@@ -1772,44 +1607,38 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       </div>
 
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-        <button class="btn primary" id="btnConnectSupabase" type="button">☁️ Kết nối & Tải dữ liệu Cloud</button>
+        <button class="btn primary" id="btnConnectSupabase" type="button">☁️ Kết nối &amp; Tải dữ liệu Cloud</button>
         <button class="btn blue-btn" id="btnPushAllSupabase" type="button">⬆️ Đẩy toàn bộ dữ liệu lên Cloud</button>
         <button class="btn warn-btn" id="btnToggleLiveBridge" type="button">⚡ Cầu nối trực tiếp: BẬT</button>
         <button class="btn ghost" id="btnDisconnectSupabase" type="button">✕ Ngắt Cloud</button>
       </div>
-      <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL & Key sẽ tự lưu trên trình duyệt để lần sau mở GitHub Pages tự đồng bộ.</div>
-<div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-                <div>
-                  <strong style="font-size:13.5px;color:var(--green)">📡 Cầu Nối Camera Máy Tính ↔ Điện Thoại (Phiên bản cải tiến)</strong>
-                  <div class="metric-foot">Tự động nhận diện IP máy tính, kiểm tra kết nối luồng, tự kết nối lại khi chập chờn &amp; đồng bộ trực tiếp sang điện thoại</div>
-                </div>
-                <span class="pill info" id="bridgeHealthBadge">Trạng thái: Chờ luồng</span>
-              </div>
+      <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL &amp; Key sẽ tự lưu trên trình duyệt để lần sau mở tự đồng bộ tức thì.</div>
 
-              <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
-                <label style="margin:0;color:#dcece0;font-size:12px">
-                  Link luồng Camera từ Máy Tính (MJPEG / Snapshot / Stream)
-                  <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
-                </label>
-                <button type="button" class="btn ghost" id="btnAutoFillLanIp" style="padding:8px 11px">🌐 Gợi ý IP</button>
-              </div>
+      <div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div>
+            <strong style="font-size:13.5px;color:var(--green)">📡 Cầu Nối Camera Máy Tính ↔ Điện Thoại (Tự Động &amp; Link Trực Tiếp)</strong>
+            <div class="metric-foot">Khi bật Webcam trên máy tính, hình ảnh tự động truyền sang điện thoại qua Cloud Realtime (kể cả khác mạng 4G/Wi-Fi). Hoặc nhập link IP Cam LAN bên dưới.</div>
+          </div>
+          <span class="pill info" id="bridgeHealthBadge">Trạng thái: Sẵn sàng</span>
+        </div>
 
-              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-                <button type="button" class="btn ghost" data-quick-suffix="/video" style="padding:5px 9px;font-size:11px">+ /video</button>
-                <button type="button" class="btn ghost" data-quick-suffix="/stream" style="padding:5px 9px;font-size:11px">+ /stream</button>
-                <button type="button" class="btn ghost" data-quick-suffix="/shot.jpg" style="padding:5px 9px;font-size:11px">+ /shot.jpg</button>
-              </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end">
+          <label style="margin:0;color:#dcece0;font-size:12px">
+            Link luồng IP Camera LAN tùy chọn (nếu dùng phần mềm IP Webcam)
+            <input type="text" id="pcStreamUrlInput" placeholder="Ví dụ: http://192.168.1.25:8080/video">
+          </label>
+          <button type="button" class="btn ghost" id="btnAutoFillLanIp" style="padding:8px 11px">🌐 Gợi ý IP</button>
+        </div>
 
-              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
-                <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát &amp; Đồng bộ sang Điện Thoại</button>
-                <button type="button" class="btn blue-btn" id="btnTestPcStreamUrl">🩺 Kiểm tra luồng</button>
-                <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt luồng mạng</button>
-              </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn primary" id="btnApplyPcStreamUrl">▶ Phát link IP &amp; Đồng bộ</button>
+          <button type="button" class="btn blue-btn" id="btnForcePushFramesNow">⚡ Đẩy hình Webcam ngay</button>
+          <button type="button" class="btn ghost" id="btnStopPcStreamUrl">⏹ Tắt link IP</button>
+        </div>
 
-              <div class="metric-foot" id="pcStreamStatusText" style="margin-top:8px;color:#cfe4d5">Chưa kết nối luồng từ máy tính</div>
-              <div class="metric-foot" id="pcStreamHintText" style="margin-top:4px;color:var(--muted)">Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nếu dùng HTTPS web mà link cam là HTTP, hãy bật Mixed Content hoặc mở qua local/HTTP.</div>
-            </div>
+        <div class="metric-foot" id="pcStreamStatusText" style="margin-top:8px;color:#cfe4d5">Sẵn sàng truyền &amp; nhận luồng camera trực tiếp giữa Máy tính và Điện thoại.</div>
+      </div>
     </section>
 
     <!-- SLIDE HTML GIỚI THIỆU & THÔNG TIN GITHUB -->
@@ -1874,15 +1703,15 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       </div>
     </section>
 
-    <div class="footer">FARMCARE · DIRECT WEB BLUETOOTH · INDEPENDENT DUAL WEBCAM &amp; AVATAR CROP SYNC</div>
+    <div class="footer">FARMCARE · DIRECT WEB BLUETOOTH · FAST REALTIME PC-MOBILE SYNC &amp; DUAL WEBCAM</div>
   </main>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-// ================= HỖ TRỢ NÉN ẢNH NHẸ & XEM ẢNH RÕ TRÊN WEB =================
-function compressImageDataUrl(dataUrl, maxSide = 1280, quality = 0.82) {
+// ================= 1. TIỆN ÍCH NÉN ẢNH & XEM ẢNH =================
+function compressImageDataUrl(dataUrl, maxSide = 960, quality = 0.78) {
   return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => {
@@ -1929,9 +1758,7 @@ function openImageViewer(srcUrl, titleText = 'Xem ảnh') {
     `;
     document.body.appendChild(overlay);
     overlay.addEventListener('click', (e) => {
-      if (e.target === overlay || e.target.id === 'farmcareLightboxClose') {
-        overlay.style.display = 'none';
-      }
+      if (e.target === overlay || e.target.id === 'farmcareLightboxClose') overlay.style.display = 'none';
     });
   }
   document.getElementById('farmcareLightboxTitle').textContent = titleText;
@@ -1939,7 +1766,7 @@ function openImageViewer(srcUrl, titleText = 'Xem ảnh') {
   overlay.style.display = 'flex';
 }
 
-// ================= GIỮ NGUYÊN UUID BLE NHƯ BẢN GỐC =================
+// ================= 2. CẤU TRÚC PHẦN CỨNG BLE ESP32 (GIỮ NGUYÊN) =================
 const SERVICE_UUID = '12345678-1234-1234-1234-1234567890ab';
 const WRITE_UUID   = '12345678-1234-1234-1234-1234567890ac';
 const NOTIFY_UUID  = '12345678-1234-1234-1234-1234567890ad';
@@ -1949,6 +1776,8 @@ let writeChar = null;
 let notifyChar = null;
 let bleBuffer = '';
 let toastTimer;
+
+const DEVICE_INSTANCE_ID = 'dev_' + Math.random().toString(36).slice(2, 9);
 
 const sys = {
   temp: 29.5,
@@ -1974,10 +1803,11 @@ let attachedVerifyDataUrl = null;
 
 function notify(msg) {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
 function fmtVnd(n) {
@@ -1988,25 +1818,29 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 }
 
-// ================= WEB BLUETOOTH =================
+function isBleActuallyConnected() {
+  return Boolean(writeChar && bleDevice && bleDevice.gatt && bleDevice.gatt.connected);
+}
+
 function setConnectionUI(connected) {
   const s = document.getElementById('connectionStatus');
   const btnConn = document.getElementById('connectBtn');
   const btnDisc = document.getElementById('disconnectBtn');
+  if (!s) return;
   if (connected) {
     s.textContent = 'Đã kết nối ESP32';
     s.style.borderColor = '#367c50';
     s.style.background = '#173b28';
     s.style.color = '#9be6a8';
-    btnConn.style.display = 'none';
-    btnDisc.style.display = 'inline-block';
+    if (btnConn) btnConn.style.display = 'none';
+    if (btnDisc) btnDisc.style.display = 'inline-block';
   } else {
     s.textContent = 'Chưa kết nối ESP32';
     s.style.borderColor = '#695632';
     s.style.background = '#302918';
     s.style.color = '#f4d58a';
-    btnConn.style.display = 'inline-block';
-    btnDisc.style.display = 'none';
+    if (btnConn) btnConn.style.display = 'inline-block';
+    if (btnDisc) btnDisc.style.display = 'none';
   }
 }
 
@@ -2016,9 +1850,7 @@ async function connectBLE() {
     return;
   }
   try {
-    if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
-      bleDevice.gatt.disconnect();
-    }
+    if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) bleDevice.gatt.disconnect();
     writeChar = null;
     notifyChar = null;
     bleBuffer = '';
@@ -2051,16 +1883,11 @@ async function connectBLE() {
 }
 
 function disconnectBLE() {
-  if (bleDevice && bleDevice.gatt.connected) {
-    bleDevice.gatt.disconnect();
-  }
+  if (bleDevice && bleDevice.gatt.connected) bleDevice.gatt.disconnect();
 }
 
 async function sendCommand(cmd) {
-  if (!writeChar || !bleDevice?.gatt?.connected) {
-    notify('Chưa kết nối Bluetooth ESP32 (vẫn cập nhật xem trước trên Web).');
-    return false;
-  }
+  if (!isBleActuallyConnected()) return false;
   try {
     const payload = cmd.endsWith('\n') ? cmd : cmd + '\n';
     await writeChar.writeValue(new TextEncoder().encode(payload));
@@ -2078,8 +1905,7 @@ function onBleNotify(event) {
   bleBuffer = lines.pop() || '';
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    if (!line) continue;
-    parseBleLine(line);
+    if (line) parseBleLine(line);
   }
 }
 
@@ -2110,6 +1936,7 @@ function parseBleLine(line) {
   } else if (parts[0] === 'MSG' && parts.length >= 2) {
     notify(parts.slice(1).join(','));
   }
+  if (isBleActuallyConnected()) publishLiveSystemState(false);
 }
 
 function renderEnv() {
@@ -2145,7 +1972,6 @@ function renderPlant(id) {
   }
 }
 
-// ================= LCD I2C =================
 function renderLcdPreview() {
   const l1 = document.getElementById('lcd-line-1');
   const l2 = document.getElementById('lcd-line-2');
@@ -2173,21 +1999,21 @@ document.getElementById('airMeasureSelect').addEventListener('change', async (e)
   sys.lcdMode = 1;
   renderEnv();
   renderLcdPreview();
-  await sendCommand(`AIR_TYPE:${sys.airType}`);
-  await sendCommand('LCD_MODE:1');
+  await dispatchRemoteOrDirectCmd(`AIR_TYPE:${sys.airType}`, null);
+  await dispatchRemoteOrDirectCmd('LCD_MODE:1', null);
 });
 
 document.getElementById('btnLcdEnv').addEventListener('click', async () => {
   sys.lcdMode = 0;
   renderLcdPreview();
-  await sendCommand('LCD_MODE:0');
+  await dispatchRemoteOrDirectCmd('LCD_MODE:0', null);
   notify('LCD chuyển sang: Nhiệt độ & Trạng thái mưa');
 });
 
 document.getElementById('btnLcdAir').addEventListener('click', async () => {
   sys.lcdMode = 1;
   renderLcdPreview();
-  await sendCommand('LCD_MODE:1');
+  await dispatchRemoteOrDirectCmd('LCD_MODE:1', null);
   notify('LCD chuyển sang: Không khí xung quanh (MH/MQ)');
 });
 
@@ -2195,42 +2021,26 @@ document.getElementById('btnCyclePlantConn').addEventListener('click', async () 
   sys.plantConnIdx = (sys.plantConnIdx % 2) + 1;
   sys.lcdMode = 2;
   renderLcdPreview();
-  await sendCommand(`PLANT_CONN:${sys.plantConnIdx}`);
+  await dispatchRemoteOrDirectCmd(`PLANT_CONN:${sys.plantConnIdx}`, null);
   notify(`Đã đổi nội dung: Cây ${sys.plantConnIdx} đã kết nối`);
 });
 
-// ================= CẤU HÌNH WEBCAM ĐỘC LẬP CÂY 1/2 & CẮT KHUNG AVATAR =================
-const CAMERA_SYNC_KEY = 'farmcare_cam_crop_usb_v1';
+// ================= 3. WEBCAM ĐỘC LẬP CÂY 1/2, CẮT AVATAR & TRUYỀN TỪ XA =================
+const CAMERA_SYNC_KEY = 'farmcare_cam_crop_usb_v2';
 
 let camConfigState = JSON.parse(localStorage.getItem(CAMERA_SYNC_KEY) || 'null') || {
-  updatedAt: Date.now(),
+  seq: 1,
   plants: {
-    P1: {
-      deviceId: '',
-      alias: 'Camera mặc định P1',
-      active: false,
-      crop: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 },
-      zoom: 1.0
-    },
-    P2: {
-      deviceId: '',
-      alias: 'Camera mặc định P2',
-      active: false,
-      crop: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 },
-      zoom: 1.0
-    }
+    P1: { deviceId: '', alias: 'Camera mặc định P1', active: false, crop: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }, zoom: 1.0 },
+    P2: { deviceId: '', alias: 'Camera mặc định P2', active: false, crop: { x: 0.08, y: 0.08, w: 0.84, h: 0.84 }, zoom: 1.0 }
   },
-  USB: {
-    deviceId: '',
-    alias: 'Camera USB Tổng Quát',
-    crop: { x: 0.0, y: 0.0, w: 1.0, h: 1.0 },
-    zoom: 1.0
-  }
+  USB: { deviceId: '', alias: 'Camera USB Tổng Quát', active: false, crop: { x: 0.0, y: 0.0, w: 1.0, h: 1.0 }, zoom: 1.0 }
 };
 
 const dedicatedStreams = { P1: null, P2: null, USB: null };
 let sharedFallbackStream = null;
 const cropEditingActive = { P1: false, P2: false, USB: false };
+let detectedCameraList = [];
 
 function computeAvatarCropTransform(cfg) {
   const c = cfg?.crop || { x: 0, y: 0, w: 1, h: 1 };
@@ -2248,40 +2058,57 @@ function computeAvatarCropTransform(cfg) {
 }
 
 function getTargetCfgByKey(key) {
-  if (key === 'USB') return camConfigState.USB;
-  return camConfigState.plants[key];
+  return key === 'USB' ? camConfigState.USB : camConfigState.plants[key];
+}
+
+function updateSlotVisualVisibility(slotKey) {
+  const localVid = document.getElementById(slotKey === 'USB' ? 'usbCamVideo' : `cam-view-${slotKey}`);
+  const remoteImg = document.getElementById(`remote-view-${slotKey}`);
+  const placeholder = document.getElementById(slotKey === 'USB' ? 'usbCamOfflineMsg' : `placeholder-${slotKey}`);
+  const cfg = getTargetCfgByKey(slotKey);
+  const transformStr = computeAvatarCropTransform(cfg);
+
+  const hasLocalStream = Boolean(localVid && localVid.srcObject && localVid.srcObject.active);
+  const hasRemoteImg = Boolean(remoteImg && remoteImg.dataset.hasFrame === '1');
+
+  if (localVid) {
+    localVid.style.display = hasLocalStream ? 'block' : 'none';
+    if (!cropEditingActive[slotKey]) localVid.style.transform = transformStr;
+  }
+  if (remoteImg) {
+    remoteImg.style.display = (!hasLocalStream && hasRemoteImg) ? 'block' : 'none';
+    if (!cropEditingActive[slotKey]) remoteImg.style.transform = transformStr;
+  }
+  if (placeholder) {
+    placeholder.style.display = (!hasLocalStream && !hasRemoteImg) ? 'block' : 'none';
+  }
 }
 
 function applyCropAndInputBadges() {
   ['P1', 'P2'].forEach(id => {
     const pCfg = camConfigState.plants[id];
-    const vid = document.getElementById('cam-view-' + id);
-    const miniVid = document.getElementById('miniVideo-' + id);
     const tag = document.getElementById('angle-tag-' + id);
     const badge = document.getElementById('input-badge-' + id);
     const miniBadge = document.getElementById('miniBadge-' + id);
     const zoomInp = document.getElementById('crop-zoom-' + id);
     const zoomLbl = document.getElementById('crop-zoom-val-' + id);
 
-    const transformStr = computeAvatarCropTransform(pCfg);
-    if (vid && !cropEditingActive[id]) vid.style.transform = transformStr;
-    if (miniVid) miniVid.style.transform = transformStr;
+    updateSlotVisualVisibility(id);
 
     const areaPct = Math.round((pCfg.crop.w || 1) * (pCfg.crop.h || 1) * 100);
     const zVal = Number(pCfg.zoom || 1).toFixed(1);
     if (tag) tag.textContent = `Vùng cắt ${id}: ${areaPct}% · Zoom ${zVal}x`;
-    if (badge) badge.innerHTML = `<i class="cam-dot"></i> Đầu vào camera: ${escapeHtml(pCfg.alias || `Camera ${id}`)}`;
+    if (badge) badge.innerHTML = `<i class="cam-dot"></i> Đầu vào: ${escapeHtml(pCfg.alias || `Camera ${id}`)}`;
     if (miniBadge) miniBadge.textContent = `Đầu vào camera: ${pCfg.alias || `Camera ${id}`}`;
     if (zoomInp) zoomInp.value = pCfg.zoom || 1.0;
     if (zoomLbl) zoomLbl.textContent = `${zVal}x`;
   });
 
   const uCfg = camConfigState.USB;
-  const uVid = document.getElementById('usbCamVideo');
+  updateSlotVisualVisibility('USB');
   const uLbl = document.getElementById('usbAngleLabel');
   const uZoomInp = document.getElementById('crop-zoom-USB');
   const uZoomLbl = document.getElementById('crop-zoom-val-USB');
-  if (uVid && !cropEditingActive.USB) uVid.style.transform = computeAvatarCropTransform(uCfg);
   const uArea = Math.round((uCfg.crop.w || 1) * (uCfg.crop.h || 1) * 100);
   const uZ = Number(uCfg.zoom || 1).toFixed(1);
   if (uLbl) uLbl.textContent = `${uCfg.alias || 'Camera USB'} (${uArea}% · ${uZ}x)`;
@@ -2290,13 +2117,13 @@ function applyCropAndInputBadges() {
 }
 
 async function saveCamConfigAndSync(silent = false) {
+  camConfigState.seq = (Number(camConfigState.seq) || 0) + 1;
   camConfigState.updatedAt = Date.now();
-  try {
-    localStorage.setItem(CAMERA_SYNC_KEY, JSON.stringify(camConfigState));
-  } catch (e) {}
+  try { localStorage.setItem(CAMERA_SYNC_KEY, JSON.stringify(camConfigState)); } catch (e) {}
   applyCropAndInputBadges();
+  broadcastFastEvent('cam_cfg', camConfigState);
   await syncKVToSupabase('camera_crop_usb_sync', camConfigState);
-  if (!silent) notify('Đã lưu vùng cắt & cấu hình camera (đồng bộ sang điện thoại)!');
+  if (!silent) notify('Đã lưu & đồng bộ cấu hình camera sang điện thoại!');
 }
 
 function positionCropBoxFromState(key) {
@@ -2316,10 +2143,11 @@ window.openAvatarCrop = function(key) {
   cropEditingActive[key] = true;
   const layer = document.getElementById('crop-layer-' + key);
   const bar = document.getElementById('crop-bar-' + key);
-  const vidMap = { P1: 'cam-view-P1', P2: 'cam-view-P2', USB: 'usbCamVideo' };
-  const vid = document.getElementById(vidMap[key]);
+  const vid = document.getElementById(key === 'USB' ? 'usbCamVideo' : `cam-view-${key}`);
+  const rImg = document.getElementById(`remote-view-${key}`);
   const cfg = getTargetCfgByKey(key);
   if (vid) vid.style.transform = `scale(${cfg?.zoom || 1})`;
+  if (rImg) rImg.style.transform = `scale(${cfg?.zoom || 1})`;
   if (layer) layer.classList.add('active');
   if (bar) bar.classList.add('active');
   positionCropBoxFromState(key);
@@ -2371,22 +2199,24 @@ function bindAvatarCropDragAndResize(key) {
   const handle = document.getElementById('crop-handle-' + key);
   const zoomInp = document.getElementById('crop-zoom-' + key);
   const zoomLbl = document.getElementById('crop-zoom-val-' + key);
-  const vidMap = { P1: 'cam-view-P1', P2: 'cam-view-P2', USB: 'usbCamVideo' };
 
   frame?.addEventListener('dblclick', () => {
-    if (cropEditingActive[key]) {
-      saveAvatarCrop(key);
-    } else {
+    if (cropEditingActive[key]) saveAvatarCrop(key);
+    else {
       openAvatarCrop(key);
-      notify(`Đang mở khung cắt kiểu avatar cho ${key} — Kéo thả khung hoặc chỉnh zoom!`);
+      notify(`Đang mở khung cắt ${key} — Kéo thả khung hoặc chỉnh zoom!`);
     }
   });
 
   zoomInp?.addEventListener('input', () => {
     const z = parseFloat(zoomInp.value) || 1.0;
     if (zoomLbl) zoomLbl.textContent = `${z.toFixed(1)}x`;
-    const vid = document.getElementById(vidMap[key]);
-    if (vid && cropEditingActive[key]) vid.style.transform = `scale(${z})`;
+    const vid = document.getElementById(key === 'USB' ? 'usbCamVideo' : `cam-view-${key}`);
+    const rImg = document.getElementById(`remote-view-${key}`);
+    if (cropEditingActive[key]) {
+      if (vid) vid.style.transform = `scale(${z})`;
+      if (rImg) rImg.style.transform = `scale(${z})`;
+    }
   });
 
   let dragMode = null, startX = 0, startY = 0, initBox = null;
@@ -2416,38 +2246,44 @@ function bindAvatarCropDragAndResize(key) {
 
   box?.addEventListener('pointerup', () => { dragMode = null; });
 }
-
 ['P1', 'P2', 'USB'].forEach(bindAvatarCropDragAndResize);
 
-// Chuyển tab nhanh giữa Khung xem cây & Tab Gán Webcam Cây 1/2
 function switchGardenCameraSubtab(mode) {
   const isAssign = mode === 'assign';
   document.getElementById('qtabViewPlants')?.classList.toggle('active', !isAssign);
   document.getElementById('qtabAssignUsb')?.classList.toggle('active', isAssign);
-  document.getElementById('subtabUsbHistory').style.display = isAssign ? 'none' : 'block';
-  document.getElementById('subtabUsbAssign').style.display = isAssign ? 'block' : 'none';
+  document.getElementById('btnSubtabHistory')?.classList.toggle('active', !isAssign);
+  document.getElementById('btnSubtabAssign')?.classList.toggle('active', isAssign);
+
+  const pHist = document.getElementById('subtabUsbHistory');
+  const pAssign = document.getElementById('subtabUsbAssign');
+  if (pHist) pHist.style.display = isAssign ? 'none' : 'block';
+  if (pAssign) pAssign.style.display = isAssign ? 'block' : 'none';
+
   if (isAssign) {
     document.getElementById('usb-cam-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     refreshIndependentCameraSelects();
+  } else {
+    ['P1', 'P2', 'USB'].forEach(updateSlotVisualVisibility);
   }
 }
 
 document.getElementById('qtabViewPlants')?.addEventListener('click', () => switchGardenCameraSubtab('view'));
 document.getElementById('qtabAssignUsb')?.addEventListener('click', () => switchGardenCameraSubtab('assign'));
-// Sub-tab containers managed via btnSubtabHistory & btnSubtabAssign
+document.getElementById('btnSubtabHistory')?.addEventListener('click', () => switchGardenCameraSubtab('view'));
+document.getElementById('btnSubtabAssign')?.addEventListener('click', () => switchGardenCameraSubtab('assign'));
 
 async function openIndependentStreamFor(slotKey, preferredDeviceId = '') {
+  const baseVideo = { width: { ideal: 960 }, height: { ideal: 540 }, frameRate: { ideal: 24, max: 30 } };
   const constraints = {
-    video: preferredDeviceId
-      ? { deviceId: { exact: preferredDeviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }
-      : { width: { ideal: 1280 }, height: { ideal: 720 } },
+    video: preferredDeviceId ? { ...baseVideo, deviceId: { exact: preferredDeviceId } } : baseVideo,
     audio: false
   };
   try {
     return await navigator.mediaDevices.getUserMedia(constraints);
   } catch (e) {
     if (!sharedFallbackStream || !sharedFallbackStream.active) {
-      sharedFallbackStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      sharedFallbackStream = await navigator.mediaDevices.getUserMedia({ video: baseVideo, audio: false });
     }
     return sharedFallbackStream;
   }
@@ -2468,15 +2304,15 @@ function stopDedicatedStream(slotKey) {
 async function setPlantWebcamState(plantId, turnOn) {
   const pCfg = camConfigState.plants[plantId];
   const vid = document.getElementById('cam-view-' + plantId);
-  const ph = document.getElementById('placeholder-' + plantId);
   const btn = document.getElementById('btn-cam-' + plantId);
 
   if (!turnOn) {
     pCfg.active = false;
-    if (vid) { vid.srcObject = null; vid.style.display = 'none'; }
-    if (ph) ph.style.display = 'block';
+    if (vid) vid.srcObject = null;
     if (btn) btn.textContent = `🎥 Bật Webcam ${plantId}`;
     stopDedicatedStream(plantId);
+    updateSlotVisualVisibility(plantId);
+    updateLiveRelayLoopState();
     return;
   }
 
@@ -2484,16 +2320,13 @@ async function setPlantWebcamState(plantId, turnOn) {
     const stream = await openIndependentStreamFor(plantId, pCfg.deviceId || '');
     dedicatedStreams[plantId] = stream;
     pCfg.active = true;
-    if (vid) {
-      vid.srcObject = stream;
-      vid.style.display = 'block';
-    }
-    if (ph) ph.style.display = 'none';
+    if (vid) vid.srcObject = stream;
     if (btn) btn.textContent = `⏹ Tắt Webcam ${plantId}`;
     applyCropAndInputBadges();
     await refreshUsbCameraDevices();
+    updateLiveRelayLoopState();
   } catch (err) {
-    notify('Không mở được Webcam: ' + err.message);
+    notify(`Không mở được Webcam ${plantId}: ` + err.message);
   }
 }
 
@@ -2508,7 +2341,7 @@ document.getElementById('btnToggleBothWebcams')?.addEventListener('click', async
     await setPlantWebcamState('P1', true);
     await setPlantWebcamState('P2', true);
     document.getElementById('btnToggleBothWebcams').textContent = '⏹ Tắt Webcam cả 2 cây';
-    notify('Đã bật Webcam cho cả Cây 1 & Cây 2 · Nhấp đúp từng khung để cắt vùng!');
+    notify('Đã bật Webcam cho cả Cây 1 & Cây 2 — tự truyền sang điện thoại!');
   }
 });
 
@@ -2528,18 +2361,278 @@ document.getElementById('btnToggleBothWebcams')?.addEventListener('click', async
     updateScheduleHeaders();
     savePlantsLocal();
     clearTimeout(window['plantSaveTimer_' + id]);
-    window['plantSaveTimer_' + id] = setTimeout(() => syncPlantMetaToSupabase(id), 700);
+    window['plantSaveTimer_' + id] = setTimeout(() => syncPlantMetaToSupabase(id), 350);
   });
 
   btnCam?.addEventListener('click', async (e) => {
     e.stopPropagation();
     const nextState = !camConfigState.plants[id].active;
     await setPlantWebcamState(id, nextState);
-    notify(nextState ? `Đã bật Webcam ${id} · Nhấp đúp để cắt vùng` : `Đã tắt Webcam ${id}`);
+    notify(nextState ? `Đã bật Webcam ${id} & bắt đầu truyền sang điện thoại` : `Đã tắt Webcam ${id}`);
   });
 });
 
-// ================= NÚT BƠM / ĐÈN / CHẾ ĐỘ =================
+async function refreshUsbCameraDevices() {
+  if (!navigator.mediaDevices?.enumerateDevices) return;
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    detectedCameraList = devices.filter(d => d.kind === 'videoinput');
+    const sel = document.getElementById('usbCameraDeviceSelect');
+    if (sel) {
+      const prev = sel.value || camConfigState.USB.deviceId || '';
+      sel.innerHTML = '<option value="">-- Tự động chọn Webcam USB mặc định --</option>' +
+        detectedCameraList.map((c, i) => `<option value="${escapeHtml(c.deviceId)}">${escapeHtml(c.label || `Camera USB #${i + 1}`)}</option>`).join('');
+      if (prev) sel.value = prev;
+    }
+  } catch (e) {}
+}
+
+async function refreshIndependentCameraSelects() {
+  await refreshUsbCameraDevices();
+  ['P1', 'P2'].forEach((id, idx) => {
+    const sel = document.getElementById('selectIndependentCam-' + id);
+    const aliasInp = document.getElementById('inputCamAlias-' + id);
+    const pCfg = camConfigState.plants[id];
+    if (sel) {
+      const options = [`<option value="">-- Mặc định / Tự động --</option>`].concat(
+        detectedCameraList.map((cam, cIdx) => {
+          const label = cam.label || `Webcam USB #${cIdx + 1}`;
+          const selected = pCfg.deviceId === cam.deviceId ? 'selected' : '';
+          return `<option value="${escapeHtml(cam.deviceId)}" ${selected}>${escapeHtml(label)}</option>`;
+        })
+      );
+      sel.innerHTML = options.join('');
+    }
+    if (aliasInp && document.activeElement !== aliasInp) {
+      aliasInp.value = pCfg.alias || `Camera ${idx + 1}`;
+    }
+  });
+}
+
+async function startUsbCamera() {
+  try {
+    const devId = camConfigState.USB.deviceId || document.getElementById('usbCameraDeviceSelect')?.value || '';
+    const stream = await openIndependentStreamFor('USB', devId);
+    dedicatedStreams.USB = stream;
+    camConfigState.USB.active = true;
+    const vid = document.getElementById('usbCamVideo');
+    if (vid) vid.srcObject = stream;
+    document.getElementById('btnStartUsbCam').style.display = 'none';
+    document.getElementById('btnStopUsbCam').style.display = 'inline-block';
+    applyCropAndInputBadges();
+    await refreshUsbCameraDevices();
+    updateLiveRelayLoopState();
+    notify('Đã kết nối Camera USB & tự động đồng bộ hình ảnh sang điện thoại!');
+  } catch (err) {
+    notify('Không mở được Camera USB: ' + err.message);
+  }
+}
+
+function stopUsbCamera() {
+  const vid = document.getElementById('usbCamVideo');
+  if (vid) vid.srcObject = null;
+  camConfigState.USB.active = false;
+  const bStart = document.getElementById('btnStartUsbCam');
+  const bStop = document.getElementById('btnStopUsbCam');
+  if (bStart) bStart.style.display = 'inline-block';
+  if (bStop) bStop.style.display = 'none';
+  stopDedicatedStream('USB');
+  updateSlotVisualVisibility('USB');
+  updateLiveRelayLoopState();
+}
+
+document.getElementById('btnScanIndependentCams')?.addEventListener('click', async () => {
+  try {
+    const tempStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    tempStream.getTracks().forEach(t => t.stop());
+  } catch (e) {}
+  await refreshIndependentCameraSelects();
+  notify(`Đã quét thấy ${detectedCameraList.length} camera/webcam`);
+});
+
+['P1', 'P2'].forEach(id => {
+  const sel = document.getElementById('selectIndependentCam-' + id);
+  const aliasInp = document.getElementById('inputCamAlias-' + id);
+
+  sel?.addEventListener('change', async () => {
+    const chosenText = sel.options[sel.selectedIndex]?.text || '';
+    if (aliasInp && (!aliasInp.value.trim() || aliasInp.value.startsWith('Camera mặc định') || aliasInp.value.startsWith('Webcam USB'))) {
+      aliasInp.value = chosenText.startsWith('--') ? `Camera ${id}` : chosenText;
+    }
+    const miniVid = document.getElementById('miniVideo-' + id);
+    const miniPh = document.getElementById('miniPlaceholder-' + id);
+    const miniBadge = document.getElementById('miniBadge-' + id);
+    if (miniBadge) miniBadge.textContent = `Đầu vào camera: ${aliasInp?.value || chosenText}`;
+    if (sel.value && miniVid) {
+      try {
+        const st = await openIndependentStreamFor('preview_' + id, sel.value);
+        miniVid.srcObject = st;
+        miniVid.style.display = 'block';
+        if (miniPh) miniPh.style.display = 'none';
+      } catch (e) {}
+    }
+  });
+});
+
+document.getElementById('btnApplyIndependentCams')?.addEventListener('click', async () => {
+  for (const id of ['P1', 'P2']) {
+    const sel = document.getElementById('selectIndependentCam-' + id);
+    const aliasInp = document.getElementById('inputCamAlias-' + id);
+    const pCfg = camConfigState.plants[id];
+    if (sel) pCfg.deviceId = sel.value || '';
+    const optLabel = sel?.options[sel.selectedIndex]?.text || `Camera ${id}`;
+    pCfg.alias = (aliasInp?.value || '').trim() || (optLabel.startsWith('--') ? `Camera ${id}` : optLabel);
+
+    if (pCfg.active) {
+      stopDedicatedStream(id);
+      await setPlantWebcamState(id, true);
+    }
+  }
+  await saveCamConfigAndSync(false);
+  switchGardenCameraSubtab('view');
+});
+
+// ================= 4. TRUYỀN HÌNH ẢNH WEBCAM TỪ MÁY TÍNH SANG ĐIỆN THOẠI =================
+let liveRelayInterval = null;
+let lastAppliedFrameSeq = { P1: 0, P2: 0, USB: 0 };
+const relayCanvas = document.createElement('canvas');
+const relayCtx = relayCanvas.getContext('2d');
+
+function captureSlotToCompactJpeg(slotKey) {
+  const vid = document.getElementById(slotKey === 'USB' ? 'usbCamVideo' : `cam-view-${slotKey}`);
+  if (!vid || !vid.srcObject || !vid.srcObject.active || vid.videoWidth <= 0) return null;
+  const targetW = 480;
+  const targetH = Math.round((vid.videoHeight / vid.videoWidth) * targetW) || 270;
+  relayCanvas.width = targetW;
+  relayCanvas.height = targetH;
+  relayCtx.drawImage(vid, 0, 0, targetW, targetH);
+  try {
+    return relayCanvas.toDataURL('image/jpeg', 0.62);
+  } catch (e) {
+    return null;
+  }
+}
+
+async function pushActiveWebcamFramesOnce() {
+  if (!sbClient || !liveBridgeEnabled) return;
+  const slots = ['USB', 'P1', 'P2'];
+  let pushedCount = 0;
+
+  for (const slot of slots) {
+    const jpegDataUrl = captureSlotToCompactJpeg(slot);
+    if (!jpegDataUrl) continue;
+
+    const seq = Date.now() + pushedCount;
+    const payload = {
+      slot,
+      seq,
+      sender: DEVICE_INSTANCE_ID,
+      alias: slot === 'USB' ? camConfigState.USB.alias : camConfigState.plants[slot].alias,
+      timeLabel: new Date().toLocaleTimeString('vi-VN'),
+      dataUrl: jpegDataUrl
+    };
+
+    broadcastFastEvent('live_cam_frame', payload);
+
+    await sbClient
+      .from('farmcare_store')
+      .upsert({ key: `live_frame_${slot}`, value: payload, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+
+    pushedCount++;
+  }
+
+  if (pushedCount > 0) {
+    const statusEl = document.getElementById('pcStreamStatusText');
+    const badgeEl = document.getElementById('bridgeHealthBadge');
+    if (statusEl) statusEl.textContent = `✓ Đang truyền trực tiếp ${pushedCount} luồng camera sang điện thoại (${new Date().toLocaleTimeString('vi-VN')})`;
+    if (badgeEl) { badgeEl.textContent = 'Đang phát trực tiếp ✓'; badgeEl.className = 'pill'; }
+  }
+}
+
+function updateLiveRelayLoopState() {
+  const anyLocalCamOn = Boolean(
+    (dedicatedStreams.USB && dedicatedStreams.USB.active) ||
+    (dedicatedStreams.P1 && dedicatedStreams.P1.active) ||
+    (dedicatedStreams.P2 && dedicatedStreams.P2.active)
+  );
+  if (anyLocalCamOn && !liveRelayInterval) {
+    pushActiveWebcamFramesOnce();
+    liveRelayInterval = setInterval(pushActiveWebcamFramesOnce, 1200);
+  } else if (!anyLocalCamOn && liveRelayInterval) {
+    clearInterval(liveRelayInterval);
+    liveRelayInterval = null;
+  }
+}
+
+function applyIncomingRemoteCameraFrame(frameObj) {
+  if (!frameObj || !frameObj.slot || !frameObj.dataUrl) return;
+  if (frameObj.sender === DEVICE_INSTANCE_ID) return;
+
+  const slot = frameObj.slot;
+  if ((frameObj.seq || 0) <= (lastAppliedFrameSeq[slot] || 0)) return;
+  lastAppliedFrameSeq[slot] = frameObj.seq || Date.now();
+
+  const remoteImg = document.getElementById(`remote-view-${slot}`);
+  if (!remoteImg) return;
+
+  remoteImg.src = frameObj.dataUrl;
+  remoteImg.dataset.hasFrame = '1';
+  updateSlotVisualVisibility(slot);
+
+  const statusEl = document.getElementById('pcStreamStatusText');
+  const badgeEl = document.getElementById('bridgeHealthBadge');
+  if (statusEl) {
+    statusEl.textContent = `✓ Đang nhận hình trực tiếp từ Máy Tính (${frameObj.alias || slot}) · ${frameObj.timeLabel || ''}`;
+  }
+  if (badgeEl) {
+    badgeEl.textContent = 'Đã kết nối Cam PC ✓';
+    badgeEl.className = 'pill';
+  }
+}
+
+// Cầu nối link IP LAN bổ sung (tùy chọn)
+let customIpStreamState = JSON.parse(localStorage.getItem('farmcare_pc_cam_stream_v2') || 'null') || { url: '', active: false };
+function renderCustomIpStream() {
+  const remoteImg = document.getElementById('remote-view-USB');
+  const url = (customIpStreamState.url || '').trim();
+  if (customIpStreamState.active && url && remoteImg) {
+    const sep = url.includes('?') ? '&' : '?';
+    remoteImg.src = `${url}${sep}_cb=${Date.now()}`;
+    remoteImg.dataset.hasFrame = '1';
+    updateSlotVisualVisibility('USB');
+  }
+}
+document.getElementById('btnApplyPcStreamUrl')?.addEventListener('click', async () => {
+  const inp = document.getElementById('pcStreamUrlInput');
+  let u = (inp?.value || '').trim();
+  if (!u) { notify('Nhập link IP camera trước.'); return; }
+  if (!/^https?:\/\//i.test(u)) u = 'http://' + u;
+  inp.value = u;
+  customIpStreamState = { url: u, active: true, updatedAt: Date.now() };
+  localStorage.setItem('farmcare_pc_cam_stream_v2', JSON.stringify(customIpStreamState));
+  renderCustomIpStream();
+  await syncKVToSupabase('pc_cam_stream_sync', customIpStreamState);
+  notify('Đã phát link IP & đồng bộ!');
+});
+document.getElementById('btnForcePushFramesNow')?.addEventListener('click', async () => {
+  await pushActiveWebcamFramesOnce();
+  notify('Đã đẩy khung hình Webcam mới nhất lên Cloud!');
+});
+document.getElementById('btnStopPcStreamUrl')?.addEventListener('click', async () => {
+  customIpStreamState = { url: '', active: false, updatedAt: Date.now() };
+  localStorage.setItem('farmcare_pc_cam_stream_v2', JSON.stringify(customIpStreamState));
+  const rUsb = document.getElementById('remote-view-USB');
+  if (rUsb) { rUsb.dataset.hasFrame = '0'; rUsb.removeAttribute('src'); }
+  updateSlotVisualVisibility('USB');
+  await syncKVToSupabase('pc_cam_stream_sync', customIpStreamState);
+  notify('Đã tắt link IP.');
+});
+document.getElementById('btnAutoFillLanIp')?.addEventListener('click', () => {
+  const inp = document.getElementById('pcStreamUrlInput');
+  if (inp) inp.value = 'http://192.168.1.25:8080/video';
+});
+
+// ================= 5. NÚT BƠM / ĐÈN / CHẾ ĐỘ & HẸN GIỜ =================
 document.getElementById('connectBtn').addEventListener('click', connectBLE);
 document.getElementById('disconnectBtn').addEventListener('click', disconnectBLE);
 
@@ -2550,32 +2643,27 @@ document.querySelectorAll('[data-action]').forEach(btn => {
     const p = sys.plants[id];
 
     if (action === 'auto') {
-      p.mode = 'AUTO';
-      renderPlant(id);
-      await sendCommand(`MODE:${id}:AUTO`);
+      await dispatchRemoteOrDirectCmd(`MODE:${id}:AUTO`, () => { p.mode = 'AUTO'; renderPlant(id); });
       notify(`${id}: Tự động`);
     } else if (action === 'manual') {
-      p.mode = 'MANUAL';
-      renderPlant(id);
-      await sendCommand(`MODE:${id}:MANUAL`);
+      await dispatchRemoteOrDirectCmd(`MODE:${id}:MANUAL`, () => { p.mode = 'MANUAL'; renderPlant(id); });
       notify(`${id}: Thủ công`);
     } else if (action === 'pump') {
-      p.mode = 'MANUAL';
-      p.pump = !p.pump;
-      renderPlant(id);
-      await sendCommand(`PUMP:${id}:${p.pump ? 'ON' : 'OFF'}`);
-      notify(`${id}: Bơm ${p.pump ? 'BẬT' : 'TẮT'}`);
+      const nextPump = !p.pump;
+      await dispatchRemoteOrDirectCmd(`PUMP:${id}:${nextPump ? 'ON' : 'OFF'}`, () => {
+        p.mode = 'MANUAL'; p.pump = nextPump; renderPlant(id);
+      });
+      notify(`${id}: Bơm ${nextPump ? 'BẬT' : 'TẮT'}`);
     } else if (action === 'light') {
-      p.mode = 'MANUAL';
-      p.light = !p.light;
-      renderPlant(id);
-      await sendCommand(`LIGHT:${id}:${p.light ? 'ON' : 'OFF'}`);
-      notify(`${id}: Đèn ${p.light ? 'BẬT' : 'TẮT'}`);
+      const nextLight = !p.light;
+      await dispatchRemoteOrDirectCmd(`LIGHT:${id}:${nextLight ? 'ON' : 'OFF'}`, () => {
+        p.mode = 'MANUAL'; p.light = nextLight; renderPlant(id);
+      });
+      notify(`${id}: Đèn ${nextLight ? 'BẬT' : 'TẮT'}`);
     }
   });
 });
 
-// ================= MỤC TÙY CHỈNH THỜI GIAN TƯỚI NƯỚC & MỞ ĐÈN =================
 const SCHED_STORAGE_KEY = 'farmcare_device_schedules_v1';
 let plantSchedules = JSON.parse(localStorage.getItem(SCHED_STORAGE_KEY) || 'null') || {
   P1: { enabled: true, pumpDurSec: 15, pumpTime: '06:30', lightOn: '17:30', lightOff: '21:30', lastPumpDate: '' },
@@ -2624,6 +2712,7 @@ window.savePlantSchedule = async function(id) {
   sc.pumpTime = document.getElementById('pumpTime-' + id).value || '06:30';
   sc.lightOn = document.getElementById('lightOn-' + id).value || '17:30';
   sc.lightOff = document.getElementById('lightOff-' + id).value || '21:30';
+  sc.updatedAt = Date.now();
   plantSchedules[id] = sc;
 
   localStorage.setItem(SCHED_STORAGE_KEY, JSON.stringify(plantSchedules));
@@ -2631,6 +2720,7 @@ window.savePlantSchedule = async function(id) {
 
   const cmd = `TIMER:${id}:${sc.enabled ? 1 : 0}:${sc.pumpDurSec}:${sc.pumpTime}:${sc.lightOn}:${sc.lightOff}`;
   await dispatchRemoteOrDirectCmd(cmd, null);
+  broadcastFastEvent('schedules', plantSchedules);
   await syncKVToSupabase('device_schedules', plantSchedules);
   notify(`Đã lưu & đồng bộ lịch tưới/đèn cho ${id}`);
 };
@@ -2659,9 +2749,7 @@ window.runTimedPumpNow = async function(id) {
 
 function isTimeInLightWindow(nowHHMM, onHHMM, offHHMM) {
   if (!onHHMM || !offHHMM || onHHMM === offHHMM) return false;
-  if (onHHMM < offHHMM) {
-    return nowHHMM >= onHHMM && nowHHMM < offHHMM;
-  }
+  if (onHHMM < offHHMM) return nowHHMM >= onHHMM && nowHHMM < offHHMM;
   return nowHHMM >= onHHMM || nowHHMM < offHHMM;
 }
 
@@ -2692,20 +2780,13 @@ setInterval(() => {
 
 applySchedulesToUI();
 
-// ================= CAMERA USB TỔNG QUÁT, GÁN ĐỘC LẬP CÂY 1/2 & LỊCH SỬ (12H / 30 NGÀY) =================
+// ================= 6. LỊCH SỬ CÂY TRỒNG (12H / 30 NGÀY) =================
 const HISTORY_STORAGE_KEY = 'farmcare_plant_history_30d_v1';
 const AUTO12H_STATE_KEY = 'farmcare_auto12h_cfg_v1';
 const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
 
-let detectedCameraList = [];
-let auto12hCfg = JSON.parse(localStorage.getItem(AUTO12H_STATE_KEY) || 'null') || {
-  enabled: false,
-  lastShotTs: 0
-};
-let plantHistoryStore = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || 'null') || {
-  days: [],
-  pruneLogs: []
-};
+let auto12hCfg = JSON.parse(localStorage.getItem(AUTO12H_STATE_KEY) || 'null') || { enabled: false, lastShotTs: 0 };
+let plantHistoryStore = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || 'null') || { days: [], pruneLogs: [] };
 
 function getTodayDateStr(offsetDays = 0) {
   const d = new Date();
@@ -2713,144 +2794,25 @@ function getTodayDateStr(offsetDays = 0) {
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
 }
 
-async function refreshIndependentCameraSelects() {
-  await refreshUsbCameraDevices();
-  ['P1', 'P2'].forEach((id, idx) => {
-    const sel = document.getElementById('selectIndependentCam-' + id);
-    const aliasInp = document.getElementById('inputCamAlias-' + id);
-    const pCfg = camConfigState.plants[id];
-    if (sel) {
-      const options = [`<option value="">-- Mặc định / Tự động --</option>`].concat(
-        detectedCameraList.map((cam, cIdx) => {
-          const label = cam.label || `Webcam USB #${cIdx + 1}`;
-          const selected = pCfg.deviceId === cam.deviceId ? 'selected' : '';
-          return `<option value="${escapeHtml(cam.deviceId)}" ${selected}>${escapeHtml(label)}</option>`;
-        })
-      );
-      sel.innerHTML = options.join('');
-    }
-    if (aliasInp && document.activeElement !== aliasInp) {
-      aliasInp.value = pCfg.alias || `Camera ${idx + 1}`;
-    }
-  });
-}
-
-async function refreshUsbCameraDevices() {
-  if (!navigator.mediaDevices?.enumerateDevices) return;
-  try {
-    const devices = await navigator.mediaDevices.enumerateDevices();
-    detectedCameraList = devices.filter(d => d.kind === 'videoinput');
-    const sel = document.getElementById('usbCameraDeviceSelect');
-    if (sel) {
-      const prev = sel.value;
-      sel.innerHTML = '<option value="">-- Tự động chọn Webcam USB mặc định --</option>' +
-        detectedCameraList.map((c, i) => `<option value="${escapeHtml(c.deviceId)}">${escapeHtml(c.label || `Camera USB #${i + 1}`)}</option>`).join('');
-      if (prev) sel.value = prev;
-    }
-  } catch (e) {}
-}
-
-async function startUsbCamera() {
-  try {
-    const devId = camConfigState.USB.deviceId || document.getElementById('usbCameraDeviceSelect')?.value || '';
-    const stream = await openIndependentStreamFor('USB', devId);
-    dedicatedStreams.USB = stream;
-    const vid = document.getElementById('usbCamVideo');
-    vid.srcObject = stream;
-    document.getElementById('usbCamOfflineMsg').style.display = 'none';
-    document.getElementById('btnStartUsbCam').style.display = 'none';
-    document.getElementById('btnStopUsbCam').style.display = 'inline-block';
-    applyCropAndInputBadges();
-    await refreshUsbCameraDevices();
-    notify('Đã kết nối Camera USB! Nhấp đúp 2 lần vào khung hình để cắt vùng.');
-  } catch (err) {
-    notify('Không mở được Camera USB: ' + err.message);
-  }
-}
-
-function stopUsbCamera() {
-  const vid = document.getElementById('usbCamVideo');
-  if (vid) vid.srcObject = null;
-  const off = document.getElementById('usbCamOfflineMsg');
-  if (off) off.style.display = 'block';
-  const bStart = document.getElementById('btnStartUsbCam');
-  const bStop = document.getElementById('btnStopUsbCam');
-  if (bStart) bStart.style.display = 'inline-block';
-  if (bStop) bStop.style.display = 'none';
-  stopDedicatedStream('USB');
-}
-
-document.getElementById('btnScanIndependentCams')?.addEventListener('click', async () => {
-  try {
-    const tempStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-    tempStream.getTracks().forEach(t => t.stop());
-  } catch (e) {}
-  await refreshIndependentCameraSelects();
-  notify(`Đã quét thấy ${detectedCameraList.length} camera/webcam trên thiết bị`);
-});
-
-['P1', 'P2'].forEach(id => {
-  const sel = document.getElementById('selectIndependentCam-' + id);
-  const aliasInp = document.getElementById('inputCamAlias-' + id);
-
-  sel?.addEventListener('change', async () => {
-    const chosenText = sel.options[sel.selectedIndex]?.text || '';
-    if (aliasInp && (!aliasInp.value.trim() || aliasInp.value.startsWith('Camera mặc định') || aliasInp.value.startsWith('Webcam USB'))) {
-      aliasInp.value = chosenText.startsWith('--') ? `Camera ${id}` : chosenText;
-    }
-    const miniVid = document.getElementById('miniVideo-' + id);
-    const miniPh = document.getElementById('miniPlaceholder-' + id);
-    const miniBadge = document.getElementById('miniBadge-' + id);
-    if (miniBadge) miniBadge.textContent = `Đầu vào camera: ${aliasInp?.value || chosenText}`;
-    if (sel.value && miniVid) {
-      try {
-        const st = await openIndependentStreamFor('preview_' + id, sel.value);
-        miniVid.srcObject = st;
-        miniVid.style.display = 'block';
-        if (miniPh) miniPh.style.display = 'none';
-      } catch (e) {}
-    }
-  });
-});
-
-document.getElementById('btnApplyIndependentCams')?.addEventListener('click', async () => {
-  for (const id of ['P1', 'P2']) {
-    const sel = document.getElementById('selectIndependentCam-' + id);
-    const aliasInp = document.getElementById('inputCamAlias-' + id);
-    const pCfg = camConfigState.plants[id];
-    if (sel) pCfg.deviceId = sel.value || '';
-    const optLabel = sel?.options[sel.selectedIndex]?.text || `Camera ${id}`;
-    pCfg.alias = (aliasInp?.value || '').trim() || (optLabel.startsWith('--') ? `Camera ${id}` : optLabel);
-
-    if (pCfg.active) {
-      stopDedicatedStream(id);
-      await setPlantWebcamState(id, true);
-    }
-  }
-  await saveCamConfigAndSync(false);
-  switchGardenCameraSubtab('view');
-  notify('Đã gán độc lập Webcam cho Cây 1 & Cây 2 và đồng bộ điện thoại!');
-});
-
 function captureCurrentUsbFrameDataUrl() {
   const vidUsb = document.getElementById('usbCamVideo');
   const vidP1 = document.getElementById('cam-view-P1');
   const vidP2 = document.getElementById('cam-view-P2');
+  const rUsb = document.getElementById('remote-view-USB');
+
   const activeVid = (vidUsb && vidUsb.srcObject && vidUsb.videoWidth > 0) ? vidUsb
                   : (vidP1 && vidP1.srcObject && vidP1.videoWidth > 0) ? vidP1
                   : (vidP2 && vidP2.srcObject && vidP2.videoWidth > 0) ? vidP2 : null;
 
   const crop = camConfigState.USB?.crop || { x: 0, y: 0, w: 1, h: 1 };
   const canvas = document.createElement('canvas');
-  const outW = 720;
-  const outH = 420;
+  const outW = 640, outH = 380;
   canvas.width = outW;
   canvas.height = outH;
   const ctx = canvas.getContext('2d');
 
   if (activeVid) {
-    const vw = activeVid.videoWidth;
-    const vh = activeVid.videoHeight;
+    const vw = activeVid.videoWidth, vh = activeVid.videoHeight;
     const sx = Math.max(0, Math.min(vw - 20, crop.x * vw));
     const sy = Math.max(0, Math.min(vh - 20, crop.y * vh));
     const sw = Math.max(20, Math.min(vw - sx, crop.w * vw));
@@ -2859,20 +2821,37 @@ function captureCurrentUsbFrameDataUrl() {
     return canvas.toDataURL('image/jpeg', 0.72);
   }
 
+  if (rUsb && rUsb.dataset.hasFrame === '1' && rUsb.src.startsWith('data:')) {
+    return rUsb.src;
+  }
+
   ctx.fillStyle = '#0d1f16';
   ctx.fillRect(0, 0, outW, outH);
-  ctx.strokeStyle = '#3b6b50';
-  ctx.lineWidth = 4;
-  ctx.strokeRect(14, 14, outW - 28, outH - 28);
   ctx.fillStyle = '#79d99a';
-  ctx.font = 'bold 22px sans-serif';
-  ctx.fillText(`FarmCare Snapshot · ${camConfigState.USB?.alias || 'Camera USB'}`, 32, 62);
+  ctx.font = 'bold 20px sans-serif';
+  ctx.fillText(`FarmCare Snapshot · ${camConfigState.USB?.alias || 'Camera USB'}`, 28, 56);
   ctx.fillStyle = '#eef7ef';
-  ctx.font = '18px sans-serif';
-  ctx.fillText(`Thời điểm: ${new Date().toLocaleString('vi-VN')}`, 32, 110);
-  ctx.fillText(`Nhiệt độ: ${sys.temp}°C · Độ ẩm KK: ${sys.hum}% · Ánh sáng: ${sys.lux} lux`, 32, 152);
-  ctx.fillText(`Đất P1: ${sys.plants.P1.moist}% · Đất P2: ${sys.plants.P2.moist}% · Mưa: ${sys.rain ? 'Có' : 'Không'}`, 32, 194);
-  return canvas.toDataURL('image/jpeg', 0.75);
+  ctx.font = '16px sans-serif';
+  ctx.fillText(`Thời điểm: ${new Date().toLocaleString('vi-VN')}`, 28, 100);
+  ctx.fillText(`Nhiệt độ: ${sys.temp}°C · Độ ẩm KK: ${sys.hum}% · Ánh sáng: ${sys.lux} lux`, 28, 140);
+  ctx.fillText(`Đất P1: ${sys.plants.P1.moist}% · Đất P2: ${sys.plants.P2.moist}%`, 28, 180);
+  return canvas.toDataURL('image/jpeg', 0.72);
+}
+
+async function uploadHistoryImageToStorageIfPossible(dataUrl) {
+  if (!sbClient || !dataUrl.startsWith('data:image/')) return dataUrl;
+  try {
+    const bucket = (document.getElementById('sbBucketInput')?.value || 'FarmCare').trim() || 'FarmCare';
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const path = `history/${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+    const { error } = await sbClient.storage.from(bucket).upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+    if (error) return dataUrl;
+    const { data } = sbClient.storage.from(bucket).getPublicUrl(path);
+    return data?.publicUrl || dataUrl;
+  } catch (e) {
+    return dataUrl;
+  }
 }
 
 async function analyzePlantSnapshotWithAI(imgDataUrl, angleName, customPrompt = '') {
@@ -2880,34 +2859,28 @@ async function analyzePlantSnapshotWithAI(imgDataUrl, angleName, customPrompt = 
   const c1 = sys.plants.P1.name || 'Cây 1';
   const c2 = sys.plants.P2.name || 'Cây 2';
 
-  if (!apiKey) {
-    return `${angleName}: Cây xanh ổn định, không có dấu hiệu bất thường nghiêm trọng (Nhiệt độ ${sys.temp}°C, Đất P1 ${sys.plants.P1.moist}%, P2 ${sys.plants.P2.moist}%).`;
+  if (!apiKey || !imgDataUrl.startsWith('data:')) {
+    return `${angleName}: Cây xanh ổn định (Nhiệt độ ${sys.temp}°C, Đất ${c1}: ${sys.plants.P1.moist}%, ${c2}: ${sys.plants.P2.moist}%).`;
   }
 
   const prompt = customPrompt ||
-    `Bạn là trợ lý nông nghiệp FarmCare. Hãy quan sát ảnh chụp từ camera giám sát (${angleName}) kết hợp dữ liệu cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, Đất ${c1}: ${sys.plants.P1.moist}%, Đất ${c2}: ${sys.plants.P2.moist}%, Mưa: ${sys.rain ? 'Có' : 'Không'}. Hãy nhận xét ngắn gọn trong 1-2 câu về tình trạng lá/thân/đất (ví dụ: tốt không có gì bất thường, hoặc hơi khô/vàng lá cần lưu ý gì).`;
+    `Bạn là trợ lý nông nghiệp FarmCare. Quan sát ảnh chụp từ camera (${angleName}) và cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, Đất ${c1}: ${sys.plants.P1.moist}%, Đất ${c2}: ${sys.plants.P2.moist}%, Mưa: ${sys.rain ? 'Có' : 'Không'}. Nhận xét ngắn gọn 1-2 câu về tình trạng cây.`;
 
   try {
     const base64 = imgDataUrl.split(',')[1];
     const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{
-            parts: [
-              { text: prompt },
-              { inline_data: { mime_type: 'image/jpeg', data: base64 } }
-            ]
-          }]
+          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64 } }] }]
         })
       }
     );
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
-    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    return txt || `${angleName}: Tốt, không có gì bất thường.`;
+    return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || `${angleName}: Tốt, không có gì bất thường.`;
   } catch (e) {
     return `${angleName}: Tốt, không có gì bất thường (Độ ẩm P1: ${sys.plants.P1.moist}%, P2: ${sys.plants.P2.moist}%).`;
   }
@@ -2916,21 +2889,17 @@ async function analyzePlantSnapshotWithAI(imgDataUrl, angleName, customPrompt = 
 function sendSystemBrowserNotification(title, bodyText) {
   notify(`${title}: ${bodyText}`);
   if ('Notification' in window && Notification.permission === 'granted') {
-    try {
-      new Notification(title, { body: bodyText, icon: '3.png' });
-    } catch (e) {}
+    try { new Notification(title, { body: bodyText, icon: '3.png' }); } catch (e) {}
   }
 }
 
 function enforce30DaysRollingWindow() {
   if (!Array.isArray(plantHistoryStore.days)) plantHistoryStore.days = [];
   if (!Array.isArray(plantHistoryStore.pruneLogs)) plantHistoryStore.pruneLogs = [];
-
   while (plantHistoryStore.days.length > 30) {
     const removedDay = plantHistoryStore.days.shift();
     if (removedDay) {
-      const logLine = `🗑️ Đã tự động xóa dữ liệu ${removedDay.dateLabel} (đủ 30 ngày / 1 tháng) để thêm ngày mới lúc ${new Date().toLocaleString('vi-VN')}.`;
-      plantHistoryStore.pruneLogs.unshift(logLine);
+      plantHistoryStore.pruneLogs.unshift(`🗑️ Đã tự động xóa dữ liệu ${removedDay.dateLabel} (đủ 30 ngày / 1 tháng) lúc ${new Date().toLocaleString('vi-VN')}.`);
       plantHistoryStore.pruneLogs = plantHistoryStore.pruneLogs.slice(0, 5);
     }
   }
@@ -2938,39 +2907,37 @@ function enforce30DaysRollingWindow() {
 
 function saveAndSyncPlantHistory() {
   enforce30DaysRollingWindow();
+  plantHistoryStore.updatedAt = Date.now();
   plantHistoryStore.days.forEach(day => {
-    if (Array.isArray(day.shots) && day.shots.length > 4) {
-      day.shots = day.shots.slice(-4);
-    }
+    if (Array.isArray(day.shots) && day.shots.length > 4) day.shots = day.shots.slice(-4);
   });
   try {
     localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(plantHistoryStore));
   } catch (e) {
     if (plantHistoryStore.days.length > 7) {
-      const drop = plantHistoryStore.days.shift();
-      plantHistoryStore.pruneLogs.unshift(`🗑️ Đã dọn bớt ${drop?.dateLabel || 'ngày cũ'} để tối ưu dung lượng lưu trữ.`);
+      plantHistoryStore.days.shift();
       localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(plantHistoryStore));
     }
   }
   syncKVToSupabase('plant_history_30d', plantHistoryStore);
+  broadcastFastEvent('history_updated', { updatedAt: plantHistoryStore.updatedAt });
 }
 
 async function captureAndEvaluatePlantHistory(triggerSource = 'Tự động 12h', alsoPushToChat = false) {
   notify(`📸 Đang chụp & nhờ AI kiểm tra (${triggerSource})...`);
-  const imgDataUrl = captureCurrentUsbFrameDataUrl();
+  const rawDataUrl = captureCurrentUsbFrameDataUrl();
   const angleName = camConfigState.USB?.alias || 'Camera USB';
-  const aiSummary = await analyzePlantSnapshotWithAI(imgDataUrl, angleName);
+  const [aiSummary, storedUrl] = await Promise.all([
+    analyzePlantSnapshotWithAI(rawDataUrl, angleName),
+    uploadHistoryImageToStorageIfPossible(rawDataUrl)
+  ]);
 
   const todayLabel = getTodayDateStr(0);
   const timeStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
   let dayEntry = plantHistoryStore.days.find(d => d.dateLabel === todayLabel);
   if (!dayEntry) {
-    dayEntry = {
-      dateLabel: todayLabel,
-      shots: [],
-      lastAiReply: ''
-    };
+    dayEntry = { dateLabel: todayLabel, shots: [], lastAiReply: '' };
     plantHistoryStore.days.push(dayEntry);
   }
 
@@ -2980,18 +2947,17 @@ async function captureAndEvaluatePlantHistory(triggerSource = 'Tự động 12h'
     time: timeStr,
     source: triggerSource,
     angle: angleName,
-    imgDataUrl,
+    imgDataUrl: storedUrl,
     aiNote: `Ảnh ${shotNumber} (${timeStr} · ${triggerSource}): ${aiSummary}`
   });
 
   saveAndSyncPlantHistory();
   renderPlantHistoryDays();
-
   sendSystemBrowserNotification(`FarmCare AI (${todayLabel})`, `Ảnh ${shotNumber}: ${aiSummary}`);
 
   if (alsoPushToChat) {
     appendChat('user', `[Chụp tức thì từ Webcam · ${angleName}] Kiểm tra tình trạng cây giúp mình!`);
-    appendChat('ai', `Kết quả kiểm tra tức thì (${todayLabel} - ${timeStr}):\n${aiSummary}`, imgDataUrl);
+    appendChat('ai', `Kết quả kiểm tra tức thì (${todayLabel} - ${timeStr}):\n${aiSummary}`, rawDataUrl);
   }
 }
 
@@ -3038,7 +3004,7 @@ function renderPlantHistoryDays() {
         <div class="history-photos-row">${shotsHtml}</div>
 
         <div class="history-day-ai-bar">
-          <input type="text" id="dayAiInput-${realDayIndex}" placeholder="Hỏi AI riêng về các ảnh của ngày ${escapeHtml(day.dateLabel)} (tiết kiệm dung lượng)...">
+          <input type="text" id="dayAiInput-${realDayIndex}" placeholder="Hỏi AI riêng về các ảnh của ngày ${escapeHtml(day.dateLabel)}...">
           <button type="button" class="btn blue-btn" onclick="askAiAboutHistoryDay(${realDayIndex})" style="padding:8px 12px">🤖 Hỏi AI ngày này</button>
         </div>
         <div class="history-day-ai-reply" id="dayAiReply-${realDayIndex}" style="${day.lastAiReply ? 'display:block' : 'display:none'}">${escapeHtml(day.lastAiReply || '')}</div>
@@ -3061,7 +3027,7 @@ window.askAiAboutHistoryDay = async function(dayIndex) {
 
   const latestShot = day.shots[day.shots.length - 1];
   const notesSummary = day.shots.map(s => s.aiNote).join('\n');
-  const prompt = `Người dùng hỏi về lịch sử cây trồng ngày ${day.dateLabel}.\nCác ghi nhận trong ngày:\n${notesSummary}\nCâu hỏi của người dùng: "${question}". Hãy trả lời súc tích, thực tế dựa trên ảnh của đúng ngày này.`;
+  const prompt = `Người dùng hỏi về lịch sử cây trồng ngày ${day.dateLabel}.\nCác ghi nhận trong ngày:\n${notesSummary}\nCâu hỏi của người dùng: "${question}". Hãy trả lời súc tích, thực tế.`;
 
   let answer = '';
   if (latestShot?.imgDataUrl) {
@@ -3191,7 +3157,7 @@ refreshIndependentCameraSelects();
 updateAuto12hUI();
 renderPlantHistoryDays();
 
-// ================= AI CHATBOX + CHỤP ẢNH KIỂM CHỨNG =================
+// ================= 7. AI CHATBOX + CHỤP ẢNH KIỂM CHỨNG =================
 function appendChat(role, text, photoDataUrl = null) {
   const box = document.getElementById('chatBox');
   const div = document.createElement('div');
@@ -3226,62 +3192,37 @@ async function attachVerifyImageFile(file, sourceLabel = 'ảnh kiểm chứng')
   reader.readAsDataURL(file);
 }
 
-document.getElementById('btnTakeVerifyPhoto').addEventListener('click', () => {
-  document.getElementById('verifyCameraInput').click();
-});
-
-document.getElementById('btnUploadVerifyGallery').addEventListener('click', () => {
-  document.getElementById('verifyGalleryInput').click();
-});
-
-document.getElementById('verifyCameraInput').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (file) attachVerifyImageFile(file, 'ảnh chụp kiểm chứng');
-});
-
-document.getElementById('verifyGalleryInput').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (file) attachVerifyImageFile(file, 'ảnh từ thư viện');
-});
+document.getElementById('btnTakeVerifyPhoto').addEventListener('click', () => document.getElementById('verifyCameraInput').click());
+document.getElementById('btnUploadVerifyGallery').addEventListener('click', () => document.getElementById('verifyGalleryInput').click());
+document.getElementById('verifyCameraInput').addEventListener('change', (e) => { if (e.target.files[0]) attachVerifyImageFile(e.target.files[0], 'ảnh chụp kiểm chứng'); });
+document.getElementById('verifyGalleryInput').addEventListener('change', (e) => { if (e.target.files[0]) attachVerifyImageFile(e.target.files[0], 'ảnh từ thư viện'); });
 
 function buildSmartLocalAdvice(question, hasPhoto = false) {
   const region = document.getElementById('regionInput').value.trim() || 'Ninh Thuận';
   const c1 = sys.plants.P1.name || 'Cây 1';
   const c2 = sys.plants.P2.name || 'Cây 2';
-
   let advice = `[FarmCare AI · Phân tích ${region} & cảm biến hiện tại]\n`;
   advice += `• Môi trường: ${sys.temp}°C, độ ẩm KK ${sys.hum}%, ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, mưa: ${sys.rain ? 'Có mưa' : 'Không mưa'}.\n`;
   advice += `• Độ ẩm đất: ${c1} (${sys.plants.P1.moist}%), ${c2} (${sys.plants.P2.moist}%).\n\n`;
-
-  if (sys.rain) {
-    advice += `• Trời đang có mưa: Tạm dừng tưới bơm để tránh úng gốc và tiết kiệm tiền nước.\n`;
-  } else {
+  if (sys.rain) advice += `• Trời đang có mưa: Tạm dừng tưới bơm để tránh úng gốc.\n`;
+  else {
     const dryList = ['P1', 'P2'].filter(k => sys.plants[k].moist < 35);
-    if (dryList.length) {
-      advice += `• Khu vực đất đang khô (${dryList.join(', ')}): Nên bật bơm tưới bổ sung hoặc dùng lịch hẹn giờ tưới.\n`;
-    }
+    if (dryList.length) advice += `• Khu vực đất khô (${dryList.join(', ')}): Nên bật bơm tưới bổ sung.\n`;
   }
-  if (hasPhoto) {
-    advice += `• Ảnh kiểm chứng đã nhận: Hãy kiểm tra mặt dưới lá, màu lá và độ ẩm sát gốc trước khi điều chỉnh nước/ánh sáng.\n`;
-  }
+  if (hasPhoto) advice += `• Ảnh kiểm chứng đã nhận: Hãy kiểm tra mặt dưới lá và độ ẩm gốc trước khi điều chỉnh.\n`;
   return advice;
 }
 
 let isSendingChat = false;
-
 async function handleChatSend() {
   if (isSendingChat) return;
-
   const input = document.getElementById('chatInput');
   const btnSend = document.getElementById('btnSendChat');
   const q = input.value.trim();
   const photoToSend = attachedVerifyDataUrl;
   const hasPhoto = Boolean(photoToSend);
 
-  if (!q && !hasPhoto) {
-    notify('Hãy nhập câu hỏi hoặc bấm Chụp ảnh kiểm chứng.');
-    return;
-  }
+  if (!q && !hasPhoto) { notify('Hãy nhập câu hỏi hoặc bấm Chụp ảnh kiểm chứng.'); return; }
 
   isSendingChat = true;
   if (btnSend) btnSend.disabled = true;
@@ -3295,10 +3236,8 @@ async function handleChatSend() {
 
   attachedVerifyDataUrl = null;
   document.getElementById('verifyPhotoPreviewWrap').style.display = 'none';
-  const camInp = document.getElementById('verifyCameraInput');
-  if (camInp) camInp.value = '';
-  const galInp = document.getElementById('verifyGalleryInput');
-  if (galInp) galInp.value = '';
+  if (document.getElementById('verifyCameraInput')) document.getElementById('verifyCameraInput').value = '';
+  if (document.getElementById('verifyGalleryInput')) document.getElementById('verifyGalleryInput').value = '';
 
   try {
     if (!apiKey) {
@@ -3317,15 +3256,13 @@ async function handleChatSend() {
 
     const recentFinance = notesList.slice(-3).map(n => `[${n.periodType} ${n.dateLabel}: Thu ${n.revenue}đ, Chi ${n.totalCost}đ, Lãi ${n.profit}đ]`).join('; ');
     const recentPNotes = personalNotes.slice(-3).map(n => `[${n.tag}: ${n.title} - ${n.body}]`).join('; ');
-    const promptText = `Bạn là trợ lý FarmCare AI (hỗ trợ khu vực ${region}, Việt Nam), thân thiện, vui vẻ, dễ hiểu, chính xác. Dữ liệu cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất P1(${sys.plants.P1.name||'Cây 1'})/P2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P1.moist}%/${sys.plants.P2.moist}%. Sổ thu chi gần đây: ${recentFinance || 'chưa có'}. Ghi chú cá nhân: ${recentPNotes || 'chưa có'}. Câu hỏi: ${userMsg}. Trả lời ngắn gọn, thực tế.`;
+    const promptText = `Bạn là trợ lý FarmCare AI (khu vực ${region}, Việt Nam), thân thiện, chính xác. Cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất P1(${sys.plants.P1.name||'Cây 1'})/P2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P1.moist}%/${sys.plants.P2.moist}%. Thu chi gần đây: ${recentFinance || 'chưa có'}. Ghi chú: ${recentPNotes || 'chưa có'}. Câu hỏi: ${userMsg}.`;
 
     const parts = [{ text: promptText }];
     if (hasPhoto && typeof photoToSend === 'string' && photoToSend.startsWith('data:')) {
       const base64 = photoToSend.split(',')[1];
       const mime = photoToSend.match(/data:(.*?);/)?.[1] || 'image/jpeg';
-      if (base64) {
-        parts.push({ inline_data: { mime_type: mime, data: base64 } });
-      }
+      if (base64) parts.push({ inline_data: { mime_type: mime, data: base64 } });
     }
 
     const controller = new AbortController();
@@ -3333,15 +3270,13 @@ async function handleChatSend() {
 
     try {
       const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: controller.signal,
           body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: 'Bạn là FarmCare AI của dự án KHKT THPT Ninh Hải (Đặng Nguyễn Gia Huy & Lê Hoàng Anh). P1 và P2 là cây thật kết nối ESP32. Giao tiếp vui vẻ, Gen Z văn minh, chính xác, ngắn gọn, không tự ý bật tắt thiết bị khi chưa có lệnh.' }]
-            },
+            systemInstruction: { parts: [{ text: 'Bạn là FarmCare AI của dự án KHKT THPT Ninh Hải (Đặng Nguyễn Gia Huy & Lê Hoàng Anh). P1 và P2 là cây thật kết nối ESP32. Giao tiếp vui vẻ, Gen Z văn minh, chính xác, ngắn gọn.' }] },
             contents: [{ parts }]
           })
         }
@@ -3365,18 +3300,15 @@ async function handleChatSend() {
 }
 
 document.getElementById('btnSendChat').addEventListener('click', handleChatSend);
-document.getElementById('chatInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') handleChatSend();
-});
+document.getElementById('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleChatSend(); });
 
-// ================= DOANH THU & NOTE =================
+// ================= 8. DOANH THU, NOTE, GHI CHÚ CÁ NHÂN & THEO DÕI TUẦN =================
 function getFinanceTotals() {
   const kg = parseFloat(document.getElementById('soldKg').value) || 0;
   const price = parseFloat(document.getElementById('pricePerKg').value) || 0;
   const water = parseFloat(document.getElementById('waterCost').value) || 0;
   const energy = parseFloat(document.getElementById('energyCost').value) || 0;
   const extraSum = extraCosts.reduce((a, b) => a + b, 0);
-
   const revenue = kg * price;
   const totalCost = water + energy + extraSum;
   const profit = revenue - totalCost;
@@ -3390,7 +3322,6 @@ function recalcFinance() {
   const pEl = document.getElementById('outProfit');
   pEl.textContent = fmtVnd(profit);
   pEl.style.color = profit >= 0 ? 'var(--green)' : 'var(--red)';
-
   document.getElementById('extraCostListText').textContent = extraCosts.length
     ? `Các khoản cộng thêm (${extraCosts.length} mục): ${extraCosts.map(fmtVnd).join(' + ')} = ${fmtVnd(extraSum)}`
     : 'Các khoản cộng thêm: chưa có';
@@ -3399,26 +3330,18 @@ function recalcFinance() {
 document.getElementById('btnAddExtraCost').addEventListener('click', () => {
   const inp = document.getElementById('extraCostInput');
   const val = parseFloat(inp.value);
-  if (!Number.isFinite(val) || val <= 0) {
-    notify('Nhập số tiền cần cộng thêm lớn hơn 0.');
-    return;
-  }
+  if (!Number.isFinite(val) || val <= 0) { notify('Nhập số tiền cần cộng thêm lớn hơn 0.'); return; }
   extraCosts.push(val);
   inp.value = '';
   recalcFinance();
   notify(`Đã cộng thêm ${fmtVnd(val)} vào chi phí`);
 });
 
-['soldKg', 'pricePerKg', 'waterCost', 'energyCost'].forEach(id => {
-  document.getElementById(id).addEventListener('input', recalcFinance);
-});
+['soldKg', 'pricePerKg', 'waterCost', 'energyCost'].forEach(id => document.getElementById(id).addEventListener('input', recalcFinance));
 
 function renderNotes() {
   const wrap = document.getElementById('notesContainer');
-  if (!notesList.length) {
-    wrap.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có NOTE nào được lưu.</div>';
-    return;
-  }
+  if (!notesList.length) { wrap.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có NOTE nào được lưu.</div>'; return; }
   wrap.innerHTML = notesList.slice().reverse().map((n, revIdx) => {
     const realIndex = notesList.length - 1 - revIdx;
     return `
@@ -3428,7 +3351,7 @@ function renderNotes() {
           Doanh thu: <b>${fmtVnd(n.revenue)}</b> | Chi phí: <b>${fmtVnd(n.totalCost)}</b> | Lợi nhuận: <b>${fmtVnd(n.profit)}</b>
           ${n.note ? `<div style="color:var(--muted);margin-top:4px">Ghi chú: ${escapeHtml(n.note)}</div>` : ''}
         </div>
-        <button class="btn ghost" type="button" onclick="deleteFinanceNote(${realIndex})" title="Xóa NOTE này" style="padding:5px 8px;color:var(--red);flex:none">✕</button>
+        <button class="btn ghost" type="button" onclick="deleteFinanceNote(${realIndex})" style="padding:5px 8px;color:var(--red);flex:none">✕</button>
       </div>
     `;
   }).join('');
@@ -3439,17 +3362,16 @@ window.deleteFinanceNote = async function(index) {
   notesList.splice(index, 1);
   localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
   renderNotes();
-  notify('Đã xóa mục NOTE này');
+  broadcastFastEvent('notes', notesList);
   await syncKVToSupabase('finance_notes', notesList);
 };
 
 document.getElementById('btnClearAllNotes')?.addEventListener('click', async () => {
-  if (!notesList.length) { notify('Không có NOTE nào để xóa.'); return; }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ danh sách NOTE doanh thu/chi phí không?')) return;
+  if (!notesList.length || !confirm('Xóa toàn bộ NOTE doanh thu/chi phí?')) return;
   notesList = [];
   localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
   renderNotes();
-  notify('Đã xóa tất cả NOTE!');
+  broadcastFastEvent('notes', notesList);
   await syncKVToSupabase('finance_notes', notesList);
 });
 
@@ -3458,11 +3380,11 @@ document.getElementById('btnSaveNote').addEventListener('click', async () => {
   const periodType = document.getElementById('notePeriodType').value;
   const dateLabel = document.getElementById('noteDateLabel').value.trim() || new Date().toLocaleDateString('vi-VN');
   const note = document.getElementById('noteText').value.trim();
-
   notesList.push({ ...t, periodType, dateLabel, note, createdAt: new Date().toISOString() });
   localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
   renderNotes();
   notify(`Đã lưu NOTE theo ${periodType} (${dateLabel})`);
+  broadcastFastEvent('notes', notesList);
   await syncKVToSupabase('finance_notes', notesList);
 });
 
@@ -3470,28 +3392,16 @@ document.getElementById('btnAiAnalyzeNotes').addEventListener('click', () => {
   const chatSec = document.getElementById('ai-chat');
   chatSec.scrollIntoView({ behavior: 'smooth' });
   triggerSectionHighlight(chatSec);
-  if (!notesList.length) {
-    appendChat('ai', 'Hiện chưa có NOTE tài chính nào để phân tích.');
-    return;
-  }
+  if (!notesList.length) { appendChat('ai', 'Hiện chưa có NOTE tài chính nào để phân tích.'); return; }
   const totalRev = notesList.reduce((s, x) => s + x.revenue, 0);
   const totalCst = notesList.reduce((s, x) => s + x.totalCost, 0);
   const totalPrf = notesList.reduce((s, x) => s + x.profit, 0);
-  const summary =
-    `[AI Phân tích ${notesList.length} bản ghi NOTE]\n` +
-    `• Tổng doanh thu: ${fmtVnd(totalRev)}\n` +
-    `• Tổng chi phí: ${fmtVnd(totalCst)}\n` +
-    `• Tổng lợi nhuận: ${fmtVnd(totalPrf)}`;
-  appendChat('ai', summary);
+  appendChat('ai', `[AI Phân tích ${notesList.length} bản ghi NOTE]\n• Tổng doanh thu: ${fmtVnd(totalRev)}\n• Tổng chi phí: ${fmtVnd(totalCst)}\n• Tổng lợi nhuận: ${fmtVnd(totalPrf)}`);
 });
 
-// ================= GHI CHÚ CÁ NHÂN =================
 function renderPersonalNotes() {
   const container = document.getElementById('personalNotesList');
-  if (!personalNotes.length) {
-    container.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có ghi chú cá nhân nào.</div>';
-    return;
-  }
+  if (!personalNotes.length) { container.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có ghi chú cá nhân nào.</div>'; return; }
   container.innerHTML = personalNotes.slice().reverse().map((item, revIdx) => {
     const realIndex = personalNotes.length - 1 - revIdx;
     return `
@@ -3501,7 +3411,7 @@ function renderPersonalNotes() {
           <strong style="display:block;font-size:13.5px;margin-bottom:4px">${escapeHtml(item.title)}</strong>
           <div style="font-size:12.5px;color:#cfe4d5;white-space:pre-line;line-height:1.55">${escapeHtml(item.body)}</div>
         </div>
-        <button class="btn ghost" type="button" onclick="deletePersonalNote(${realIndex})" title="Xóa ghi chú" style="padding:6px 9px;color:var(--red)">✕</button>
+        <button class="btn ghost" type="button" onclick="deletePersonalNote(${realIndex})" style="padding:6px 9px;color:var(--red)">✕</button>
       </div>
     `;
   }).join('');
@@ -3511,100 +3421,34 @@ window.deletePersonalNote = async function(index) {
   personalNotes.splice(index, 1);
   localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
   renderPersonalNotes();
-  notify('Đã xóa ghi chú cá nhân');
+  broadcastFastEvent('pnotes', personalNotes);
   await syncKVToSupabase('personal_notes', personalNotes);
 };
 
 document.getElementById('btnClearAllPersonalNotes')?.addEventListener('click', async () => {
-  if (!personalNotes.length) { notify('Không có ghi chú cá nhân nào để xóa.'); return; }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ ghi chú cá nhân không?')) return;
+  if (!personalNotes.length || !confirm('Xóa toàn bộ ghi chú cá nhân?')) return;
   personalNotes = [];
   localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
   renderPersonalNotes();
-  notify('Đã xóa toàn bộ ghi chú cá nhân!');
+  broadcastFastEvent('pnotes', personalNotes);
   await syncKVToSupabase('personal_notes', personalNotes);
-});
-
-document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
-  if (!weeklyTasks.length) { notify('Không có đầu việc nào trong tuần để xóa.'); return; }
-  if (!confirm('Bạn có chắc muốn xóa toàn bộ đầu việc theo dõi tuần không?')) return;
-  weeklyTasks = [];
-  saveWeeklyLocal();
-  renderWeeklyTracker();
-  notify('Đã xóa toàn bộ đầu việc tuần!');
-  await syncKVToSupabase('weekly_tracker', weeklyTasks);
 });
 
 document.getElementById('btnAddPersonalNote').addEventListener('click', async () => {
   const title = document.getElementById('pNoteTitle').value.trim() || 'Ghi chú vườn';
   const tag = document.getElementById('pNoteTag').value;
   const body = document.getElementById('pNoteBody').value.trim();
-  if (!body) {
-    notify('Hãy nhập nội dung ghi chú cá nhân trước khi lưu.');
-    return;
-  }
+  if (!body) { notify('Hãy nhập nội dung ghi chú cá nhân.'); return; }
   personalNotes.push({ title, tag, body, time: new Date().toLocaleString('vi-VN') });
   localStorage.setItem('farmcare_personal_notes_v1', JSON.stringify(personalNotes));
   document.getElementById('pNoteTitle').value = '';
   document.getElementById('pNoteBody').value = '';
   renderPersonalNotes();
-  notify('Đã lưu ghi chú cá nhân!');
+  notify('Đã lưu & đồng bộ ghi chú cá nhân!');
+  broadcastFastEvent('pnotes', personalNotes);
   await syncKVToSupabase('personal_notes', personalNotes);
 });
 
-// ================= ANIMATION CHUYỂN TIẾP =================
-function triggerSectionHighlight(el) {
-  if (!el) return;
-  el.classList.remove('section-highlight');
-  void el.offsetWidth;
-  el.classList.add('section-highlight');
-}
-
-function revealSectionsInView() {
-  const vh = window.innerHeight || 900;
-  document.querySelectorAll('.anim-section').forEach(sec => {
-    const rect = sec.getBoundingClientRect();
-    if (rect.top < vh * 0.96) sec.classList.add('in-view');
-  });
-}
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('in-view');
-  });
-}, { threshold: 0.02 });
-
-document.querySelectorAll('.anim-section').forEach(sec => observer.observe(sec));
-window.addEventListener('scroll', revealSectionsInView, { passive: true });
-window.addEventListener('resize', revealSectionsInView, { passive: true });
-setTimeout(revealSectionsInView, 120);
-setTimeout(() => {
-  document.querySelectorAll('.anim-section').forEach(sec => sec.classList.add('in-view'));
-}, 1800);
-
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const target = document.querySelector(btn.dataset.target);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      triggerSectionHighlight(target);
-    }
-  });
-});
-
-const now = new Date();
-document.getElementById('noteDateLabel').value =
-  `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
-
-renderEnv();
-renderLcdPreview();
-recalcFinance();
-renderNotes();
-renderPersonalNotes();
-
-// ================= THEO DÕI TUẦN =================
 const WEEK_DAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 const DEFAULT_WEEK_TASKS = [
   { id: 'w1', day: 'Thứ 2', title: 'Kiểm tra cảm biến DHT22, BH1750 & độ ẩm đất P1–P2', note: 'Đối chiếu số liệu thực tế với LCD I2C', done: false },
@@ -3615,9 +3459,7 @@ const DEFAULT_WEEK_TASKS = [
 let weeklyTasks = JSON.parse(localStorage.getItem('farmcare_weekly_v1') || 'null');
 if (!Array.isArray(weeklyTasks)) weeklyTasks = DEFAULT_WEEK_TASKS.slice();
 
-function saveWeeklyLocal() {
-  localStorage.setItem('farmcare_weekly_v1', JSON.stringify(weeklyTasks));
-}
+function saveWeeklyLocal() { localStorage.setItem('farmcare_weekly_v1', JSON.stringify(weeklyTasks)); }
 
 function renderWeeklyTracker() {
   const listEl = document.getElementById('weeklyTasksList');
@@ -3639,20 +3481,12 @@ function renderWeeklyTracker() {
       const items = weeklyTasks.filter(t => t.day === day);
       const dayDone = items.filter(t => t.done).length;
       const allDayDone = items.length > 0 && dayDone === items.length;
-      return `
-        <div class="day-chip ${allDayDone ? 'done' : ''}">
-          <strong>${day}</strong>
-          <span>${items.length ? `${dayDone}/${items.length} xong` : 'Trống'}</span>
-        </div>
-      `;
+      return `<div class="day-chip ${allDayDone ? 'done' : ''}"><strong>${day}</strong><span>${items.length ? `${dayDone}/${items.length} xong` : 'Trống'}</span></div>`;
     }).join('');
   }
 
   if (!listEl) return;
-  if (!weeklyTasks.length) {
-    listEl.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có đầu việc nào trong tuần.</div>';
-    return;
-  }
+  if (!weeklyTasks.length) { listEl.innerHTML = '<div class="metric-foot" style="margin-top:10px">Chưa có đầu việc nào trong tuần.</div>'; return; }
 
   listEl.innerHTML = weeklyTasks.map((item, idx) => `
     <div class="week-task-item ${item.done ? 'completed' : ''}">
@@ -3663,7 +3497,7 @@ function renderWeeklyTracker() {
       </div>
       <div style="display:flex;gap:6px;flex:none">
         <button class="btn ${item.done ? 'ghost' : 'primary'}" type="button" onclick="toggleWeekTask(${idx})" style="padding:7px 10px">${item.done ? '↺ Mở lại' : '✓ Xong'}</button>
-        <button class="btn ghost" type="button" onclick="deleteWeekTask(${idx})" title="Xóa" style="padding:7px 9px;color:var(--red)">✕</button>
+        <button class="btn ghost" type="button" onclick="deleteWeekTask(${idx})" style="padding:7px 9px;color:var(--red)">✕</button>
       </div>
     </div>
   `).join('');
@@ -3674,6 +3508,7 @@ window.toggleWeekTask = async function(index) {
   weeklyTasks[index].done = !weeklyTasks[index].done;
   saveWeeklyLocal();
   renderWeeklyTracker();
+  broadcastFastEvent('weekly', weeklyTasks);
   await syncKVToSupabase('weekly_tracker', weeklyTasks);
 };
 
@@ -3681,31 +3516,38 @@ window.deleteWeekTask = async function(index) {
   weeklyTasks.splice(index, 1);
   saveWeeklyLocal();
   renderWeeklyTracker();
-  notify('Đã xóa đầu việc khỏi mục Theo dõi tuần');
+  broadcastFastEvent('weekly', weeklyTasks);
   await syncKVToSupabase('weekly_tracker', weeklyTasks);
 };
+
+document.getElementById('btnClearAllWeekTasks')?.addEventListener('click', async () => {
+  if (!weeklyTasks.length || !confirm('Xóa toàn bộ đầu việc tuần?')) return;
+  weeklyTasks = [];
+  saveWeeklyLocal();
+  renderWeeklyTracker();
+  broadcastFastEvent('weekly', weeklyTasks);
+  await syncKVToSupabase('weekly_tracker', weeklyTasks);
+});
 
 document.getElementById('btnAddWeekTask').addEventListener('click', async () => {
   const titleInp = document.getElementById('weekTaskTitle');
   const daySel = document.getElementById('weekTaskDay');
   const noteInp = document.getElementById('weekTaskNote');
   const title = titleInp.value.trim();
-  if (!title) {
-    notify('Hãy nhập tên đầu việc cần theo dõi trong tuần.');
-    return;
-  }
+  if (!title) { notify('Hãy nhập tên đầu việc.'); return; }
   weeklyTasks.push({ id: 'w_' + Date.now(), day: daySel.value, title, note: noteInp.value.trim(), done: false });
   titleInp.value = '';
   noteInp.value = '';
   saveWeeklyLocal();
   renderWeeklyTracker();
   notify(`Đã thêm việc vào ${daySel.value}`);
+  broadcastFastEvent('weekly', weeklyTasks);
   await syncKVToSupabase('weekly_tracker', weeklyTasks);
 });
 
 renderWeeklyTracker();
 
-// ================= CLOUD SUPABASE =================
+// ================= 9. CLOUD SUPABASE REALTIME TỐC ĐỘ CAO (< 250MS) =================
 const DEFAULT_SB_URL = 'https://alytgkcwktcxeedoozqt.supabase.co';
 const DEFAULT_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFseXRna2N3a3RjeGVlZG9venF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjMyMTgsImV4cCI6MjExMTY5OTIxOH0.HEEF8kn4eVn1XVWgLVLRQQAfndgPD-m3SS_MIsi2f1k';
 const DEFAULT_SB_BUCKET = 'FarmCare';
@@ -3717,20 +3559,17 @@ let sbRealtimeChannel = null;
 let sbPollTimer = null;
 let lastAppliedRemoteCmdId = null;
 let lastPublishedLiveTs = 0;
-
-function isBleActuallyConnected() {
-  return Boolean(writeChar && bleDevice && bleDevice.gatt && bleDevice.gatt.connected);
-}
+let lastLocalControlTs = 0;
 
 function setCloudUI(connected, labelText) {
   const statusBadge = document.getElementById('cloudStatus');
   const pill = document.getElementById('cloudPill');
   if (connected) {
-    statusBadge.textContent = labelText || 'Cloud: Song song Online';
+    statusBadge.textContent = labelText || 'Cloud: Đồng bộ Tốc độ cao';
     statusBadge.style.borderColor = '#367c50';
     statusBadge.style.background = '#173b28';
     statusBadge.style.color = '#9be6a8';
-    pill.textContent = 'Trực tuyến · Đồng bộ song song';
+    pill.textContent = 'Trực tuyến · Realtime < 0.3s';
     pill.className = 'pill';
   } else {
     statusBadge.textContent = labelText || 'Cloud: Cục bộ';
@@ -3754,11 +3593,19 @@ function updateLiveBridgeButtonUI() {
   btn.className = liveBridgeEnabled ? 'btn warn-btn' : 'btn ghost';
 }
 
+function broadcastFastEvent(eventType, dataPayload) {
+  if (!sbRealtimeChannel || !liveBridgeEnabled) return;
+  try {
+    sbRealtimeChannel.send({
+      type: 'broadcast',
+      event: eventType,
+      payload: { sender: DEVICE_INSTANCE_ID, data: dataPayload, ts: Date.now() }
+    });
+  } catch (e) {}
+}
+
 function savePlantsLocal() {
-  const payload = {
-    P1: { name: sys.plants.P1.name || '' },
-    P2: { name: sys.plants.P2.name || '' }
-  };
+  const payload = { P1: { name: sys.plants.P1.name || '' }, P2: { name: sys.plants.P2.name || '' } };
   try { localStorage.setItem('farmcare_plants_meta_v1', JSON.stringify(payload)); } catch (e) {}
 }
 
@@ -3785,17 +3632,15 @@ async function syncKVToSupabase(key, valueObj) {
       .from('farmcare_store')
       .upsert({ key, value: valueObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
     if (error) throw error;
-    logSb(`Đã đồng bộ "${key}" lên Supabase Cloud.`);
+    logSb(`Đã đồng bộ "${key}" lên Cloud.`);
   } catch (err) {
     logSb(`Lỗi đồng bộ "${key}": ${err.message}`);
   }
 }
 
-async function syncPlantMetaToSupabase(id) {
-  const payload = {
-    P1: { name: sys.plants.P1.name || '' },
-    P2: { name: sys.plants.P2.name || '' }
-  };
+async function syncPlantMetaToSupabase() {
+  const payload = { P1: { name: sys.plants.P1.name || '' }, P2: { name: sys.plants.P2.name || '' } };
+  broadcastFastEvent('plants_meta', payload);
   await syncKVToSupabase('plants_meta', payload);
   await publishLiveSystemState(true);
 }
@@ -3815,12 +3660,10 @@ function buildCompactPlantsSnapshot() {
   return out;
 }
 
-let lastLocalControlTs = 0;
-
 async function publishLiveSystemState(force = false) {
   if (!sbClient || !liveBridgeEnabled || !isBleActuallyConnected()) return;
   const nowTs = Date.now();
-  if (!force && nowTs - lastPublishedLiveTs < 450) return;
+  if (!force && nowTs - lastPublishedLiveTs < 300) return;
   lastPublishedLiveTs = nowTs;
 
   const payload = {
@@ -3838,6 +3681,8 @@ async function publishLiveSystemState(force = false) {
     plants: buildCompactPlantsSnapshot()
   };
 
+  broadcastFastEvent('live_state', payload);
+
   try {
     await sbClient
       .from('farmcare_store')
@@ -3854,7 +3699,7 @@ function applyRemoteSystemState(val) {
   if (typeof val.mqRaw === 'number') sys.mqRaw = val.mqRaw;
   if (typeof val.rain === 'boolean') sys.rain = val.rain;
 
-  const inControlCooldown = (Date.now() - lastLocalControlTs) < 3500;
+  const inControlCooldown = (Date.now() - lastLocalControlTs) < 2500;
   if (!inControlCooldown) {
     if (typeof val.lcdMode === 'number') sys.lcdMode = val.lcdMode;
     if (typeof val.plantConnIdx === 'number') sys.plantConnIdx = val.plantConnIdx;
@@ -3907,15 +3752,13 @@ async function dispatchRemoteOrDirectCmd(cmd, localUpdater) {
       cmd,
       sentAt: Date.now()
     };
+    broadcastFastEvent('remote_cmd', cmdObj);
     try {
-      const { error } = await sbClient
+      await sbClient
         .from('farmcare_store')
         .upsert({ key: 'remote_ble_cmd', value: cmdObj, updated_at: new Date().toISOString() }, { onConflict: 'key' });
-      if (error) throw error;
       logSb(`Đã gửi lệnh từ xa: ${cmd}`);
-    } catch (e) {
-      logSb('Lỗi gửi lệnh từ xa: ' + e.message);
-    }
+    } catch (e) {}
   }
 }
 
@@ -3957,6 +3800,22 @@ async function handleIncomingRemoteCmd(cmdObj, isInitialLoad = false) {
   await publishLiveSystemState(true);
 }
 
+function applyIncomingCamConfig(remoteCam) {
+  if (!remoteCam || typeof remoteCam !== 'object') return;
+  camConfigState = {
+    ...camConfigState,
+    ...remoteCam,
+    plants: {
+      P1: { ...camConfigState.plants.P1, ...(remoteCam.plants?.P1 || {}) },
+      P2: { ...camConfigState.plants.P2, ...(remoteCam.plants?.P2 || {}) }
+    },
+    USB: { ...camConfigState.USB, ...(remoteCam.USB || {}) }
+  };
+  localStorage.setItem(CAMERA_SYNC_KEY, JSON.stringify(camConfigState));
+  applyCropAndInputBadges();
+  refreshIndependentCameraSelects();
+}
+
 function applyStoreRowsToUI(rows) {
   const map = {};
   (rows || []).forEach(row => { map[row.key] = row.value; });
@@ -3982,21 +3841,7 @@ function applyStoreRowsToUI(rows) {
     applySchedulesToUI();
   }
   if (map.camera_crop_usb_sync && typeof map.camera_crop_usb_sync === 'object') {
-    const remoteCam = map.camera_crop_usb_sync;
-    if ((remoteCam.updatedAt || 0) >= (camConfigState.updatedAt || 0)) {
-      camConfigState = {
-        ...camConfigState,
-        ...remoteCam,
-        plants: {
-          P1: { ...camConfigState.plants.P1, ...(remoteCam.plants?.P1 || {}) },
-          P2: { ...camConfigState.plants.P2, ...(remoteCam.plants?.P2 || {}) }
-        },
-        USB: { ...camConfigState.USB, ...(remoteCam.USB || {}) }
-      };
-      localStorage.setItem(CAMERA_SYNC_KEY, JSON.stringify(camConfigState));
-      applyCropAndInputBadges();
-      refreshIndependentCameraSelects();
-    }
+    applyIncomingCamConfig(map.camera_crop_usb_sync);
   }
   if (map.plant_history_30d && Array.isArray(map.plant_history_30d.days)) {
     plantHistoryStore = map.plant_history_30d;
@@ -4021,38 +3866,32 @@ function applyStoreRowsToUI(rows) {
   if (map.live_system_state && !isBleActuallyConnected()) {
     applyRemoteSystemState(map.live_system_state);
   }
+  ['USB', 'P1', 'P2'].forEach(slot => {
+    if (map[`live_frame_${slot}`]) {
+      applyIncomingRemoteCameraFrame(map[`live_frame_${slot}`]);
+    }
+  });
 }
 
-async function pollLiveBridgeOnce() {
+async function pollFastStateAndFrames() {
   if (!sbClient || !liveBridgeEnabled) return;
   try {
+    const keysToFetch = ['live_system_state', 'remote_ble_cmd', 'camera_crop_usb_sync', 'live_frame_USB', 'live_frame_P1', 'live_frame_P2'];
     const { data, error } = await sbClient
       .from('farmcare_store')
       .select('key, value')
-      .in('key', ['live_system_state', 'remote_ble_cmd', 'plants_meta', 'finance_notes', 'personal_notes', 'weekly_tracker', 'device_schedules', 'plant_history_30d', 'camera_crop_usb_sync']);
+      .in('key', keysToFetch);
     if (error || !data) return;
 
     const map = {};
     data.forEach(r => { map[r.key] = r.value; });
 
-    if (map.remote_ble_cmd && isBleActuallyConnected()) {
-      await handleIncomingRemoteCmd(map.remote_ble_cmd);
-    }
-    if (map.live_system_state && !isBleActuallyConnected()) {
-      applyRemoteSystemState(map.live_system_state);
-    }
-    if (map.camera_crop_usb_sync && (map.camera_crop_usb_sync.updatedAt || 0) > (camConfigState.updatedAt || 0)) {
-      applyStoreRowsToUI([{ key: 'camera_crop_usb_sync', value: map.camera_crop_usb_sync }]);
-    }
-    if (map.plant_history_30d && Array.isArray(map.plant_history_30d.days)) {
-      const remoteLen = map.plant_history_30d.days.length;
-      const localLen = plantHistoryStore.days.length;
-      if (remoteLen !== localLen) {
-        plantHistoryStore = map.plant_history_30d;
-        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(plantHistoryStore));
-        renderPlantHistoryDays();
-      }
-    }
+    if (map.remote_ble_cmd && isBleActuallyConnected()) await handleIncomingRemoteCmd(map.remote_ble_cmd);
+    if (map.live_system_state && !isBleActuallyConnected()) applyRemoteSystemState(map.live_system_state);
+    if (map.camera_crop_usb_sync) applyIncomingCamConfig(map.camera_crop_usb_sync);
+    ['USB', 'P1', 'P2'].forEach(slot => {
+      if (map[`live_frame_${slot}`]) applyIncomingRemoteCameraFrame(map[`live_frame_${slot}`]);
+    });
   } catch (e) {}
 }
 
@@ -4066,7 +3905,42 @@ function setupSupabaseRealtimeBridge() {
 
   try {
     sbRealtimeChannel = sbClient
-      .channel('farmcare-live-sync')
+      .channel('farmcare-fast-sync-v2', { config: { broadcast: { self: false } } })
+      .on('broadcast', { event: 'live_cam_frame' }, ({ payload }) => {
+        if (payload?.data) applyIncomingRemoteCameraFrame(payload.data);
+      })
+      .on('broadcast', { event: 'live_state' }, ({ payload }) => {
+        if (payload?.data && !isBleActuallyConnected()) applyRemoteSystemState(payload.data);
+      })
+      .on('broadcast', { event: 'remote_cmd' }, async ({ payload }) => {
+        if (payload?.data && isBleActuallyConnected()) await handleIncomingRemoteCmd(payload.data);
+      })
+      .on('broadcast', { event: 'cam_cfg' }, ({ payload }) => {
+        if (payload?.data) applyIncomingCamConfig(payload.data);
+      })
+      .on('broadcast', { event: 'schedules' }, ({ payload }) => {
+        if (payload?.data) {
+          plantSchedules = { ...plantSchedules, ...payload.data };
+          localStorage.setItem(SCHED_STORAGE_KEY, JSON.stringify(plantSchedules));
+          applySchedulesToUI();
+        }
+      })
+      .on('broadcast', { event: 'plants_meta' }, ({ payload }) => {
+        if (payload?.data) applyStoreRowsToUI([{ key: 'plants_meta', value: payload.data }]);
+      })
+      .on('broadcast', { event: 'notes' }, ({ payload }) => {
+        if (Array.isArray(payload?.data)) applyStoreRowsToUI([{ key: 'finance_notes', value: payload.data }]);
+      })
+      .on('broadcast', { event: 'pnotes' }, ({ payload }) => {
+        if (Array.isArray(payload?.data)) applyStoreRowsToUI([{ key: 'personal_notes', value: payload.data }]);
+      })
+      .on('broadcast', { event: 'weekly' }, ({ payload }) => {
+        if (Array.isArray(payload?.data)) applyStoreRowsToUI([{ key: 'weekly_tracker', value: payload.data }]);
+      })
+      .on('broadcast', { event: 'history_updated' }, async () => {
+        const { data } = await sbClient.from('farmcare_store').select('key, value').eq('key', 'plant_history_30d').single();
+        if (data?.value) applyStoreRowsToUI([data]);
+      })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'farmcare_store' }, async (payload) => {
         const row = payload?.new;
         if (!row || !row.key) return;
@@ -4081,12 +3955,12 @@ function setupSupabaseRealtimeBridge() {
       .subscribe();
   } catch (e) {}
 
-  pollLiveBridgeOnce();
+  pollFastStateAndFrames();
   sbPollTimer = setInterval(async () => {
     if (!liveBridgeEnabled || !sbClient) return;
     if (isBleActuallyConnected()) await publishLiveSystemState(true);
-    await pollLiveBridgeOnce();
-  }, 2500);
+    await pollFastStateAndFrames();
+  }, 1500);
 }
 
 async function initSupabaseConnection(autoPull = true) {
@@ -4102,7 +3976,7 @@ async function initSupabaseConnection(autoPull = true) {
   try {
     sbClient = window.supabase.createClient(url, key);
     localStorage.setItem('farmcare_sb_cfg_v1', JSON.stringify({ url, key, bucket }));
-    const { data: probeData, error: probeErr } = await sbClient.from('farmcare_store').select('key, value').limit(25);
+    const { data: probeData, error: probeErr } = await sbClient.from('farmcare_store').select('key, value').limit(30);
     if (probeErr) throw probeErr;
 
     const existingCmdRow = (probeData || []).find(r => r.key === 'remote_ble_cmd');
@@ -4112,7 +3986,7 @@ async function initSupabaseConnection(autoPull = true) {
     if (autoPull && probeData) applyStoreRowsToUI(probeData);
     setupSupabaseRealtimeBridge();
     if (isBleActuallyConnected()) await publishLiveSystemState(true);
-    logSb('Đã kết nối & đồng bộ bảng farmcare_store thành công!');
+    logSb('Đã kết nối & kích hoạt đồng bộ Realtime tốc độ cao!');
     return true;
   } catch (err) {
     setCloudUI(false, 'Cloud: Lỗi kết nối');
@@ -4120,12 +3994,6 @@ async function initSupabaseConnection(autoPull = true) {
     return false;
   }
 }
-
-const _origParseBleLine = parseBleLine;
-parseBleLine = function(line) {
-  _origParseBleLine(line);
-  if (isBleActuallyConnected()) publishLiveSystemState(false);
-};
 
 document.getElementById('btnConnectSupabase').addEventListener('click', () => initSupabaseConnection(true));
 document.getElementById('btnPushAllSupabase').addEventListener('click', async () => {
@@ -4136,9 +4004,10 @@ document.getElementById('btnPushAllSupabase').addEventListener('click', async ()
   await syncKVToSupabase('device_schedules', plantSchedules);
   await syncKVToSupabase('camera_crop_usb_sync', camConfigState);
   await syncKVToSupabase('plant_history_30d', plantHistoryStore);
-  await syncPlantMetaToSupabase('P1');
+  await syncPlantMetaToSupabase();
+  await pushActiveWebcamFramesOnce();
   await publishLiveSystemState(true);
-  notify('Đã đẩy toàn bộ dữ liệu (bao gồm Lịch sử Camera, Crop & Hẹn giờ) lên Cloud!');
+  notify('Đã đẩy toàn bộ dữ liệu & hình ảnh Camera lên Cloud!');
 });
 
 document.getElementById('btnToggleLiveBridge')?.addEventListener('click', () => {
@@ -4163,10 +4032,46 @@ function updateGeminiDevStatus(mode) {
   el.textContent = keyVal ? 'Gemini API: Đã cấu hình Key' : 'Gemini API: Sẵn sàng';
 }
 
-loadPlantsLocal();
-initSupabaseConnection(true);
+// ================= 10. ANIMATION, SPLASH, BIỂU ĐỒ & MỤC IIIa =================
+function triggerSectionHighlight(el) {
+  if (!el) return;
+  el.classList.remove('section-highlight');
+  void el.offsetWidth;
+  el.classList.add('section-highlight');
+}
 
-// ================= WELCOME SPLASH & SLIDE LOGO =================
+function revealSectionsInView() {
+  const vh = window.innerHeight || 900;
+  document.querySelectorAll('.anim-section').forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < vh * 0.96) sec.classList.add('in-view');
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('in-view');
+  });
+}, { threshold: 0.02 });
+
+document.querySelectorAll('.anim-section').forEach(sec => observer.observe(sec));
+window.addEventListener('scroll', revealSectionsInView, { passive: true });
+window.addEventListener('resize', revealSectionsInView, { passive: true });
+setTimeout(revealSectionsInView, 100);
+setTimeout(() => document.querySelectorAll('.anim-section').forEach(sec => sec.classList.add('in-view')), 1200);
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.querySelector(btn.dataset.target);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      triggerSectionHighlight(target);
+    }
+  });
+});
+
 (function initWelcomeSplash() {
   const splash = document.getElementById('farmcareWelcomeSplash');
   const btnEnter = document.getElementById('btnEnterFarmCare');
@@ -4179,7 +4084,7 @@ initSupabaseConnection(true);
   }
   if (btnEnter) btnEnter.addEventListener('click', (e) => { e.stopPropagation(); dismissSplash(); });
   splash.addEventListener('click', dismissSplash);
-  setTimeout(dismissSplash, 1400);
+  setTimeout(dismissSplash, 700);
 })();
 
 (function initSidebarLogoSlideSwitch() {
@@ -4212,7 +4117,6 @@ initSupabaseConnection(true);
   if (btnBack) btnBack.addEventListener('click', hideGithubSlide);
 })();
 
-// ================= SƠ ĐỒ CỘT & SƠ ĐỒ TRÒN 2 CÂY =================
 (function initSplitCharts() {
   const DAILY_KEY = 'farmcare_daily_bars_v1';
   const WEEK_RING_KEY = 'farmcare_two_plants_week_rings_v1';
@@ -4244,604 +4148,97 @@ initSupabaseConnection(true);
       const v = Number(d[metric] ?? 0);
       const pct = Math.max(8, Math.round((v / maxVal) * 100));
       const todayClass = d.isToday || i === items.length - 1 ? ' is-today' : '';
-      return `<div class="dbar-group"><div class="dbar-val">${fmtMetric(v)}</div><div class="dbar-col-wrap"><div class="dbar-col${todayClass}" style="height:${pct}%"></div></div><div class="dbar-day${todayClass}">${escapeHtml(d.label)}</div></div>`;
+      return `
+        <div class="dbar-group">
+          <span class="dbar-val">${fmtMetric(v)}</span>
+          <div class="dbar-col-wrap"><div class="dbar-col${todayClass}" style="height:${pct}%"></div></div>
+          <span class="dbar-day${todayClass}">${escapeHtml(d.label)}</span>
+        </div>`;
     }).join('');
 
-    const n = items.length;
-    const todayV = n >= 1 ? Number(items[n - 1][metric] ?? 0) : 0;
-    const yestV  = n >= 2 ? Number(items[n - 2][metric] ?? 0) : 0;
-    const prev2V = n >= 3 ? Number(items[n - 3][metric] ?? 0) : 0;
-    const diff = todayV - yestV;
-    const sign = diff > 0 ? '+' : '';
-
-    const cmpT = document.getElementById('cmpTodayVal');
-    const cmpY = document.getElementById('cmpYesterdayVal');
-    const cmpB = document.getElementById('cmpBeforeVal');
-    if (cmpT) cmpT.textContent = fmtMetric(todayV);
-    if (cmpY) cmpY.textContent = fmtMetric(yestV);
-    if (cmpB) cmpB.textContent = `${fmtMetric(prev2V)} (${sign}${diff.toFixed(metric === 'water' ? 1 : 0)}${unit})`;
-  }
-
-  function updateSingleRing(plantId, arr, colorHex) {
-    const circumference = 2 * Math.PI * 50;
-    const latest = arr[arr.length - 1] || { score: 0 };
-    const pct = Math.max(0, Math.min(100, Number(latest.score || 0)));
-    const circleEl = document.getElementById('ringCircle' + plantId);
-    const scoreEl = document.getElementById('ringScore' + plantId);
-    const stEl = document.getElementById('ringStatus' + plantId);
-    const pillsEl = document.getElementById('weekPills' + plantId);
-    if (circleEl) {
-      circleEl.style.strokeDashoffset = String(circumference - (pct / 100) * circumference);
-      circleEl.style.stroke = colorHex;
-    }
-    if (scoreEl) scoreEl.textContent = `${pct}%`;
-    if (stEl) stEl.textContent = pct >= 60 ? 'Ổn định' : pct >= 35 ? 'Theo dõi' : 'Đất khô';
-    if (pillsEl) {
-      pillsEl.innerHTML = arr.map((w, idx) => `<span class="w-pill${idx === arr.length - 1 ? ' newest' : ''}">${escapeHtml(w.weekLabel)}: ${w.score}%</span>`).join('');
+    const todayObj = items[items.length - 1] || {};
+    const yestObj = items[items.length - 2] || {};
+    const befObj = items[items.length - 3] || {};
+    if (document.getElementById('cmpTodayVal')) document.getElementById('cmpTodayVal').textContent = fmtMetric(todayObj[metric]);
+    if (document.getElementById('cmpYesterdayVal')) document.getElementById('cmpYesterdayVal').textContent = fmtMetric(yestObj[metric]);
+    if (document.getElementById('cmpBeforeVal')) {
+      const diff = Number(todayObj[metric] || 0) - Number(yestObj[metric] || 0);
+      document.getElementById('cmpBeforeVal').textContent = `${fmtMetric(befObj[metric])} (${diff >= 0 ? '+' : ''}${fmtMetric(diff)})`;
     }
   }
 
-  function renderTwoPlantCircularWeeks() {
-    updateSingleRing('P1', ringWeeks.P1, '#45b875');
-    updateSingleRing('P2', ringWeeks.P2, '#f3c969');
+  function renderTwoPlantsRings() {
+    ['P1', 'P2'].forEach((id, idx) => {
+      const list = ringWeeks[id] || [];
+      const latest = list[list.length - 1] || { score: sys.plants[id].moist };
+      const score = Math.max(0, Math.min(100, Math.round(latest.score)));
+      const circle = document.getElementById('ringCircle' + id);
+      const scoreEl = document.getElementById('ringScore' + id);
+      const statusEl = document.getElementById('ringStatus' + id);
+      const titleEl = document.getElementById('ringTitle' + id);
+      const pillsEl = document.getElementById('weekPills' + id);
+
+      if (titleEl) titleEl.textContent = sys.plants[id].name ? `${sys.plants[id].name} (${id})` : `Cây ${idx + 1} (${id})`;
+      if (circle) circle.style.strokeDashoffset = (314.16 * (1 - score / 100)).toFixed(2);
+      if (scoreEl) scoreEl.textContent = `${score}%`;
+      if (statusEl) statusEl.textContent = score >= 65 ? 'Ổn định' : 'Theo dõi';
+      if (pillsEl) {
+        pillsEl.innerHTML = list.map((w, i) => `<span class="w-pill${i === list.length - 1 ? ' newest' : ''}">${escapeHtml(w.weekLabel)}: ${w.score}%</span>`).join('');
+      }
+    });
   }
 
   document.getElementById('dailyMetricSelect')?.addEventListener('change', renderDailyBarChart);
   document.getElementById('btnSnapshotToday')?.addEventListener('click', () => {
-    const avgMoist = Math.round(((sys.plants.P1?.moist ?? 65) + (sys.plants.P2?.moist ?? 40)) / 2);
-    dailySeries[dailySeries.length - 1] = { label: 'Hôm nay', water: Number((Math.max(1.2, (100 - avgMoist) * 0.08)).toFixed(1)), temp: Number(sys.temp || 29.5), moist: avgMoist, isToday: true };
+    const avgMoist = Math.round((sys.plants.P1.moist + sys.plants.P2.moist) / 2);
+    dailySeries[dailySeries.length - 1] = {
+      label: 'Hôm nay',
+      water: Number((2.5 + (100 - avgMoist) * 0.04).toFixed(1)),
+      temp: Number(sys.temp),
+      moist: avgMoist,
+      isToday: true
+    };
     localStorage.setItem(DAILY_KEY, JSON.stringify(dailySeries));
     renderDailyBarChart();
-    notify('Đã lưu mốc hôm nay!');
+    notify('Đã lưu mốc cảm biến hôm nay!');
   });
+
   document.getElementById('btnAdvanceNextWeek')?.addEventListener('click', () => {
-    ringWeeks.cycleCount = (Number(ringWeeks.cycleCount) || 1) + 1;
-    const label = `T${ringWeeks.cycleCount + 3}`;
-    if (ringWeeks.P1.length >= 4) ringWeeks.P1.shift();
-    ringWeeks.P1.push({ weekLabel: label, score: Number(sys.plants.P1?.moist ?? 65) });
-    if (ringWeeks.P2.length >= 4) ringWeeks.P2.shift();
-    ringWeeks.P2.push({ weekLabel: label, score: Number(sys.plants.P2?.moist ?? 40) });
+    ringWeeks.cycleCount = (ringWeeks.cycleCount || 1) + 1;
+    const nextNum = 4 + ringWeeks.cycleCount - 1;
+    ['P1', 'P2'].forEach(id => {
+      if (ringWeeks[id].length >= 4) ringWeeks[id].shift();
+      ringWeeks[id].push({ weekLabel: `T${nextNum}`, score: Math.max(20, Math.min(98, Math.round(sys.plants[id].moist))) });
+    });
     localStorage.setItem(WEEK_RING_KEY, JSON.stringify(ringWeeks));
-    renderTwoPlantCircularWeeks();
-    notify(`Đã chạy sang ${label} luân phiên!`);
+    renderTwoPlantsRings();
+    notify(`Đã chạy sang Tuần T${nextNum}!`);
   });
 
   renderDailyBarChart();
-  renderTwoPlantCircularWeeks();
+  renderTwoPlantsRings();
 })();
 
-// ================= 3D ANIMATION MỤC IIIa =================
-(function initThreeSections3DAnimation() {
-  const IIIA_DATA = {
-    I: { title: 'I. ĐỐI VỚI DỰ ÁN KHOA HỌC (Mục IIIa)', accent: '#79d99a', steps: [
-      { label: '1. Câu hỏi nghiên cứu', heading: 'I.1. Câu hỏi nghiên cứu', bullets: ['Thuyết minh rõ đóng góp của dự án vào giám sát vi khí hậu & độ ẩm đất thích ứng khô hạn.', 'Xác định mục tiêu cụ thể, định lượng được.'] },
-      { label: '2. Thiết kế & phương pháp', heading: 'I.2. Thiết kế và phương pháp nghiên cứu', bullets: ['Thiết kế kế hoạch nghiên cứu bám sát mục tiêu.', 'Thu thập số liệu cảm biến & camera theo tham số rõ ràng.'] },
-      { label: '3. Thực hiện & dữ liệu', heading: 'I.3. Thu thập, phân tích và giải thích dữ liệu', bullets: ['Tổng hợp, phân tích số liệu & hình ảnh theo dõi 30 ngày.', 'Đánh giá kết quả theo mục tiêu nghiên cứu.'] },
-      { label: '4. Kết quả & ứng dụng', heading: 'I.4. Kết quả, kết luận và ứng dụng', bullets: ['Giá trị thực tiễn cho nông nghiệp thông minh & học tập.', 'Định hướng mở rộng mô hình.'] },
-      { label: 'Tổng hợp Khoa học', heading: 'Tóm tắt luồng nghiên cứu Khoa học', bullets: ['Câu hỏi → Phương pháp → Dữ liệu thực nghiệm → Kết luận & Ứng dụng.'] }
-    ]},
-    II: { title: 'II. ĐỐI VỚI DỰ ÁN KỸ THUẬT (Mục IIIa)', accent: '#f3c969', steps: [
-      { label: '1. Vấn đề & tiêu chí', heading: 'II.1. Vấn đề cần giải quyết', bullets: ['Tự động hóa tưới tiêu, chiếu sáng & giám sát hình ảnh từ xa.', 'Tiêu chí ổn định, tiết kiệm nước/điện, dễ vận hành.'] },
-      { label: '2. Thiết kế mô hình', heading: 'II.2. Thiết kế mô hình & quy trình', bullets: ['Tích hợp ESP32 BLE, cảm biến, Webcam USB & Cloud Supabase.'] },
-      { label: '3. Chế tạo & kiểm tra', heading: 'II.3. Chế tạo và kiểm thử thực tế', bullets: ['Kiểm tra bơm hẹn giờ, đèn quang hợp & chu kỳ chụp 12 giờ.'] },
-      { label: '4. Kết quả & ứng dụng', heading: 'II.4. Kết quả & khả năng ứng dụng', bullets: ['Vận hành đồng bộ trên cả máy tính và điện thoại.'] },
-      { label: 'Tổng hợp Kỹ thuật', heading: 'Tóm tắt vòng đời Kỹ thuật', bullets: ['Tiêu chí → Thiết kế → Chế tạo & Thử nghiệm → Hoàn thiện.'] }
-    ]},
-    III: { title: 'III. CÁC QUY ĐỊNH KHÁC (Mục IIIa)', accent: '#7fc7e8', steps: [
-      { label: '1. Không tên/logo', heading: 'III.1. Không ghi tên trường/tác giả/logo trong báo cáo thi', bullets: ['Tuân thủ quy định ẩn danh thông tin đơn vị dự thi trong bản báo cáo nộp thi.'] },
-      { label: '2. Ảnh không mặt', heading: 'III.2. Ảnh chụp không có mặt người', bullets: ['Chỉ sử dụng ảnh thiết bị, cây trồng và sơ đồ kỹ thuật.'] },
-      { label: '3. Định dạng ≤15 trang', heading: 'III.3. Số trang & định dạng A4', bullets: ['Không quá 15 trang, Times New Roman cỡ 13, lề chuẩn 3-2-2-2 cm.'] },
-      { label: '4. Cấm link / mã QR', heading: 'III.4. Không chèn link/QR ngoài trong bản in', bullets: ['Không chèn đường dẫn hoặc mã QR dẫn ra ngoài.'] },
-      { label: '5. Trích dẫn nguồn', heading: 'III.5. Chú thích nguồn đầy đủ', bullets: ['Ghi rõ nguồn dưới mỗi ảnh và biểu đồ.'] }
-    ]}
-  };
+// ================= 11. KHỞI TẠO HỆ THỐNG =================
+document.getElementById('noteDateLabel').value = new Date().toLocaleDateString('vi-VN');
+loadPlantsLocal();
+renderEnv();
+renderPlant('P1');
+renderPlant('P2');
+renderLcdPreview();
+recalcFinance();
+renderNotes();
+renderPersonalNotes();
 
-  document.querySelectorAll('.iii-a-panel').forEach(panel => {
-    const detailEl = panel.querySelector('.iii-a-detail');
-    const tabs = Array.from(panel.querySelectorAll('.iii-a-tab'));
-    const stepBtns = Array.from(panel.querySelectorAll('.iii-a-step-btn'));
-    const state = { sec: 'I', step: 0 };
-
-    function renderDetail() {
-      if (!detailEl) return;
-      const secObj = IIIA_DATA[state.sec] || IIIA_DATA.I;
-      const stepObj = secObj.steps[state.step] || secObj.steps[0];
-      detailEl.innerHTML = `<h4>${escapeHtml(stepObj.heading)}</h4><ul>${stepObj.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`;
-    }
-
-    tabs.forEach(btn => btn.addEventListener('click', () => {
-      state.sec = btn.dataset.sec || 'I';
-      state.step = 0;
-      tabs.forEach(t => t.classList.toggle('active', t === btn));
-      stepBtns.forEach((s, i) => s.classList.toggle('active', i === 0));
-      renderDetail();
-    }));
-
-    stepBtns.forEach(btn => btn.addEventListener('click', () => {
-      state.step = parseInt(btn.dataset.step, 10) || 0;
-      stepBtns.forEach((s, i) => s.classList.toggle('active', s === btn));
-      renderDetail();
-    }));
-
-    const canvas = panel.querySelector('.iii-a-canvas');
-    if (canvas && canvas.getContext) {
-      const ctx = canvas.getContext('2d');
-      let t = 0;
-      (function draw3d() {
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-        const secObj = IIIA_DATA[state.sec] || IIIA_DATA.I;
-        const accent = secObj.accent || '#79d99a';
-        const cx = w / 2;
-        const cy = h / 2 + 6;
-        const rot = t * 0.018 + state.step * 0.7;
-        const rx = 105;
-        const ry = 38;
-
-        ctx.strokeStyle = 'rgba(157,179,163,0.22)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const nodes = 5;
-        for (let i = 0; i < nodes; i++) {
-          const ang = rot + (i * Math.PI * 2) / nodes;
-          const x = cx + Math.cos(ang) * rx;
-          const y = cy + Math.sin(ang) * ry;
-          const depth = (Math.sin(ang) + 1) / 2;
-          const r = 6 + depth * 6;
-          const active = i === state.step;
-
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = active ? accent : `rgba(121,217,154,${0.25 + depth * 0.5})`;
-          ctx.fill();
-          if (active) {
-            ctx.strokeStyle = '#eef7ef';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-        }
-
-        ctx.fillStyle = accent;
-        ctx.font = 'bold 13px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`${secObj.title} · Bước ${state.step + 1}/5`, cx, 24);
-        t += 1;
-        requestAnimationFrame(draw3d);
-      })();
-    }
-
-    renderDetail();
-  });
-})();
-</script>
-
-
-
-<script>
-// ================= CẦU NỐI LUỒNG CAMERA TỪ MÁY TÍNH SANG ĐIỆN THOẠI =================
-(function initPcCameraStreamBridge() {
-  const STREAM_KEY = 'farmcare_pc_cam_stream_v2';
-  const viewport = document.getElementById('usbCamViewport');
-  const inputEl = document.getElementById('pcStreamUrlInput');
-  const btnApply = document.getElementById('btnApplyPcStreamUrl');
-  const btnTest = document.getElementById('btnTestPcStreamUrl');
-  const btnStop = document.getElementById('btnStopPcStreamUrl');
-  const btnAutoIp = document.getElementById('btnAutoFillLanIp');
-  const statusEl = document.getElementById('pcStreamStatusText');
-  const hintEl = document.getElementById('pcStreamHintText');
-  const badgeEl = document.getElementById('bridgeHealthBadge');
-  const offlineMsg = document.getElementById('usbCamOfflineMsg');
-  const usbVideo = document.getElementById('usbCamVideo');
-
-  function setSubtab(tab) {
-    const isHistory = tab === 'history';
-    document.getElementById('btnSubtabHistory')?.classList.toggle('active', isHistory);
-    document.getElementById('btnSubtabAssign')?.classList.toggle('active', !isHistory);
-    const pHist = document.getElementById('subtabUsbHistory');
-    const pAssign = document.getElementById('subtabUsbAssign');
-    if (pHist) pHist.style.display = isHistory ? 'block' : 'none';
-    if (pAssign) pAssign.style.display = isHistory ? 'none' : 'block';
-    if (!isHistory && typeof refreshIndependentCameraSelects === 'function') {
-      refreshIndependentCameraSelects();
-    }
-  }
-
-  document.getElementById('btnSubtabHistory')?.addEventListener('click', () => setSubtab('history'));
-  document.getElementById('btnSubtabAssign')?.addEventListener('click', () => setSubtab('assign'));
-
-  if (!viewport || !inputEl) return;
-
-  let streamImg = document.getElementById('pcRemoteStreamImg');
-  if (!streamImg) {
-    streamImg = document.createElement('img');
-    streamImg.id = 'pcRemoteStreamImg';
-    streamImg.alt = 'Luồng camera trực tiếp từ máy tính';
-    streamImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:none;transform-origin:0 0;transition:transform .12s ease-out';
-    viewport.insertBefore(streamImg, viewport.firstChild);
-  }
-
-  let pcStreamState = JSON.parse(localStorage.getItem(STREAM_KEY) || localStorage.getItem('farmcare_pc_cam_stream_v1') || 'null') || {
-    url: '',
-    active: false,
-    updatedAt: 0
-  };
-
-  let reconnectTimer = null;
-  let retryCount = 0;
-
-  function normalizeStreamUrl(raw) {
-    let u = (raw || '').trim();
-    if (!u) return '';
-    if (!/^https?:\/\//i.test(u)) {
-      if (/^\d{1,3}(\.\d{1,3}){3}(:\d+)?(\/.*)?$/.test(u)) {
-        u = 'http://' + u;
-      }
-    }
-    return u;
-  }
-
-  function setBridgeBadge(text, cls = 'pill info') {
-    if (!badgeEl) return;
-    badgeEl.textContent = text;
-    badgeEl.className = cls;
-  }
-
-  function checkMixedContentWarning(url) {
-    if (!hintEl) return;
-    if (window.location.protocol === 'https:' && url.startsWith('http://')) {
-      hintEl.innerHTML = '⚠️ Trang đang chạy <b>HTTPS</b> nhưng link camera là <b>HTTP</b>: một số trình duyệt trên điện thoại có thể chặn luồng HTTP. Nếu bị chặn, hãy mở trang qua địa chỉ <code>http://...</code> cùng mạng LAN hoặc dùng link <code>https://</code>.';
-      hintEl.style.color = 'var(--yellow)';
-    } else {
-      hintEl.textContent = 'Mẹo: Máy tính và điện thoại cần cùng mạng Wi-Fi (hoặc dùng link HTTPS tunnel nếu khác mạng). Nhấp đúp khung hình để cắt vùng như avatar.';
-      hintEl.style.color = 'var(--muted)';
-    }
-  }
-
-  function renderPcStream(forceRefreshSrc = true) {
-    clearTimeout(reconnectTimer);
-    const url = normalizeStreamUrl(pcStreamState.url || '');
-    checkMixedContentWarning(url);
-
-    if (pcStreamState.active && url) {
-      if (usbVideo) usbVideo.style.display = 'none';
-      if (offlineMsg) offlineMsg.style.display = 'none';
-      streamImg.style.display = 'block';
-      if (typeof computeAvatarCropTransform === 'function' && typeof camConfigState !== 'undefined') {
-        streamImg.style.transform = computeAvatarCropTransform(camConfigState.USB || {});
-      }
-      if (forceRefreshSrc || !streamImg.getAttribute('src')) {
-        const sep = url.includes('?') ? '&' : '?';
-        streamImg.src = `${url}${sep}_cb=${Date.now()}`;
-      }
-      setBridgeBadge('Trạng thái: Đang phát', 'pill');
-      if (statusEl) statusEl.textContent = `Đang phát luồng từ máy tính: ${url}`;
-    } else {
-      streamImg.style.display = 'none';
-      streamImg.removeAttribute('src');
-      if (usbVideo) usbVideo.style.display = 'block';
-      if (offlineMsg && (!usbVideo || !usbVideo.srcObject)) {
-        offlineMsg.style.display = 'block';
-      }
-      setBridgeBadge('Trạng thái: Chờ luồng', 'pill info');
-      if (statusEl) statusEl.textContent = 'Chưa kết nối luồng từ máy tính';
-    }
-  }
-
-  streamImg.addEventListener('load', () => {
-    if (!pcStreamState.active) return;
-    retryCount = 0;
-    setBridgeBadge('Trạng thái: Luồng ổn định', 'pill');
-  });
-
-  streamImg.addEventListener('error', () => {
-    if (!pcStreamState.active) return;
-    retryCount += 1;
-    setBridgeBadge(`Đang thử lại (${retryCount})...`, 'pill warn');
-    if (statusEl) {
-      statusEl.textContent = `Luồng tạm ngắt hoặc sai địa chỉ (${normalizeStreamUrl(pcStreamState.url)}). Đang tự kết nối lại...`;
-    }
-    const delay = Math.min(8000, 1500 * retryCount);
-    reconnectTimer = setTimeout(() => {
-      if (pcStreamState.active) renderPcStream(true);
-    }, delay);
-  });
-
-  async function saveAndSyncStream(activeState) {
-    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
-    inputEl.value = cleanUrl;
-    retryCount = 0;
-    pcStreamState = {
-      url: cleanUrl,
-      active: Boolean(activeState && cleanUrl),
-      updatedAt: Date.now()
-    };
-    try {
-      localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
-      localStorage.setItem('farmcare_pc_cam_stream_v1', JSON.stringify(pcStreamState));
-    } catch (e) {}
-    renderPcStream(true);
-    if (typeof syncKVToSupabase === 'function') {
-      await syncKVToSupabase('pc_cam_stream_sync', pcStreamState);
-    }
-  }
-
-  btnApply?.addEventListener('click', async () => {
-    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
-    if (!cleanUrl) {
-      if (typeof notify === 'function') notify('Hãy nhập link luồng camera máy tính, vd: http://192.168.1.25:8080/video');
-      return;
-    }
-    await saveAndSyncStream(true);
-    if (typeof notify === 'function') notify('Đã bật cầu nối camera & đồng bộ sang điện thoại!');
-  });
-
-  btnTest?.addEventListener('click', () => {
-    const cleanUrl = normalizeStreamUrl(inputEl.value || '');
-    if (!cleanUrl) {
-      if (typeof notify === 'function') notify('Nhập link camera trước khi kiểm tra.');
-      return;
-    }
-    inputEl.value = cleanUrl;
-    checkMixedContentWarning(cleanUrl);
-    const probe = new Image();
-    setBridgeBadge('Đang kiểm tra...', 'pill info');
-    if (statusEl) statusEl.textContent = `Đang kiểm tra kết nối tới ${cleanUrl}...`;
-    const timeout = setTimeout(() => {
-      probe.src = '';
-      setBridgeBadge('Hết thời gian chờ', 'pill warn');
-      if (statusEl) statusEl.textContent = `Không phản hồi sau 5s. Kiểm tra lại IP, cổng (vd: :8080) và mạng Wi-Fi.`;
-    }, 5000);
-    probe.onload = () => {
-      clearTimeout(timeout);
-      setBridgeBadge('Luồng khả dụng ✓', 'pill');
-      if (statusEl) statusEl.textContent = `Kiểm tra thành công! Luồng ${cleanUrl} đang hoạt động.`;
-      if (typeof notify === 'function') notify('Luồng camera phản hồi tốt!');
-    };
-    probe.onerror = () => {
-      clearTimeout(timeout);
-      setBridgeBadge('Không mở được luồng', 'pill warn');
-      if (statusEl) statusEl.textContent = `Không tải được ảnh/luồng từ ${cleanUrl}. Kiểm tra máy chủ camera trên máy tính đã chạy chưa.`;
-      if (typeof notify === 'function') notify('Không mở được luồng — kiểm tra IP/cổng hoặc Wi-Fi');
-    };
-    const sep = cleanUrl.includes('?') ? '&' : '?';
-    probe.src = `${cleanUrl}${sep}_probe=${Date.now()}`;
-  });
-
-  btnStop?.addEventListener('click', async () => {
-    await saveAndSyncStream(false);
-    if (typeof notify === 'function') notify('Đã tắt cầu nối luồng camera từ máy tính.');
-  });
-
-  document.querySelectorAll('[data-quick-suffix]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const suffix = btn.getAttribute('data-quick-suffix') || '';
-      let base = normalizeStreamUrl(inputEl.value || 'http://192.168.1.100:8080');
-      base = base.replace(/\/(video|stream|shot\.jpg|mjpeg)$/i, '').replace(/\/+$/, '');
-      inputEl.value = base + suffix;
-      checkMixedContentWarning(inputEl.value);
-    });
-  });
-
-  btnAutoIp?.addEventListener('click', async () => {
-    let detectedIp = '';
-    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(window.location.hostname)) {
-      detectedIp = window.location.hostname;
-    } else if (window.RTCPeerConnection) {
-      try {
-        const pc = new RTCPeerConnection({ iceServers: [] });
-        pc.createDataChannel('');
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        await new Promise((resolve) => {
-          setTimeout(resolve, 600);
-          pc.onicecandidate = (ev) => {
-            if (!ev || !ev.candidate || !ev.candidate.candidate) return;
-            const m = ev.candidate.candidate.match(/(\d{1,3}(?:\.\d{1,3}){3})/);
-            if (m && !m[1].startsWith('127.')) {
-              detectedIp = m[1];
-              resolve();
-            }
-          };
-        });
-        pc.close();
-      } catch (e) {}
-    }
-    const ipToUse = detectedIp || '192.168.1.25';
-    inputEl.value = `http://${ipToUse}:8080/video`;
-    checkMixedContentWarning(inputEl.value);
-    if (typeof notify === 'function') {
-      notify(detectedIp ? `Đã tự điền IP ${detectedIp}:8080/video` : 'Đã điền mẫu IP LAN — hãy sửa đúng IP máy tính của bạn');
-    }
-  });
-
-  if (typeof applyStoreRowsToUI === 'function') {
-    const _prevApply = applyStoreRowsToUI;
-    applyStoreRowsToUI = function(rows) {
-      _prevApply(rows);
-      const found = (rows || []).find(r => r.key === 'pc_cam_stream_sync');
-      if (found?.value && (found.value.updatedAt || 0) >= (pcStreamState.updatedAt || 0)) {
-        const prevUrl = pcStreamState.url;
-        const prevActive = pcStreamState.active;
-        pcStreamState = found.value;
-        try {
-          localStorage.setItem(STREAM_KEY, JSON.stringify(pcStreamState));
-          localStorage.setItem('farmcare_pc_cam_stream_v1', JSON.stringify(pcStreamState));
-        } catch (e) {}
-        if (inputEl && document.activeElement !== inputEl) {
-          inputEl.value = pcStreamState.url || '';
-        }
-        renderPcStream(prevUrl !== pcStreamState.url || prevActive !== pcStreamState.active);
-      }
-    };
-  }
-
-  if (inputEl) inputEl.value = pcStreamState.url || '';
-  renderPcStream(true);
-})();
-</script>
-<script id="farmcareAutoRemoteConnectV6">
-(function initFarmCareAutoRemoteConnectV6() {
-  const SNAPSHOT_KEY = 'farmcare_remote_snapshot_v6';
-  const AUTO_POLL_MS = 4000;
-
-  // 1. Tự ẩn splash sớm hơn để vào thẳng giao diện tự kết nối mượt mà trên mọi thiết bị
-  const splash = document.getElementById('farmcareWelcomeSplash');
-  if (splash) {
-    setTimeout(() => {
-      splash.style.pointerEvents = 'none';
-      splash.style.visibility = 'hidden';
-      splash.style.opacity = '0';
-      splash.classList.add('is-hiding');
-    }, 550);
-  }
-
-  // 2. Tạo thẻ hiển thị luồng ảnh/video tự động từ xa ngay trong #usbCamViewport nếu chưa có
-  const viewport = document.getElementById('usbCamViewport');
-  const offlineMsg = document.getElementById('usbCamOfflineMsg');
-  const usbVideo = document.getElementById('usbCamVideo');
-  const streamImg = document.getElementById('pcRemoteStreamImg');
-
-  let autoRemoteImg = document.getElementById('farmcareAutoRemoteImg');
-  if (viewport && !autoRemoteImg) {
-    autoRemoteImg = document.createElement('img');
-    autoRemoteImg.id = 'farmcareAutoRemoteImg';
-    autoRemoteImg.alt = 'Nguồn camera tự động kết nối từ xa';
-    autoRemoteImg.style.cssText = 'width:100%;height:100%;object-fit:cover;display:none;transform-origin:0 0;transition:transform .14s ease-out;cursor:zoom-in';
-    autoRemoteImg.addEventListener('click', () => {
-      if (autoRemoteImg.src && typeof openImageViewer === 'function') {
-        openImageViewer(autoRemoteImg.src, 'Camera tự động kết nối từ xa');
-      }
-    });
-    viewport.insertBefore(autoRemoteImg, viewport.firstChild);
-  }
-
-  let latestRemoteSnap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || 'null') || null;
-  let lastAppliedTs = latestRemoteSnap?.ts || 0;
-
-  function applyRemoteSnapshotToViewport(snap) {
-    if (!snap || !autoRemoteImg) return;
-    const srcUrl = snap.imageUrl || snap.dataUrl || '';
-    if (!srcUrl) return;
-
-    // Không ghi đè nếu chính máy tính đang bật webcam USB cục bộ trực tiếp
-    if (usbVideo && usbVideo.srcObject && usbVideo.videoWidth > 0) return;
-    // Nếu đang chạy luồng video liên tục qua pcRemoteStreamImg thì ưu tiên luồng đó
-    if (streamImg && streamImg.style.display === 'block' && streamImg.getAttribute('src')) return;
-
-    const hasCacheBust = srcUrl.startsWith('data:');
-    const sep = srcUrl.includes('?') ? '&' : '?';
-    const finalSrc = hasCacheBust ? srcUrl : `${srcUrl}${sep}_t=${snap.ts || Date.now()}`;
-
-    autoRemoteImg.src = finalSrc;
-    autoRemoteImg.style.display = 'block';
-    if (typeof computeAvatarCropTransform === 'function' && typeof camConfigState !== 'undefined') {
-      autoRemoteImg.style.transform = computeAvatarCropTransform(camConfigState.USB || {});
-    }
-    if (offlineMsg) offlineMsg.style.display = 'none';
-
-    const statusEl = document.getElementById('pcStreamStatusText');
-    const badgeEl = document.getElementById('bridgeHealthBadge');
-    const timeStr = snap.timeLabel || new Date(snap.ts || Date.now()).toLocaleTimeString('vi-VN');
-    if (statusEl) {
-      statusEl.textContent = `✓ Tự động kết nối từ xa (${snap.source || 'Máy tính'}) · Cập nhật lúc ${timeStr}`;
-    }
-    if (badgeEl) {
-      badgeEl.textContent = 'Tự động kết nối ✓';
-      badgeEl.className = 'pill';
-    }
-  }
-
-  // Cho phép máy tính đẩy ảnh/luồng tự động lên Supabase (bucket GEMINI hoặc lưu trực tiếp vào farmcare_store)
-  window.publishRemoteCameraSnapshot = async function(imageOrUrl, sourceName = 'Máy tính') {
-    if (!imageOrUrl) return;
-    let finalUrl = imageOrUrl;
-
-    if (typeof imageOrUrl === 'string' && imageOrUrl.startsWith('data:image/') && typeof sbClient !== 'undefined' && sbClient) {
-      try {
-        const bucket = (document.getElementById('sbBucketInput')?.value || 'FarmCare').trim() || 'FarmCare';
-        const res = await fetch(imageOrUrl);
-        const blob = await res.blob();
-        const filePath = 'live_pc_camera/latest.jpg';
-        const { error: upErr } = await sbClient.storage.from(bucket).upload(filePath, blob, {
-          contentType: 'image/jpeg',
-          upsert: true
-        });
-        if (!upErr) {
-          const { data: pubData } = sbClient.storage.from(bucket).getPublicUrl(filePath);
-          if (pubData?.publicUrl) {
-            finalUrl = pubData.publicUrl;
-          }
-        }
-      } catch (e) {}
-    }
-
-    const snapObj = {
-      ts: Date.now(),
-      timeLabel: new Date().toLocaleTimeString('vi-VN'),
-      source: sourceName,
-      imageUrl: finalUrl
-    };
-    latestRemoteSnap = snapObj;
-    lastAppliedTs = snapObj.ts;
-    try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapObj)); } catch (e) {}
-    applyRemoteSnapshotToViewport(snapObj);
-
-    if (typeof syncKVToSupabase === 'function') {
-      await syncKVToSupabase('remote_cam_snapshot_v6', snapObj);
-    }
-  };
-
-  // Móc vào captureAndEvaluatePlantHistory để mỗi lần chụp trên máy tính là tự đẩy lên cho điện thoại tự thấy
-  if (typeof captureAndEvaluatePlantHistory === 'function') {
-    const _origCaptureHist = captureAndEvaluatePlantHistory;
-    captureAndEvaluatePlantHistory = async function(triggerSource = 'Tự động 12h', alsoPushToChat = false) {
-      await _origCaptureHist(triggerSource, alsoPushToChat);
-      try {
-        if (typeof captureCurrentUsbFrameDataUrl === 'function') {
-          const frameUrl = captureCurrentUsbFrameDataUrl();
-          await window.publishRemoteCameraSnapshot(frameUrl, camConfigState?.USB?.alias || 'Máy tính');
-        }
-      } catch (e) {}
-    };
-  }
-
-  // Tự kéo snapshot mới nhất từ Supabase khi mở trang trên điện thoại và định kỳ mỗi 4 giây
-  async function pullRemoteSnapshotOnce() {
-    if (typeof sbClient === 'undefined' || !sbClient) return;
-    try {
-      const { data, error } = await sbClient
-        .from('farmcare_store')
-        .select('key, value')
-        .in('key', ['remote_cam_snapshot_v6', 'pc_cam_stream_sync']);
-      if (error || !Array.isArray(data)) return;
-
-      const snapRow = data.find(r => r.key === 'remote_cam_snapshot_v6');
-      if (snapRow?.value && (snapRow.value.ts || 0) >= lastAppliedTs) {
-        lastAppliedTs = snapRow.value.ts || Date.now();
-        latestRemoteSnap = snapRow.value;
-        try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(latestRemoteSnap)); } catch (e) {}
-        applyRemoteSnapshotToViewport(latestRemoteSnap);
-      }
-    } catch (e) {}
-  }
-
-  if (latestRemoteSnap) {
-    applyRemoteSnapshotToViewport(latestRemoteSnap);
-  }
-
-  setTimeout(() => {
-    if (typeof initSupabaseConnection === 'function' && !sbClient) {
-      initSupabaseConnection(true).then(() => pullRemoteSnapshotOnce());
-    } else {
-      pullRemoteSnapshotOnce();
-    }
-  }, 400);
-
-  setInterval(pullRemoteSnapshotOnce, AUTO_POLL_MS);
+(function autoBootstrapCloudAndGemini() {
+  const savedSb = JSON.parse(localStorage.getItem('farmcare_sb_cfg_v1') || 'null');
+  document.getElementById('sbUrlInput').value = savedSb?.url || DEFAULT_SB_URL;
+  document.getElementById('sbKeyInput').value = savedSb?.key || DEFAULT_SB_KEY;
+  document.getElementById('sbBucketInput').value = savedSb?.bucket || DEFAULT_SB_BUCKET;
+  document.getElementById('geminiKeyInput').value = localStorage.getItem('farmcare_gemini_key_v1') || DEFAULT_GEMINI_KEY;
+  updateGeminiDevStatus('idle');
+  updateLiveBridgeButtonUI();
+  initSupabaseConnection(true);
 })();
 </script>
 </body>
