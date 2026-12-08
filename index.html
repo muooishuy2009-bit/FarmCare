@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -117,7 +117,6 @@
     h2{font-size:18px;margin:0}
     .section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
 
-    /* Chuyển tab nhanh ngay trên khu vực cây trồng / camera */
     .quick-tab-switch{
       display:inline-flex;gap:6px;background:#0e1d15;border:1px solid var(--line);
       padding:5px;border-radius:14px;flex-wrap:wrap
@@ -130,7 +129,6 @@
       background:#203e2d;color:var(--green)
     }
 
-    /* Vườn cây + Webcam trực tiếp & Avatar Crop */
     .plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .plant-card{display:flex;flex-direction:column;padding:16px}
     .plant-camera-frame{
@@ -171,7 +169,6 @@
     }
     .cam-upload-overlay:hover{background:var(--green2);color:#082013}
 
-    /* Khung cắt kéo thả kiểu làm avatar khi nhấn đúp */
     .avatar-crop-layer{
       display:none;position:absolute;inset:0;z-index:15;background:rgba(4,10,7,.52)
     }
@@ -219,7 +216,6 @@
     }
     .lcd-line{font-size:15px;letter-spacing:1px;padding:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    /* MỤC TÙY CHỈNH THỜI GIAN TƯỚI NƯỚC & MỞ ĐÈN */
     .schedule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .sched-card{
       background:#102018;border:1px solid #2a4736;border-radius:16px;padding:15px;
@@ -232,7 +228,6 @@
     }
     @media(max-width:860px){.schedule-grid{grid-template-columns:1fr}.sched-row{grid-template-columns:1fr}}
 
-    /* MỤC CAMERA USB & LỊCH SỬ CÂY TRỒNG 12H / 30 NGÀY */
     .usb-cam-grid{grid-template-columns:1.15fr 1fr;align-items:start}
     @media(max-width:1020px){.usb-cam-grid{grid-template-columns:1fr}}
     .usb-viewport{
@@ -258,7 +253,6 @@
       font-size:10.5px;padding:4px 10px;border-radius:99px;backdrop-filter:blur(5px)
     }
 
-    /* Tab gán Webcam USB độc lập cho Cây 1 & Cây 2 */
     .usb-assign-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
     @media(max-width:820px){.usb-assign-grid{grid-template-columns:1fr}}
     .usb-assign-card{
@@ -298,7 +292,6 @@
       padding:9px 12px;font-size:11.5px;margin-bottom:10px;line-height:1.5
     }
 
-    /* Khí hậu & Hình ảnh Ninh Thuận */
     .climate-grid{grid-template-columns:1.1fr 1fr;align-items:stretch}
     .nt-photo-card{
       position:relative;border-radius:16px;overflow:hidden;border:1px solid #355843;
@@ -325,18 +318,17 @@
     .c-stat small{display:block;color:var(--muted);font-size:11px}
     .c-stat strong{display:block;font-size:15px;color:var(--text);margin-top:3px}
 
-    /* Chatbox & Camera */
     .chat-box{
       background:#0e1c15;border:1px solid var(--line);border-radius:16px;padding:14px;
-      max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0
+      max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:12px 0
     }
     .msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.55;white-space:pre-line}
     .msg.ai{background:#182e22;border:1px solid #2b4938;align-self:flex-start}
     .msg.user{background:#245238;color:#f3fff7;align-self:flex-end}
+    .msg-meta{display:block;font-size:10px;color:var(--muted);margin-top:5px;opacity:.85}
     .chat-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .chat-bar input[type=text]{flex:1;min-width:200px;margin-top:0}
 
-    /* Tài chính & Ghi chú cá nhân */
     .note-item{border:1px solid var(--line);background:#102018;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:10px;position:relative}
     .note-item b{color:var(--green)}
     .summary-box{background:#102018;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;display:grid;gap:6px;font-size:13px}
@@ -353,7 +345,6 @@
     .toast{position:fixed;right:20px;bottom:20px;background:#e2f8e8;color:#123321;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:650;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:99}
     .toast.show{opacity:1;transform:translateY(0)}
 
-    /* Theo dõi tuần */
     .weekly-grid{grid-template-columns:1.05fr 1.25fr}
     .week-days-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
     .day-chip{
@@ -410,7 +401,6 @@
     .dc-box strong{display:block;font-size:13.5px;margin-top:3px;color:var(--text)}
     @media(max-width:720px){.daily-compare-strip{grid-template-columns:1fr}}
 
-    /* WELCOME SPLASH */
     #farmcareWelcomeSplash {
       position: fixed;
       inset: 0;
@@ -499,24 +489,6 @@
     }
     .welcome-enter-btn:hover { background: var(--green2); color: #071b10; transform: translateY(-2px); }
 
-    /* STATIC HTML INTRO */
-    .static-intro-board {
-      background: #0e1d15;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-      display: grid;
-      gap: 14px;
-    }
-    .intro-sub-html-box {
-      background: #13261c;
-      border: 1px dashed #3b634b;
-      border-radius: 14px;
-      padding: 14px;
-      min-height: 90px;
-    }
-
-    /* SPLIT CHARTS */
     .split-charts-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -560,7 +532,6 @@
     .w-pill { font-size: 9.5px; padding: 3px 6px; border-radius: 999px; background: #193124; border: 1px solid #2d523d; color: #a9d5b8; }
     .w-pill.newest { background: #2c2614; border-color: #7c6427; color: var(--yellow); font-weight: 700; }
 
-    /* GITHUB SLIDE VIEW */
     .brand-clickable { cursor: pointer; border-radius: 14px; transition: background 0.22s ease, transform 0.22s ease; }
     .brand-clickable:hover { background: #172e22; transform: translateX(2px); }
     #githubSlideView { display: none; animation: slidePanelIn 0.45s cubic-bezier(.22,1,.36,1) both; }
@@ -576,54 +547,6 @@
       padding: 24px;
       min-height: 360px;
     }
-
-    /* 3D ANIMATION MỤC IIIa */
-    .iii-a-panel {
-      background: linear-gradient(155deg, #13281d, #0d1b14);
-      border: 1px solid #2e523d;
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 16px;
-      display: grid;
-      gap: 14px;
-    }
-    .iii-a-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .iii-a-tab {
-      border: 1px solid var(--line);
-      background: #172f22;
-      color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: all .2s ease;
-    }
-    .iii-a-tab.active, .iii-a-tab:hover { background: #234733; color: var(--green); border-color: var(--green); }
-    .iii-a-grid { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 14px; align-items: stretch; }
-    @media(max-width:920px){ .iii-a-grid { grid-template-columns: 1fr; } }
-    .iii-a-canvas-box {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #2c4d3a;
-      background: radial-gradient(circle at 50% 25%, #1d3f2d, #09140e 78%);
-      min-height: 250px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .iii-a-canvas { width: 100%; height: 215px; display: block; }
-    .iii-a-step-bar { display: flex; gap: 6px; padding: 8px 10px; background: rgba(8, 18, 13, 0.85); border-top: 1px solid #233e2f; flex-wrap: wrap; }
-    .iii-a-step-btn { flex: 1; min-width: 64px; border: 1px solid #2b4938; background: #13251b; color: var(--muted); border-radius: 8px; padding: 6px 8px; font-size: 11px; font-weight: 700; }
-    .iii-a-step-btn.active { background: var(--green2); border-color: var(--green2); color: #071b10; }
-    .iii-a-content-box { background: #0e1c15; border: 1px solid #264232; border-radius: 14px; padding: 14px 16px; font-size: 12.5px; line-height: 1.62; color: #dcece0; max-height: 310px; overflow-y: auto; }
-    .iii-a-content-box h4 { margin: 0 0 8px; font-size: 14px; color: var(--green); }
-    .iii-a-content-box ul { margin: 6px 0 10px 18px; padding: 0; }
-    .iii-a-content-box li { margin-bottom: 5px; }
-    .iii-a-img-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    @media(max-width:640px){ .iii-a-img-slots { grid-template-columns: 1fr; } }
-    .iii-a-slot-card { background: #13261c; border: 1px dashed #3b634b; border-radius: 10px; padding: 8px; text-align: center; font-size: 11px; color: var(--muted); }
-    .iii-a-slot-card img { width: 100%; height: 76px; object-fit: cover; border-radius: 7px; display: none; margin-bottom: 5px; cursor: zoom-in; }
 
     .usb-controls-row {
       display: grid;
@@ -693,7 +616,7 @@
     </nav>
     <div class="side-note">
       <b>✦Smart Farm Khu Vực</b>
-      Nhấn đúp lên khung camera để cắt &amp; phóng to như làm avatar. Gán riêng Webcam cho Cây 1 / Cây 2 và tự đồng bộ trực tiếp sang điện thoại.
+      Nhấn đúp lên khung camera để cắt &amp; phóng to như làm avatar. Chat AI &amp; phân tích ảnh tự động đồng bộ giữa Máy tính và Điện thoại.
     </div>
   </aside>
 
@@ -747,7 +670,6 @@
       </article>
     </section>
 
-    
     <!-- VƯỜN CÂY (WEBCAM ĐỘC LẬP + NHẤN ĐÚP CẮT KHUNG KIỂU AVATAR) -->
     <div class="section-head anim-section" id="plants">
       <div>
@@ -899,10 +821,9 @@
         </div>
       </div>
 
-      <!-- SUB-TAB A: GIÁM SÁT USB & LỊCH SỬ 12H / 30 NGÀY -->
+      <!-- SUB-TAB A -->
       <div id="subtabUsbHistory">
         <div class="grid usb-cam-grid">
-          <!-- CỘT TRÁI: WEBCAM USB & ĐIỀU KHIỂN AUTO 12H -->
           <div>
             <div class="usb-viewport" id="usbCamViewport" title="Nhấp đúp 2 lần để cắt & phóng to vùng ghi hình như làm avatar">
               <img id="remote-view-USB" class="remote-feed" alt="Luồng Camera USB từ xa">
@@ -963,7 +884,6 @@
             </div>
           </div>
 
-          <!-- CỘT PHẢI: LỊCH SỬ CÂY TRỒNG 30 NGÀY -->
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <div>
@@ -983,7 +903,7 @@
         </div>
       </div>
 
-      <!-- SUB-TAB B: GÁN WEBCAM USB ĐỘC LẬP CHO CÂY 1 VÀ CÂY 2 + ĐỒNG BỘ ĐIỆN THOẠI -->
+      <!-- SUB-TAB B -->
       <div id="subtabUsbAssign" style="display:none">
         <div style="background:#0e1d15;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:4px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1000,7 +920,6 @@
           </div>
 
           <div class="usb-assign-grid">
-            <!-- CÂY 1 -->
             <div class="usb-assign-card">
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <strong style="font-size:14px;color:var(--green)" id="assignLabel-P1">🌿 Cây 1 (P1)</strong>
@@ -1023,7 +942,6 @@
               </div>
             </div>
 
-            <!-- CÂY 2 -->
             <div class="usb-assign-card">
               <div style="display:flex;justify-content:space-between;align-items:center">
                 <strong style="font-size:14px;color:var(--yellow)" id="assignLabel-P2">🪴 Cây 2 (P2)</strong>
@@ -1061,7 +979,6 @@
       </div>
 
       <div class="grid schedule-grid">
-        <!-- LỊCH HẸN GIỜ P1 -->
         <div class="sched-card" id="schedCard-P1">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <strong style="font-size:15px;color:var(--green)" id="schedHeader-P1">🌿 Cây 1 (P1) · Bơm 25 &amp; Đèn 13</strong>
@@ -1103,7 +1020,6 @@
           </div>
         </div>
 
-        <!-- LỊCH HẸN GIỜ P2 -->
         <div class="sched-card" id="schedCard-P2">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
             <strong style="font-size:15px;color:var(--yellow)" id="schedHeader-P2">🪴 Cây 2 (P2) · Bơm 26 &amp; Đèn 14</strong>
@@ -1337,14 +1253,17 @@
       </div>
     </section>
 
-    <!-- CAMERA & AI CHATBOX -->
+    <!-- CAMERA & AI CHATBOX (ĐỒNG BỘ CLOUD GIỮA MÁY TÍNH & ĐIỆN THOẠI) -->
     <section class="card anim-section" id="ai-chat">
       <div class="panel-title">
         <div>
-          <h2>🤖 AI FarmCare &amp; Camera Kiểm Chứng</h2>
-          <small>Hỏi đáp trực tiếp như chatbox · Gắn sẵn nút Chụp tức thì từ Webcam &amp; nút chụp ảnh kiểm chứng</small>
+          <h2>🤖 AI FarmCare &amp; Camera Kiểm Chứng (Đồng Bộ Thiết Bị)</h2>
+          <small>Lịch sử chat, ảnh kiểm chứng &amp; Gemini API tự động đồng bộ qua Cloud giữa Máy tính và Điện thoại</small>
         </div>
-        <span class="pill">Gemini AI · Phân tích &amp; Chẩn đoán cây trồng</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="pill" id="aiChatSyncPill">Gemini AI · Đồng bộ Cloud</span>
+          <button type="button" class="btn ghost" id="btnClearAiChat" style="padding:6px 10px;font-size:11px;color:var(--red)">🗑 Xóa chat</button>
+        </div>
       </div>
 
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
@@ -1354,11 +1273,7 @@
         </label>
       </div>
 
-      <div class="chat-box" id="chatBox">
-        <div class="msg ai">Chào bạn nè! Mình là trợ lý của FarmCare đây! 🌱✨
-Mình luôn sẵn sàng cùng bạn chăm vườn, theo dõi cảm biến, kiểm tra ảnh từ Webcam mỗi 12 tiếng hoặc chụp tức thì ngay bây giờ.
-Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / <b>📷 Chụp ảnh kiểm chứng</b> để mình xem giúp nhé!</div>
-      </div>
+      <div class="chat-box" id="chatBox"></div>
 
       <div id="verifyPhotoPreviewWrap" style="display:none;margin-bottom:10px">
         <img id="verifyPhotoImg" alt="Ảnh kiểm chứng" style="max-height:150px;border-radius:12px;border:1px solid var(--line)">
@@ -1542,7 +1457,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       <div class="panel-title">
         <div>
           <h2>Cloud Supabase &amp; Gemini API</h2>
-          <small>Đồng bộ dữ liệu thời gian thực giữa Máy tính &amp; Điện thoại (Cảm biến, Bơm/Đèn, Camera trực tiếp, Lịch sử 30 ngày, Vùng Crop &amp; Hẹn giờ)</small>
+          <small>Đồng bộ dữ liệu thời gian thực giữa Máy tính &amp; Điện thoại (Cảm biến, Bơm/Đèn, Camera trực tiếp, Key AI, Chat AI &amp; Lịch sử 30 ngày)</small>
         </div>
         <span class="pill info" id="cloudPill">Chưa kết nối Cloud</span>
       </div>
@@ -1561,10 +1476,17 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
           <input type="text" id="sbBucketInput" value="FarmCare">
         </label>
         <label>
-          Gemini API Key (cho AI &amp; Camera kiểm chứng)
-          <input type="password" id="geminiKeyInput" value="AQ.Ab8RN6IU3MEr6forywlVb4eZl4HasEXsyHqI_U2L1JtTZ0rQXg" placeholder="Nhập Gemini API Key...">
+          Gemini API Key (tự đồng bộ giữa PC &amp; Điện thoại)
+          <div style="display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap">
+            <input type="password" id="geminiKeyInput" value="" placeholder="Dán Key từ aistudio.google.com/apikey..." style="margin-top:0;flex:1;min-width:180px">
+            <button type="button" class="btn ghost" id="btnToggleGeminiKey" style="padding:8px 10px" title="Hiện / Ẩn Key">👁️</button>
+            <button type="button" class="btn primary" id="btnAutoSyncGemini" style="padding:8px 11px">⚡ Auto đồng bộ AI</button>
+            <button type="button" class="btn blue-btn" id="btnTestGeminiKey" style="padding:8px 11px">🔍 Test AI</button>
+          </div>
+          <div class="metric-foot" id="geminiTestLog" style="margin-top:5px">Dán Key vào đây rồi bấm Test AI để kiểm tra &amp; đồng bộ sang điện thoại.</div>
         </label>
       </div>
+
 
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button class="btn primary" id="btnConnectSupabase" type="button">☁️ Kết nối &amp; Tải dữ liệu Cloud</button>
@@ -1572,7 +1494,7 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
         <button class="btn warn-btn" id="btnToggleLiveBridge" type="button">⚡ Cầu nối trực tiếp: BẬT</button>
         <button class="btn ghost" id="btnDisconnectSupabase" type="button">✕ Ngắt Cloud</button>
       </div>
-      <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL &amp; Key sẽ tự lưu trên trình duyệt để lần sau mở tự đồng bộ tức thì.</div>
+      <div class="metric-foot" id="sbSyncLog" style="margin-top:8px">Sau khi kết nối 1 lần, thông tin URL, Key Cloud &amp; Key AI sẽ tự lưu và đồng bộ giữa các thiết bị.</div>
 
       <div id="pcStreamBridgeBox" style="margin-top:12px;padding:14px;background:#0d1e15;border:1px solid #2e523d;border-radius:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
@@ -1617,153 +1539,126 @@ Bạn cứ gõ câu hỏi hoặc bấm <b>📸 Chụp tức thì (Webcam)</b> / 
       </div>
 
       <div class="github-slide-canvas" id="githubSlideHtmlContainer">
-    <!-- HEADER -->
-    <div style="text-align:center;margin-bottom:45px;">
-        <span style="display:inline-block;padding:7px 16px;border:1px solid #36b879;border-radius:30px;color:#36b879;font-size:12px;font-weight:800;letter-spacing:3px;">
+        <!-- HEADER -->
+        <div style="text-align:center;margin-bottom:45px;">
+          <span style="display:inline-block;padding:7px 16px;border:1px solid #36b879;border-radius:30px;color:#36b879;font-size:12px;font-weight:800;letter-spacing:3px;">
             ✦ KHOA HỌC KỸ THUẬT | THPT NINH HẢI | 12A3 ✦
-        </span>
-        <h3 tyle="font-size:clamp(34px,5vw,55px);font-weight:900;line-height:1.15;margin:22px 0 12px;">PHẦN MỀM QUẢN LÍ TRỒNG TRỌT / CHĂN NUÔI THÔNG MINH</h3>
-        <h1 style="font-size:clamp(34px,5vw,55px);font-weight:900;line-height:1.15;margin:22px 0 12px;">
-              <br> <span style="color:#39c982;">FARMCARE-AI</span>
-        </h1>
-
-        <p style="font-size:14px;letter-spacing:3px;color:#39c982;font-weight:700;">
+          </span>
+          <h3 style="font-size:clamp(24px,3.5vw,36px);font-weight:900;line-height:1.2;margin:22px 0 12px;">PHẦN MỀM QUẢN LÍ TRỒNG TRỌT / CHĂN NUÔI THÔNG MINH</h3>
+          <h1 style="font-size:clamp(34px,5vw,55px);font-weight:900;line-height:1.15;margin:10px 0 12px;">
+            <span style="color:#39c982;">FARMCARE-AI</span>
+          </h1>
+          <p style="font-size:14px;letter-spacing:3px;color:#39c982;font-weight:700;">
             THÔNG MINH - CHÍNH XÁC - TIỆN LỢI
-        </p>
+          </p>
+          <div style="width:75px;height:4px;background:#39c982;border-radius:10px;margin:25px auto;"></div>
+        </div>
 
-        <div style="width:75px;height:4px;background:#39c982;border-radius:10px;margin:25px auto;"></div>
-    </div>
-
-    <!-- INTRODUCTION -->
-    <div style="padding:28px;border-radius:18px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.25);margin-bottom:45px;">
-        <h2 style="font-size:23px;color:#39c982;margin:0 0 15px;">
-            Về chúng tôi
-        </h2>
-
-        <p style="font-size:16px;line-height:1.9;margin:0;text-align:justify;">
+        <!-- INTRODUCTION -->
+        <div style="padding:28px;border-radius:18px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.25);margin-bottom:45px;">
+          <h2 style="font-size:23px;color:#39c982;margin:0 0 15px;">Về chúng tôi</h2>
+          <p style="font-size:16px;line-height:1.9;margin:0;text-align:justify;">
             <strong style="color:#39c982;">FarmCareAI</strong> là dự án khoa học kỹ thuật
             được nghiên cứu và phát triển bởi hai học sinh lớp
             <strong>12A3 – Trường THPT Ninh Hải</strong>.
             Dự án hướng đến sự kết hợp giữa trí tuệ nhân tạo (AI),
             Internet vạn vật (IoT) và công nghệ tự động hóa nhằm
             ứng dụng vào lĩnh vực nông nghiệp.
-        </p>
-
-        <p style="font-size:15px;line-height:1.9;margin:13px 0 0;text-align:justify;">
+          </p>
+          <p style="font-size:15px;line-height:1.9;margin:13px 0 0;text-align:justify;">
             Với tinh thần sáng tạo, ham học hỏi và tư duy nghiên cứu,
             nhóm không ngừng thử nghiệm, hoàn thiện hệ thống và tìm kiếm
             những giải pháp công nghệ có khả năng ứng dụng trong thực tế.
-        </p>
-    </div>
+          </p>
+        </div>
 
-    <!-- MEMBERS -->
-    <div style="margin-bottom:22px;">
-        <span style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:3px;">
-            THE PEOPLE BEHIND THE PROJECT
-        </span>
-        <h2 style="font-size:30px;font-weight:850;margin:8px 0 25px;">
-            Thành viên nghiên cứu
-        </h2>
-    </div>
+        <!-- MEMBERS -->
+        <div style="margin-bottom:22px;">
+          <span style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:3px;">THE PEOPLE BEHIND THE PROJECT</span>
+          <h2 style="font-size:30px;font-weight:850;margin:8px 0 25px;">Thành viên nghiên cứu</h2>
+        </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;">
-
-        <!-- MEMBER 1 -->
-        <div style="padding:28px;border-radius:20px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.3);">
-            <div style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:2px;">
-                01 / TECHNICAL DEVELOPMENT
-            </div>
-
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;">
+          <div style="padding:28px;border-radius:20px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.3);">
+            <div style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:2px;">01 / TECHNICAL DEVELOPMENT</div>
             <h3 style="font-size:27px;font-weight:900;margin:18px 0 8px;">
-                <br>
-                <span style="color:#39c982;">Đặng Nguyễn Gia Huy</span>
+              <span style="color:#39c982;">Đặng Nguyễn Gia Huy</span>
             </h3>
-
             <div style="display:inline-block;padding:6px 11px;border-radius:7px;background:rgba(57,201,130,0.13);color:#39c982;font-size:11px;font-weight:800;margin:5px 0 18px;">
-                CODER · TECHNICAL LEAD
+              CODER · TECHNICAL LEAD
             </div>
-
             <p style="font-size:14px;line-height:1.9;text-align:justify;">
-                Phụ trách lập trình và phát triển hệ thống phần mềm,
-                quản lý kỹ thuật, thiết kế và sáng tạo các giải pháp công nghệ.
-                Đảm nhiệm triển khai phần cứng, tích hợp AI và trực tiếp
-                thực nghiệm, kiểm thử hệ thống trên cây trồng thực tế.
+              Phụ trách lập trình và phát triển hệ thống phần mềm,
+              quản lý kỹ thuật, thiết kế và sáng tạo các giải pháp công nghệ.
+              Đảm nhiệm triển khai phần cứng, tích hợp AI và trực tiếp
+              thực nghiệm, kiểm thử hệ thống trên cây trồng thực tế.
             </p>
-        </div>
+          </div>
 
-        <!-- MEMBER 2 -->
-        <div style="padding:28px;border-radius:20px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.3);">
-            <div style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:2px;">
-                02 / SCIENTIFIC RESEARCH
-            </div>
-
+          <div style="padding:28px;border-radius:20px;background:rgba(46,180,112,0.07);border:1px solid rgba(57,201,130,0.3);">
+            <div style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:2px;">02 / SCIENTIFIC RESEARCH</div>
             <h3 style="font-size:27px;font-weight:900;margin:18px 0 8px;">
-                 <span style="color:#39c982;">Lê Hoàng Anh</span>
+              <span style="color:#39c982;">Lê Hoàng Anh</span>
             </h3>
-
             <div style="display:inline-block;padding:6px 11px;border-radius:7px;background:rgba(57,201,130,0.13);color:#39c982;font-size:11px;font-weight:800;margin:5px 0 18px;">
-                RESEARCH · DEVELOPMENT STRATEGY
+              RESEARCH · DEVELOPMENT STRATEGY
             </div>
-
             <p style="font-size:14px;line-height:1.9;text-align:justify;">
-                Phụ trách nghiên cứu khoa học, xây dựng và hoàn thiện
-                luận văn dự án. Tham gia phân tích nội dung nghiên cứu,
-                xác định mục tiêu, xây dựng định hướng và đề xuất
-                phương hướng phát triển FarmCareAI trong tương lai.
+              Phụ trách nghiên cứu khoa học, xây dựng và hoàn thiện
+              luận văn dự án. Tham gia phân tích nội dung nghiên cứu,
+              xác định mục tiêu, xây dựng định hướng và đề xuất
+              phương hướng phát triển FarmCareAI trong tương lai.
             </p>
+          </div>
         </div>
 
-    </div>
-
-    <!-- VISION -->
-    <div style="margin-top:45px;padding:32px;border-radius:20px;background:linear-gradient(120deg,rgba(32,150,91,0.17),rgba(32,150,91,0.04));border-left:4px solid #39c982;">
-        <img src="aba.jpg" width="1400px" height="800px" style="border-radius=50%">
-    </div>
-    <!-- PROJECT INFORMATION -->
-    <div style="margin-top:45px;">
-        <span style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:3px;">
-            PROJECT INFORMATION
-        </span>
-
-        <h2 style="font-size:27px;margin:10px 0 22px;">
-            Thông tin dự án
-        </h2>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-
-            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
-                <small style="color:#39c982;font-weight:800;">ĐƠN VỊ</small>
-                <div style="font-weight:750;margin-top:5px;">Nhóm nghiên cứu FarmCareAI</div>
-            </div>
-
-            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
-                <small style="color:#39c982;font-weight:800;">TRƯỜNG</small>
-                <div style="font-weight:750;margin-top:5px;">THPT Ninh Hải</div>
-            </div>
-
-            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
-                <small style="color:#39c982;font-weight:800;">LỚP</small>
-                <div style="font-weight:750;margin-top:5px;">12A3</div>
-            </div>
-
-            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
-                <small style="color:#39c982;font-weight:800;">LĨNH VỰC</small>
-                <div style="font-weight:750;margin-top:5px;">Hệ thống nhúng</div>
-            </div>
-
+        <!-- VISION -->
+        <div style="margin-top:45px;padding:32px;border-radius:20px;background:linear-gradient(120deg,rgba(32,150,91,0.17),rgba(32,150,91,0.04));border-left:4px solid #39c982;">
+          <img src="aba.jpg" alt="Hình ảnh dự án FarmCare" width="1400" height="800" style="border-radius:16px;max-width:100%;height:auto">
         </div>
-    </div>
 
-    <!-- SLOGAN -->
-    <div style="text-align:center;margin-top:55px;padding:30px 15px;border-top:1px solid rgba(57,201,130,0.25);">
-        <h2 style="font-size:clamp(19px,3vw,27px);font-weight:900;line-height:1.5;">
+        <!-- PROJECT INFORMATION -->
+        <div style="margin-top:45px;">
+          <span style="font-size:12px;color:#39c982;font-weight:800;letter-spacing:3px;">PROJECT INFORMATION</span>
+          <h2 style="font-size:27px;margin:10px 0 22px;">Thông tin dự án</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
+              <small style="color:#39c982;font-weight:800;">ĐƠN VỊ</small>
+              <div style="font-weight:750;margin-top:5px;">Nhóm nghiên cứu FarmCareAI</div>
+            </div>
+            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
+              <small style="color:#39c982;font-weight:800;">TRƯỜNG</small>
+              <div style="font-weight:750;margin-top:5px;">THPT Ninh Hải</div>
+            </div>
+            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
+              <small style="color:#39c982;font-weight:800;">LỚP</small>
+              <div style="font-weight:750;margin-top:5px;">12A3</div>
+            </div>
+            <div style="padding:17px;border-radius:12px;border:1px solid rgba(57,201,130,0.25);">
+              <small style="color:#39c982;font-weight:800;">LĨNH VỰC</small>
+              <div style="font-weight:750;margin-top:5px;">Hệ thống nhúng</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLOGAN -->
+        <div style="text-align:center;margin-top:55px;padding:30px 15px;border-top:1px solid rgba(57,201,130,0.25);">
+          <h2 style="font-size:clamp(19px,3vw,27px);font-weight:900;line-height:1.5;">
             KHÔNG CÓ GÌ KHÓ. <span style="color:#39c982;">CHỈ SỢ LÒNG KHÔNG BỀN.</span>
-        </h2>
-
-        <p style="font-size:14px;color:#39c982;letter-spacing:1px;margin-top:8px;">
+          </h2>
+          <p style="font-size:14px;color:#39c982;letter-spacing:1px;margin-top:8px;">
             Cùng công nghệ kiến tạo nền nông nghiệp tương lai.
-        </p>
-    </div>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">FarmCare Smart Garden · KHKT THPT Ninh Hải (12A3) · Đồng bộ ESP32 + Webcam + Gemini AI + Supabase Realtime</div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
 <script>
 // ================= 1. TIỆN ÍCH NÉN ẢNH & XEM ẢNH =================
 function compressImageDataUrl(dataUrl, maxSide = 960, quality = 0.78) {
@@ -1821,7 +1716,7 @@ function openImageViewer(srcUrl, titleText = 'Xem ảnh') {
   overlay.style.display = 'flex';
 }
 
-// ================= 2. CẤU TRÚC PHẦN CỨNG BLE ESP32 (GIỮ NGUYÊN) =================
+// ================= 2. CẤU TRÚC PHẦN CỨNG BLE ESP32 =================
 const SERVICE_UUID = '12345678-1234-1234-1234-1234567890ab';
 const WRITE_UUID   = '12345678-1234-1234-1234-1234567890ac';
 const NOTIFY_UUID  = '12345678-1234-1234-1234-1234567890ad';
@@ -1862,7 +1757,7 @@ function notify(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function fmtVnd(n) {
@@ -2645,7 +2540,6 @@ function applyIncomingRemoteCameraFrame(frameObj) {
   }
 }
 
-// Cầu nối link IP LAN bổ sung (tùy chọn)
 let customIpStreamState = JSON.parse(localStorage.getItem('farmcare_pc_cam_stream_v2') || 'null') || { url: '', active: false };
 function renderCustomIpStream() {
   const remoteImg = document.getElementById('remote-view-USB');
@@ -2835,7 +2729,82 @@ setInterval(() => {
 
 applySchedulesToUI();
 
-// ================= 6. LỊCH SỬ CÂY TRỒNG (12H / 30 NGÀY) =================
+// ================= 6. HÀM GEMINI API CHUẨN & LỊCH SỬ CÂY TRỒNG (12H / 30 NGÀY) =================
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
+const GEMINI_KEY_STORAGE = 'farmcare_gemini_key_v1';
+
+function getActiveGeminiKey() {
+  const inpVal = (document.getElementById('geminiKeyInput')?.value || '').trim();
+  if (inpVal) return inpVal;
+  return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+}
+
+async function requestGeminiText(apiKey, parts, systemInstruction = '') {
+  const cleanKey = (apiKey || '').trim();
+  if (!cleanKey) {
+    throw new Error('Chưa nhập Gemini API Key ở mục Cloud Supabase & Gemini API.');
+  }
+
+  const payload = { contents: [{ parts }] };
+  if (systemInstruction) {
+    payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+  }
+
+  let lastError = null;
+
+  for (const model of GEMINI_MODELS) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const controller = new AbortController();
+    const timerId = setTimeout(() => controller.abort(), 18000);
+
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': cleanKey
+        },
+        signal: controller.signal,
+        body: JSON.stringify(payload)
+      });
+
+      const data = await resp.json().catch(() => ({}));
+
+      if (!resp.ok) {
+        const apiMsg = data?.error?.message || `HTTP ${resp.status}`;
+        if (resp.status === 404 || resp.status === 503) {
+          lastError = new Error(`[${model}] ${apiMsg}`);
+          continue;
+        }
+        throw new Error(`Gemini lỗi (${resp.status}): ${apiMsg}`);
+      }
+
+      const text = data?.candidates?.[0]?.content?.parts
+        ?.map(p => p.text || '')
+        .join('')
+        .trim();
+
+      if (!text) {
+        const reason = data?.candidates?.[0]?.finishReason || 'EMPTY';
+        throw new Error(`Gemini trả về phản hồi rỗng (${reason}).`);
+      }
+
+      return text;
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        lastError = new Error(`Model ${model} phản hồi quá chậm (>18s).`);
+        continue;
+      }
+      if (String(err.message).includes('Gemini lỗi (40')) throw err;
+      lastError = err;
+    } finally {
+      clearTimeout(timerId);
+    }
+  }
+
+  throw lastError || new Error('Không thể kết nối tới Gemini API.');
+}
+
 const HISTORY_STORAGE_KEY = 'farmcare_plant_history_30d_v1';
 const AUTO12H_STATE_KEY = 'farmcare_auto12h_cfg_v1';
 const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
@@ -2893,13 +2862,13 @@ function captureCurrentUsbFrameDataUrl() {
   return canvas.toDataURL('image/jpeg', 0.72);
 }
 
-async function uploadHistoryImageToStorageIfPossible(dataUrl) {
-  if (!sbClient || !dataUrl.startsWith('data:image/')) return dataUrl;
+async function uploadImageToStorageIfPossible(dataUrl, folder = 'history') {
+  if (!sbClient || !dataUrl || !dataUrl.startsWith('data:image/')) return dataUrl;
   try {
     const bucket = (document.getElementById('sbBucketInput')?.value || 'FarmCare').trim() || 'FarmCare';
     const res = await fetch(dataUrl);
     const blob = await res.blob();
-    const path = `history/${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`;
+    const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`;
     const { error } = await sbClient.storage.from(bucket).upload(path, blob, { contentType: 'image/jpeg', upsert: true });
     if (error) return dataUrl;
     const { data } = sbClient.storage.from(bucket).getPublicUrl(path);
@@ -2910,34 +2879,23 @@ async function uploadHistoryImageToStorageIfPossible(dataUrl) {
 }
 
 async function analyzePlantSnapshotWithAI(imgDataUrl, angleName, customPrompt = '') {
-  const apiKey = (document.getElementById('geminiKeyInput')?.value || DEFAULT_GEMINI_KEY).trim();
+  const apiKey = getActiveGeminiKey();
   const c1 = sys.plants.P1.name || 'Cây 1';
   const c2 = sys.plants.P2.name || 'Cây 2';
-
-  if (!apiKey || !imgDataUrl.startsWith('data:')) {
-    return `${angleName}: Cây xanh ổn định (Nhiệt độ ${sys.temp}°C, Đất ${c1}: ${sys.plants.P1.moist}%, ${c2}: ${sys.plants.P2.moist}%).`;
-  }
-
   const prompt = customPrompt ||
     `Bạn là trợ lý nông nghiệp FarmCare. Quan sát ảnh chụp từ camera (${angleName}) và cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, Đất ${c1}: ${sys.plants.P1.moist}%, Đất ${c2}: ${sys.plants.P2.moist}%, Mưa: ${sys.rain ? 'Có' : 'Không'}. Nhận xét ngắn gọn 1-2 câu về tình trạng cây.`;
 
-  try {
+  const parts = [{ text: prompt }];
+  if (typeof imgDataUrl === 'string' && imgDataUrl.startsWith('data:')) {
     const base64 = imgDataUrl.split(',')[1];
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: 'image/jpeg', data: base64 } }] }]
-        })
-      }
-    );
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const data = await resp.json();
-    return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || `${angleName}: Tốt, không có gì bất thường.`;
-  } catch (e) {
-    return `${angleName}: Tốt, không có gì bất thường (Độ ẩm P1: ${sys.plants.P1.moist}%, P2: ${sys.plants.P2.moist}%).`;
+    const mime = imgDataUrl.match(/data:(.*?);/)?.[1] || 'image/jpeg';
+    if (base64) parts.push({ inlineData: { mimeType: mime, data: base64 } });
+  }
+
+  try {
+    return await requestGeminiText(apiKey, parts);
+  } catch (err) {
+    return `❌ ${err.message}`;
   }
 }
 
@@ -2984,7 +2942,7 @@ async function captureAndEvaluatePlantHistory(triggerSource = 'Tự động 12h'
   const angleName = camConfigState.USB?.alias || 'Camera USB';
   const [aiSummary, storedUrl] = await Promise.all([
     analyzePlantSnapshotWithAI(rawDataUrl, angleName),
-    uploadHistoryImageToStorageIfPossible(rawDataUrl)
+    uploadImageToStorageIfPossible(rawDataUrl, 'history')
   ]);
 
   const todayLabel = getTodayDateStr(0);
@@ -3011,8 +2969,8 @@ async function captureAndEvaluatePlantHistory(triggerSource = 'Tự động 12h'
   sendSystemBrowserNotification(`FarmCare AI (${todayLabel})`, `Ảnh ${shotNumber}: ${aiSummary}`);
 
   if (alsoPushToChat) {
-    appendChat('user', `[Chụp tức thì từ Webcam · ${angleName}] Kiểm tra tình trạng cây giúp mình!`);
-    appendChat('ai', `Kết quả kiểm tra tức thì (${todayLabel} - ${timeStr}):\n${aiSummary}`, rawDataUrl);
+    await addChatMessageAndSync('user', `[Chụp tức thì từ Webcam · ${angleName}] Kiểm tra tình trạng cây giúp mình!`, storedUrl);
+    await addChatMessageAndSync('ai', `Kết quả kiểm tra tức thì (${todayLabel} - ${timeStr}):\n${aiSummary}`);
   }
 }
 
@@ -3212,24 +3170,94 @@ refreshIndependentCameraSelects();
 updateAuto12hUI();
 renderPlantHistoryDays();
 
-// ================= 7. AI CHATBOX + CHỤP ẢNH KIỂM CHỨNG =================
-function appendChat(role, text, photoDataUrl = null) {
+// ================= 7. AI CHATBOX ĐỒNG BỘ ĐA THIẾT BỊ + CHỤP ẢNH KIỂM CHỨNG =================
+const CHAT_HISTORY_KEY = 'farmcare_chat_history_v1';
+const WELCOME_AI_MSG = {
+  id: 'welcome_0',
+  role: 'ai',
+  text: 'Chào bạn nè! Mình là trợ lý của FarmCare đây! 🌱✨\nMình luôn sẵn sàng cùng bạn chăm vườn, theo dõi cảm biến và đồng bộ toàn bộ cuộc trò chuyện giữa Máy tính & Điện thoại.\nBạn cứ gõ câu hỏi hoặc bấm 📸 Chụp tức thì (Webcam) / 📷 Chụp ảnh kiểm chứng để mình xem giúp nhé!',
+  time: ''
+};
+
+let chatHistoryStore = JSON.parse(localStorage.getItem(CHAT_HISTORY_KEY) || 'null') || {
+  updatedAt: 0,
+  messages: [WELCOME_AI_MSG]
+};
+if (!Array.isArray(chatHistoryStore.messages) || !chatHistoryStore.messages.length) {
+  chatHistoryStore.messages = [WELCOME_AI_MSG];
+}
+
+function renderChatHistory() {
   const box = document.getElementById('chatBox');
-  const div = document.createElement('div');
-  div.className = `msg ${role}`;
-  if (photoDataUrl) {
-    const thumb = document.createElement('img');
-    thumb.src = photoDataUrl;
-    thumb.alt = 'Ảnh đã gửi';
-    thumb.style.cssText = 'display:block;max-width:220px;max-height:150px;border-radius:10px;margin-bottom:6px;cursor:zoom-in;border:1px solid rgba(255,255,255,.18)';
-    thumb.addEventListener('click', () => openImageViewer(photoDataUrl, 'Ảnh kiểm chứng đã gửi'));
-    div.appendChild(thumb);
-  }
-  const span = document.createElement('span');
-  span.textContent = text;
-  div.appendChild(span);
-  box.appendChild(div);
+  if (!box) return;
+  box.innerHTML = '';
+  chatHistoryStore.messages.forEach(item => {
+    const div = document.createElement('div');
+    div.className = `msg ${item.role === 'user' ? 'user' : 'ai'}`;
+    if (item.photoUrl) {
+      const thumb = document.createElement('img');
+      thumb.src = item.photoUrl;
+      thumb.alt = 'Ảnh đã gửi';
+      thumb.style.cssText = 'display:block;max-width:220px;max-height:150px;border-radius:10px;margin-bottom:6px;cursor:zoom-in;border:1px solid rgba(255,255,255,.18)';
+      thumb.addEventListener('click', () => openImageViewer(item.photoUrl, 'Ảnh kiểm chứng đã gửi'));
+      div.appendChild(thumb);
+    }
+    const span = document.createElement('span');
+    span.textContent = item.text || '';
+    div.appendChild(span);
+    if (item.time) {
+      const meta = document.createElement('span');
+      meta.className = 'msg-meta';
+      meta.textContent = item.time;
+      div.appendChild(meta);
+    }
+    box.appendChild(div);
+  });
   box.scrollTop = box.scrollHeight;
+}
+
+function saveAndSyncChatHistory() {
+  if (chatHistoryStore.messages.length > 25) {
+    chatHistoryStore.messages = chatHistoryStore.messages.slice(-25);
+  }
+  chatHistoryStore.updatedAt = Date.now();
+  try {
+    localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistoryStore));
+  } catch (e) {
+    chatHistoryStore.messages = chatHistoryStore.messages.slice(-10);
+    try { localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistoryStore)); } catch (err) {}
+  }
+  broadcastFastEvent('chat_sync', chatHistoryStore);
+  syncKVToSupabase('ai_chat_history', chatHistoryStore);
+}
+
+async function addChatMessageAndSync(role, text, photoDataUrl = null) {
+  let finalPhotoUrl = null;
+  if (photoDataUrl) {
+    finalPhotoUrl = await uploadImageToStorageIfPossible(photoDataUrl, 'chat');
+    if (finalPhotoUrl.startsWith('data:') && finalPhotoUrl.length > 160000) {
+      finalPhotoUrl = await compressImageDataUrl(finalPhotoUrl, 480, 0.62);
+    }
+  }
+  const msgObj = {
+    id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    role,
+    text,
+    photoUrl: finalPhotoUrl,
+    time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+  };
+  chatHistoryStore.messages.push(msgObj);
+  renderChatHistory();
+  saveAndSyncChatHistory();
+  return msgObj;
+}
+
+function applyIncomingChatHistory(remoteStore) {
+  if (!remoteStore || !Array.isArray(remoteStore.messages)) return;
+  if ((remoteStore.updatedAt || 0) <= (chatHistoryStore.updatedAt || 0)) return;
+  chatHistoryStore = remoteStore;
+  try { localStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(chatHistoryStore)); } catch (e) {}
+  renderChatHistory();
 }
 
 async function attachVerifyImageFile(file, sourceLabel = 'ảnh kiểm chứng') {
@@ -3252,21 +3280,13 @@ document.getElementById('btnUploadVerifyGallery').addEventListener('click', () =
 document.getElementById('verifyCameraInput').addEventListener('change', (e) => { if (e.target.files[0]) attachVerifyImageFile(e.target.files[0], 'ảnh chụp kiểm chứng'); });
 document.getElementById('verifyGalleryInput').addEventListener('change', (e) => { if (e.target.files[0]) attachVerifyImageFile(e.target.files[0], 'ảnh từ thư viện'); });
 
-function buildSmartLocalAdvice(question, hasPhoto = false) {
-  const region = document.getElementById('regionInput').value.trim() || 'Ninh Thuận';
-  const c1 = sys.plants.P1.name || 'Cây 1';
-  const c2 = sys.plants.P2.name || 'Cây 2';
-  let advice = `[FarmCare AI · Phân tích ${region} & cảm biến hiện tại]\n`;
-  advice += `• Môi trường: ${sys.temp}°C, độ ẩm KK ${sys.hum}%, ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, mưa: ${sys.rain ? 'Có mưa' : 'Không mưa'}.\n`;
-  advice += `• Độ ẩm đất: ${c1} (${sys.plants.P1.moist}%), ${c2} (${sys.plants.P2.moist}%).\n\n`;
-  if (sys.rain) advice += `• Trời đang có mưa: Tạm dừng tưới bơm để tránh úng gốc.\n`;
-  else {
-    const dryList = ['P1', 'P2'].filter(k => sys.plants[k].moist < 35);
-    if (dryList.length) advice += `• Khu vực đất khô (${dryList.join(', ')}): Nên bật bơm tưới bổ sung.\n`;
-  }
-  if (hasPhoto) advice += `• Ảnh kiểm chứng đã nhận: Hãy kiểm tra mặt dưới lá và độ ẩm gốc trước khi điều chỉnh.\n`;
-  return advice;
-}
+document.getElementById('btnClearAiChat')?.addEventListener('click', () => {
+  if (!confirm('Xóa lịch sử trò chuyện AI trên cả Máy tính & Điện thoại?')) return;
+  chatHistoryStore = { updatedAt: Date.now(), messages: [WELCOME_AI_MSG] };
+  renderChatHistory();
+  saveAndSyncChatHistory();
+  notify('Đã làm mới lịch sử Chat AI.');
+});
 
 let isSendingChat = false;
 async function handleChatSend() {
@@ -3277,16 +3297,18 @@ async function handleChatSend() {
   const photoToSend = attachedVerifyDataUrl;
   const hasPhoto = Boolean(photoToSend);
 
-  if (!q && !hasPhoto) { notify('Hãy nhập câu hỏi hoặc bấm Chụp ảnh kiểm chứng.'); return; }
+  if (!q && !hasPhoto) {
+    notify('Hãy nhập câu hỏi hoặc bấm Chụp ảnh kiểm chứng.');
+    return;
+  }
 
   isSendingChat = true;
   if (btnSend) btnSend.disabled = true;
 
   const userMsg = q || '[Gửi ảnh kiểm chứng cây trồng]';
-  appendChat('user', userMsg, photoToSend);
   input.value = '';
 
-  const apiKey = document.getElementById('geminiKeyInput').value.trim();
+  const apiKey = getActiveGeminiKey();
   const region = document.getElementById('regionInput').value.trim() || 'Ninh Thuận';
 
   attachedVerifyDataUrl = null;
@@ -3294,68 +3316,102 @@ async function handleChatSend() {
   if (document.getElementById('verifyCameraInput')) document.getElementById('verifyCameraInput').value = '';
   if (document.getElementById('verifyGalleryInput')) document.getElementById('verifyGalleryInput').value = '';
 
+  await addChatMessageAndSync('user', userMsg, photoToSend);
+
+  const chatBox = document.getElementById('chatBox');
+  const pendingEl = document.createElement('div');
+  pendingEl.className = 'msg ai';
+  pendingEl.textContent = '🤖 FarmCare AI đang suy nghĩ...';
+  chatBox.appendChild(pendingEl);
+  chatBox.scrollTop = chatBox.scrollHeight;
+
   try {
-    if (!apiKey) {
-      updateGeminiDevStatus('fallback');
-      appendChat('ai', buildSmartLocalAdvice(q || 'kiểm chứng cây', hasPhoto));
-      return;
-    }
-
     updateGeminiDevStatus('loading');
-    const chatBox = document.getElementById('chatBox');
-    const pendingEl = document.createElement('div');
-    pendingEl.className = 'msg ai';
-    pendingEl.textContent = 'Đang phân tích dữ liệu & ảnh kiểm chứng...';
-    chatBox.appendChild(pendingEl);
-    chatBox.scrollTop = chatBox.scrollHeight;
-
     const recentFinance = notesList.slice(-3).map(n => `[${n.periodType} ${n.dateLabel}: Thu ${n.revenue}đ, Chi ${n.totalCost}đ, Lãi ${n.profit}đ]`).join('; ');
     const recentPNotes = personalNotes.slice(-3).map(n => `[${n.tag}: ${n.title} - ${n.body}]`).join('; ');
-    const promptText = `Bạn là trợ lý FarmCare AI (khu vực ${region}, Việt Nam), thân thiện, chính xác. Cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất P1(${sys.plants.P1.name||'Cây 1'})/P2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P1.moist}%/${sys.plants.P2.moist}%. Thu chi gần đây: ${recentFinance || 'chưa có'}. Ghi chú: ${recentPNotes || 'chưa có'}. Câu hỏi: ${userMsg}.`;
+    const promptText = `Khu vực ${region}, Việt Nam. Cảm biến: Nhiệt độ ${sys.temp}°C, Độ ẩm KK ${sys.hum}%, Ánh sáng ${sys.lux} lux, MH/MQ ${sys.mqPct}%, Mưa: ${sys.rain ? 'Có' : 'Không'}, Đất P1(${sys.plants.P1.name||'Cây 1'})/P2(${sys.plants.P2.name||'Cây 2'}): ${sys.plants.P1.moist}%/${sys.plants.P2.moist}%. Thu chi gần đây: ${recentFinance || 'chưa có'}. Ghi chú: ${recentPNotes || 'chưa có'}. Câu hỏi: ${userMsg}.`;
 
     const parts = [{ text: promptText }];
     if (hasPhoto && typeof photoToSend === 'string' && photoToSend.startsWith('data:')) {
       const base64 = photoToSend.split(',')[1];
       const mime = photoToSend.match(/data:(.*?);/)?.[1] || 'image/jpeg';
-      if (base64) parts.push({ inline_data: { mime_type: mime, data: base64 } });
+      if (base64) parts.push({ inlineData: { mimeType: mime, data: base64 } });
     }
 
-    const controller = new AbortController();
-    const timerId = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: 'Bạn là FarmCare AI của dự án KHKT THPT Ninh Hải (Đặng Nguyễn Gia Huy & Lê Hoàng Anh). P1 và P2 là cây thật kết nối ESP32. Giao tiếp vui vẻ, Gen Z văn minh, chính xác, ngắn gọn.' }] },
-            contents: [{ parts }]
-          })
-        }
-      );
-      clearTimeout(timerId);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      const data = await resp.json();
-      const answer = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      pendingEl.textContent = answer ? answer.trim() : buildSmartLocalAdvice(userMsg, hasPhoto);
-    } catch (err) {
-      clearTimeout(timerId);
-      updateGeminiDevStatus('fallback');
-      pendingEl.textContent = buildSmartLocalAdvice(userMsg, hasPhoto);
-    }
-    chatBox.scrollTop = chatBox.scrollHeight;
+    const answer = await requestGeminiText(
+      apiKey,
+      parts,
+      'Bạn là FarmCare AI của dự án KHKT THPT Ninh Hải (Đặng Nguyễn Gia Huy & Lê Hoàng Anh). P1 và P2 là cây thật kết nối ESP32. Giao tiếp thân thiện, rõ ràng, ngắn gọn.'
+    );
+    pendingEl.remove();
+    await addChatMessageAndSync('ai', answer);
+    updateGeminiDevStatus('idle');
+  } catch (err) {
+    updateGeminiDevStatus('fallback');
+    pendingEl.remove();
+    const errText =
+      `❌ ${err.message}\n\n` +
+      `Gợi ý xử lý nhanh:\n` +
+      `1) Kéo xuống mục "Cloud Supabase & Gemini API", dán Key từ aistudio.google.com/apikey vào ô Gemini API Key.\n` +
+      `2) Bấm nút "🔍 Test AI" để kiểm tra & tự đồng bộ Key sang điện thoại.`;
+    await addChatMessageAndSync('ai', errText);
   } finally {
     isSendingChat = false;
     if (btnSend) btnSend.disabled = false;
-    updateGeminiDevStatus('idle');
   }
 }
 
-document.getElementById('btnSendChat').addEventListener('click', handleChatSend);
-document.getElementById('chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleChatSend(); });
+document.getElementById('btnSendChat')?.addEventListener('click', handleChatSend);
+document.getElementById('chatInput')?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') handleChatSend();
+});
+
+document.getElementById('btnToggleGeminiKey')?.addEventListener('click', () => {
+  const inp = document.getElementById('geminiKeyInput');
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+
+async function saveAndSyncGeminiKey(keyVal) {
+  const clean = (keyVal || '').trim();
+  localStorage.setItem(GEMINI_KEY_STORAGE, clean);
+  updateGeminiDevStatus('idle');
+  if (!clean) return;
+  const cfg = { key: clean, updatedAt: Date.now(), sender: DEVICE_INSTANCE_ID };
+  broadcastFastEvent('gemini_cfg', cfg);
+  await syncKVToSupabase('gemini_ai_config', cfg);
+}
+
+document.getElementById('geminiKeyInput')?.addEventListener('input', (e) => {
+  const val = e.target.value.trim();
+  localStorage.setItem(GEMINI_KEY_STORAGE, val);
+  updateGeminiDevStatus('idle');
+  clearTimeout(window._geminiSyncTimer);
+  window._geminiSyncTimer = setTimeout(() => {
+    if (val) saveAndSyncGeminiKey(val);
+  }, 500);
+});
+
+document.getElementById('btnTestGeminiKey')?.addEventListener('click', async () => {
+  const logEl = document.getElementById('geminiTestLog');
+  const key = (document.getElementById('geminiKeyInput')?.value || '').trim();
+  if (!key) {
+    if (logEl) logEl.innerHTML = '<span style="color:var(--red)">❌ Vui lòng dán Gemini API Key trước.</span>';
+    return;
+  }
+  if (logEl) logEl.textContent = '⏳ Đang kiểm tra kết nối tới Gemini API...';
+  try {
+    const reply = await requestGeminiText(key, [{ text: 'Trả lời đúng 1 câu ngắn: Kết nối FarmCare AI thành công!' }]);
+    await saveAndSyncGeminiKey(key);
+    if (logEl) logEl.innerHTML = `<span style="color:var(--green)">✓ Thành công & đã đồng bộ Cloud: ${escapeHtml(reply)}</span>`;
+    updateGeminiDevStatus('idle');
+    notify('Kết nối Gemini API thành công & đã đồng bộ sang thiết bị khác!');
+  } catch (err) {
+    if (logEl) logEl.innerHTML = `<span style="color:var(--red)">❌ ${escapeHtml(err.message)}</span>`;
+    updateGeminiDevStatus('fallback');
+  }
+});
+
+renderChatHistory();
 
 // ================= 8. DOANH THU, NOTE, GHI CHÚ CÁ NHÂN & THEO DÕI TUẦN =================
 function getFinanceTotals() {
@@ -3443,15 +3499,21 @@ document.getElementById('btnSaveNote').addEventListener('click', async () => {
   await syncKVToSupabase('finance_notes', notesList);
 });
 
-document.getElementById('btnAiAnalyzeNotes').addEventListener('click', () => {
+document.getElementById('btnAiAnalyzeNotes').addEventListener('click', async () => {
   const chatSec = document.getElementById('ai-chat');
   chatSec.scrollIntoView({ behavior: 'smooth' });
   triggerSectionHighlight(chatSec);
-  if (!notesList.length) { appendChat('ai', 'Hiện chưa có NOTE tài chính nào để phân tích.'); return; }
+  if (!notesList.length) {
+    await addChatMessageAndSync('ai', 'Hiện chưa có NOTE tài chính nào để phân tích.');
+    return;
+  }
   const totalRev = notesList.reduce((s, x) => s + x.revenue, 0);
   const totalCst = notesList.reduce((s, x) => s + x.totalCost, 0);
   const totalPrf = notesList.reduce((s, x) => s + x.profit, 0);
-  appendChat('ai', `[AI Phân tích ${notesList.length} bản ghi NOTE]\n• Tổng doanh thu: ${fmtVnd(totalRev)}\n• Tổng chi phí: ${fmtVnd(totalCst)}\n• Tổng lợi nhuận: ${fmtVnd(totalPrf)}`);
+  await addChatMessageAndSync(
+    'ai',
+    `[AI Phân tích ${notesList.length} bản ghi NOTE]\n• Tổng doanh thu: ${fmtVnd(totalRev)}\n• Tổng chi phí: ${fmtVnd(totalCst)}\n• Tổng lợi nhuận: ${fmtVnd(totalPrf)}`
+  );
 });
 
 function renderPersonalNotes() {
@@ -3606,7 +3668,6 @@ renderWeeklyTracker();
 const DEFAULT_SB_URL = 'https://alytgkcwktcxeedoozqt.supabase.co';
 const DEFAULT_SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFseXRna2N3a3RjeGVlZG9venF0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjMyMTgsImV4cCI6MjExMTY5OTIxOH0.HEEF8kn4eVn1XVWgLVLRQQAfndgPD-m3SS_MIsi2f1k';
 const DEFAULT_SB_BUCKET = 'FarmCare';
-const DEFAULT_GEMINI_KEY = 'AQ.Ab8RN6IU3MEr6forywlVb4eZl4HasEXsyHqI_U2L1JtTZ0rQXg';
 
 let sbClient = null;
 let liveBridgeEnabled = JSON.parse(localStorage.getItem('farmcare_live_bridge_v1') ?? 'true');
@@ -3615,10 +3676,12 @@ let sbPollTimer = null;
 let lastAppliedRemoteCmdId = null;
 let lastPublishedLiveTs = 0;
 let lastLocalControlTs = 0;
+let lastGeminiCfgTs = 0;
 
 function setCloudUI(connected, labelText) {
   const statusBadge = document.getElementById('cloudStatus');
   const pill = document.getElementById('cloudPill');
+  const chatPill = document.getElementById('aiChatSyncPill');
   if (connected) {
     statusBadge.textContent = labelText || 'Cloud: Đồng bộ Tốc độ cao';
     statusBadge.style.borderColor = '#367c50';
@@ -3626,6 +3689,7 @@ function setCloudUI(connected, labelText) {
     statusBadge.style.color = '#9be6a8';
     pill.textContent = 'Trực tuyến · Realtime < 0.3s';
     pill.className = 'pill';
+    if (chatPill) { chatPill.textContent = 'Gemini AI · Đã đồng bộ Cloud ✓'; chatPill.className = 'pill'; }
   } else {
     statusBadge.textContent = labelText || 'Cloud: Cục bộ';
     statusBadge.style.borderColor = '#2d637d';
@@ -3633,6 +3697,7 @@ function setCloudUI(connected, labelText) {
     statusBadge.style.color = '#93d5f5';
     pill.textContent = 'Chưa kết nối Cloud';
     pill.className = 'pill info';
+    if (chatPill) { chatPill.textContent = 'Gemini AI · Cục bộ'; chatPill.className = 'pill info'; }
   }
 }
 
@@ -3871,10 +3936,30 @@ function applyIncomingCamConfig(remoteCam) {
   refreshIndependentCameraSelects();
 }
 
+function applyIncomingGeminiConfig(cfg) {
+  if (!cfg || !cfg.key || cfg.sender === DEVICE_INSTANCE_ID) return;
+  if ((cfg.updatedAt || 0) <= lastGeminiCfgTs) return;
+  lastGeminiCfgTs = cfg.updatedAt || Date.now();
+  const inp = document.getElementById('geminiKeyInput');
+  if (inp && document.activeElement !== inp) {
+    inp.value = cfg.key;
+  }
+  localStorage.setItem(GEMINI_KEY_STORAGE, cfg.key);
+  updateGeminiDevStatus('idle');
+  const logEl = document.getElementById('geminiTestLog');
+  if (logEl) logEl.innerHTML = '<span style="color:var(--green)">☁️ Đã nhận Gemini API Key đồng bộ từ Cloud.</span>';
+}
+
 function applyStoreRowsToUI(rows) {
   const map = {};
   (rows || []).forEach(row => { map[row.key] = row.value; });
 
+  if (map.gemini_ai_config) {
+    applyIncomingGeminiConfig(map.gemini_ai_config);
+  }
+  if (map.ai_chat_history) {
+    applyIncomingChatHistory(map.ai_chat_history);
+  }
   if (Array.isArray(map.finance_notes)) {
     notesList = map.finance_notes;
     localStorage.setItem('farmcare_notes_v1', JSON.stringify(notesList));
@@ -3894,7 +3979,7 @@ function applyStoreRowsToUI(rows) {
     plantSchedules = { ...plantSchedules, ...map.device_schedules };
     localStorage.setItem(SCHED_STORAGE_KEY, JSON.stringify(plantSchedules));
     applySchedulesToUI();
-  }
+}
   if (map.camera_crop_usb_sync && typeof map.camera_crop_usb_sync === 'object') {
     applyIncomingCamConfig(map.camera_crop_usb_sync);
   }
