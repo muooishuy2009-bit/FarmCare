@@ -651,7 +651,7 @@
       <article class="card">
         <div class="metric-head">Ánh sáng <span class="metric-icon">☀️</span></div>
         <div class="metric-value" id="val-lux">350<span style="font-size:14px"> lux</span></div>
-        <div class="metric-foot" id="foot-lux">Open-Meteo · Khu vực / GPIO21 </div>
+        <div class="metric-foot" id="foot-lux">Open-Meteo · Khu vực</div>
       </article>
       <article class="card">
         <div class="metric-head">Không khí MH/MQ <span class="metric-icon">🌫️</span></div>
@@ -689,6 +689,28 @@
         }
       }
 
+      syncLuxFromOnline();
+      setInterval(() => syncLuxFromOnline(), 5 * 60 * 1000);
+    </script>
+    </section>
+    <script>
+      async function syncLuxFromOnline(lat = 11.5648, lon = 108.9886) {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=shortwave_radiation_instant`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const wm2 = data?.current?.shortwave_radiation_instant ?? 0;
+        const lux = Math.max(0, Math.round(wm2 * 110));
+
+        const valEl = document.getElementById("val-lux");
+        if (valEl) {
+          valEl.innerHTML = `${lux}<span style="font-size:14px"> lux</span>`;
+        }
+      }
+
+      syncLuxFromOnline();
+      setInterval(() => syncLuxFromOnline(), 5 * 60 * 1000);
+    </script>
     <!-- VƯỜN CÂY (WEBCAM ĐỘC LẬP + NHẤN ĐÚP CẮT KHUNG KIỂU AVATAR) -->
     <div class="section-head anim-section" id="plants">
       <div>
